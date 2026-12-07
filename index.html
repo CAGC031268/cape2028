@@ -42,6 +42,32 @@
       background: linear-gradient(135deg, #faf5ff 0%, #fdf4ff 100%) !important;
       box-shadow: 0 2px 8px -2px rgba(147, 51, 234, 0.18);
     }
+    .malla-col-header {
+      height: 40px;
+    }
+    .malla-rows-grid {
+      display: grid;
+      grid-template-rows: repeat(5, 104px);
+      gap: 0.375rem;
+    }
+    .minor-band-slot {
+      height: 114px;
+    }
+    .card-title-clamp {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media print {
+      .malla-rows-grid {
+        grid-template-rows: repeat(5, 86px);
+        gap: 0.25rem;
+      }
+      .minor-band-slot {
+        height: 96px;
+      }
+    }
     @media print {
       body {
         background: #ffffff !important;
@@ -152,17 +178,17 @@
         <div class="flex flex-wrap items-center gap-1.5 ml-auto">
           <label for="line-filter" class="text-[11px] font-semibold text-slate-400">Línea:</label>
           <select id="line-filter" class="text-xs font-medium bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="all">Todas las líneas</option>
-            <option value="ciencias">Ciencias Básicas y Matemáticas</option>
-            <option value="prog">Programación y Algoritmia</option>
-            <option value="arq">Arquitectura y Redes</option>
-            <option value="datos">Datos e IA</option>
-            <option value="ing">Ingeniería, Gestión y Ética</option>
-            <option value="ingles">Línea Paralela Inglés Técnico (S1–S6)</option>
-            <option value="tns">Hito Salida Intermedia TNS (S5)</option>
-            <option value="ibt">Núcleo IBT Transversal (S4–S8)</option>
-            <option value="esp">Disciplinar de Especialidad</option>
-            <option value="minor">✦ Asignaturas del Minor Cruzado</option>
+            <option value="all">Todas las líneas (ordenadas por fila)</option>
+            <option value="ciencias">1. Ciencias Básicas y Matemáticas</option>
+            <option value="prog">2. Programación y Algoritmia</option>
+            <option value="arq">3. Arquitectura y Redes</option>
+            <option value="datos">4. Datos e IA</option>
+            <option value="ing">5. Ingeniería, Gestión y Ética</option>
+            <option value="esp">6. Disciplinar de Especialidad (S4–S8)</option>
+            <option value="ibt">7. Núcleo IBT Transversal (S4–S8)</option>
+            <option value="tns">8. Hito Salida Intermedia TNS (S5)</option>
+            <option value="ingles">9. Línea Paralela Inglés Técnico (S1–S6)</option>
+            <option value="minor">10. ✦ Asignaturas del Minor Cruzado (S6–S8)</option>
           </select>
         </div>
       </div>
@@ -220,17 +246,19 @@
   </div>
 
   <script>
+    const LINE_ORDER = ['ciencias', 'prog', 'arq', 'datos', 'ing', 'esp', 'ibt', 'tns', 'ingles', 'minor'];
+
     const LINE_STYLES = {
-      ciencias: { label: 'Ciencias Básicas y Matemáticas', border: 'border-l-[3px] border-l-sky-500 border-slate-200', dot: 'bg-sky-500' },
-      prog: { label: 'Programación y Algoritmia', border: 'border-l-[3px] border-l-indigo-500 border-slate-200', dot: 'bg-indigo-500' },
-      arq: { label: 'Arquitectura y Redes', border: 'border-l-[3px] border-l-cyan-600 border-slate-200', dot: 'bg-cyan-600' },
-      datos: { label: 'Datos e IA', border: 'border-l-[3px] border-l-violet-500 border-slate-200', dot: 'bg-violet-500' },
-      ing: { label: 'Ingeniería, Gestión y Ética', border: 'border-l-[3px] border-l-amber-500 border-slate-200', dot: 'bg-amber-500' },
-      ingles: { label: 'Línea Paralela Inglés Técnico (S1–S6)', border: 'border-l-[3px] border-l-blue-500 border-blue-200', dot: 'bg-blue-500' },
-      tns: { label: 'Hito Salida Intermedia TNS (S5)', border: 'border-l-[3px] border-l-teal-600 border-teal-300', dot: 'bg-teal-600' },
-      ibt: { label: 'Núcleo IBT Transversal (S4–S8)', border: 'border-l-[3px] border-l-rose-600 border-rose-200', dot: 'bg-rose-600' },
-      esp: { label: 'Disciplinar de Especialidad', border: 'border-l-[3px] border-l-emerald-600 border-slate-200', dot: 'bg-emerald-600' },
-      minor: { label: 'Minor Cruzado Optativo (S5+)', border: 'border-purple-500', dot: 'bg-purple-600' }
+      ciencias: { short: '1. Ciencias y Mat.', label: 'Ciencias Básicas y Matemáticas', border: 'border-l-4 border-l-sky-500 border-slate-200', dot: 'bg-sky-500' },
+      prog: { short: '2. Programación', label: 'Programación y Algoritmia', border: 'border-l-4 border-l-indigo-500 border-slate-200', dot: 'bg-indigo-500' },
+      arq: { short: '3. Arq. y Redes', label: 'Arquitectura y Redes', border: 'border-l-4 border-l-cyan-600 border-slate-200', dot: 'bg-cyan-600' },
+      datos: { short: '4. Datos e IA', label: 'Datos e IA', border: 'border-l-4 border-l-violet-500 border-slate-200', dot: 'bg-violet-500' },
+      ing: { short: '5. Ing. y Ética', label: 'Ingeniería, Gestión y Ética', border: 'border-l-4 border-l-amber-500 border-slate-200', dot: 'bg-amber-500' },
+      esp: { short: '6. Especialidad', label: 'Disciplinar de Especialidad', border: 'border-l-4 border-l-emerald-600 border-slate-200', dot: 'bg-emerald-600' },
+      ibt: { short: '7. Núcleo IBT', label: 'Núcleo IBT Transversal (S4–S8)', border: 'border-l-4 border-l-rose-600 border-rose-200', dot: 'bg-rose-600' },
+      tns: { short: '8. Salida TNS', label: 'Hito Salida Intermedia TNS (S5)', border: 'border-l-4 border-l-teal-600 border-teal-300', dot: 'bg-teal-600' },
+      ingles: { short: '9. Inglés S1–S6', label: 'Línea Paralela Inglés Técnico (S1–S6)', border: 'border-l-4 border-l-blue-500 border-blue-200', dot: 'bg-blue-500' },
+      minor: { short: '10. Minor S6–S8', label: 'Minor Cruzado Optativo (S6–S8)', border: 'border-purple-500', dot: 'bg-purple-600' }
     };
 
 
@@ -294,21 +322,21 @@
 
     const PLAN_COMUN = {
       1: [
-        { id: 's1-1', name: 'Fundamentos de Programación y Pensamiento Computacional', mods: 14, sct: 6, line: 'prog', ibtReq: true, ibtReason: 'Requisito IBT (Pilar 2): Aspectos formales de ciencias computacionales e informática.', ibt: ['P2', 'AG1', 'AG2'], desc: 'Lógica computacional, abstracción y construcción estructurada de soluciones algorítmicas.' },
         { id: 's1-2', name: 'Matemática Aplicada: Cálculo y Matemática Discreta', mods: 14, sct: 6, line: 'ciencias', ibtReq: true, ibtReason: 'Requisito IBT (Pilar 2): Matemáticas basadas en conceptos para justificar modelos.', ibt: ['P2', 'AG1'], desc: 'Cálculo diferencial/integral y estructuras discretas para modelamiento, algoritmos y criptografía.' },
+        { id: 's1-1', name: 'Fundamentos de Programación y Pensamiento Computacional', mods: 14, sct: 6, line: 'prog', ibtReq: true, ibtReason: 'Requisito IBT (Pilar 2): Aspectos formales de ciencias computacionales e informática.', ibt: ['P2', 'AG1', 'AG2'], desc: 'Lógica computacional, abstracción y construcción estructurada de soluciones algorítmicas.' },
         { id: 's1-3', name: 'Arquitectura de Computadores y Sistemas Operativos', mods: 14, sct: 6, line: 'arq', ibtReq: true, ibtReason: 'Requisito IBT (Pilar 3): Ciencias de la ingeniería computacional.', ibt: ['P3', 'AG1', 'AG5'], desc: 'Organización de hardware, gestión de memoria, concurrencia y sistemas operativos.' },
         { id: 's1-4', name: 'Comunicación Técnica, Trabajo en Equipo y Ética Prof.', mods: 8, sct: 4, line: 'ing', ibtReq: true, ibtReason: 'Requisito IBT (Pilar 9 / AG 7, 8 y 9): Ética, diversidad, inclusión, equipos y comunicación.', ibt: ['P9', 'AG7', 'AG8', 'AG9'], desc: 'Comunicación inclusiva, trabajo en equipos multidisciplinarios presenciales/remotos y ética profesional.' }
       ],
       2: [
-        { id: 's2-1', name: 'Paradigmas de Programación y Análisis de Algoritmos', mods: 14, sct: 6, line: 'prog', ibtReq: true, ibtReason: 'Requisito IBT (Pilares 2 y 3): Rigor formal en algoritmos y ciencias de la ingeniería.', ibt: ['P2', 'P3', 'AG2'], desc: 'Estructuras de datos, paradigmas modernos y análisis formal de eficiencia y complejidad.' },
         { id: 's2-2', name: 'Álgebra Lineal y Estadística Descriptiva para TI', mods: 14, sct: 6, line: 'ciencias', ibtReq: true, ibtReason: 'Requisito IBT (Pilar 2): Base matemática y estadística para modelamiento.', ibt: ['P2', 'AG1', 'AG2'], desc: 'Herramientas vectoriales, matriciales y análisis exploratorio de datos para IA y Ciencia de Datos.' },
-        { id: 's2-3', name: 'Fundamentos de Bases de Datos y Modelamiento', mods: 14, sct: 6, line: 'datos', ibtReq: true, ibtReason: 'Requisito IBT (Pilar 3): Modelamiento formal de datos e ingeniería de sistemas.', ibt: ['P3', 'AG3', 'AG5'], desc: 'Modelamiento relacional y no relacional, integridad, SQL y diseño de persistencia.' },
-        { id: 's2-4', name: 'Física Aplicada a TI: Electricidad, Señales y Sistemas', mods: 8, sct: 4, line: 'ciencias', ibtReq: true, ibtReason: 'Requisito IBT Crítico (Pilar 1): Ciencias básicas del mundo físico exigidas por Acredita CI.', ibt: ['P1', 'AG1'], desc: 'Cierra la brecha de Ciencias Básicas físicas conectando electricidad, señales y sistemas con hardware y redes.' }
+        { id: 's2-1', name: 'Paradigmas de Programación y Análisis de Algoritmos', mods: 14, sct: 6, line: 'prog', ibtReq: true, ibtReason: 'Requisito IBT (Pilares 2 y 3): Rigor formal en algoritmos y ciencias de la ingeniería.', ibt: ['P2', 'P3', 'AG2'], desc: 'Estructuras de datos, paradigmas modernos y análisis formal de eficiencia y complejidad.' },
+        { id: 's2-4', name: 'Física Aplicada a TI: Electricidad, Señales y Sistemas', mods: 8, sct: 4, line: 'ciencias', ibtReq: true, ibtReason: 'Requisito IBT Crítico (Pilar 1): Ciencias básicas del mundo físico exigidas por Acredita CI.', ibt: ['P1', 'AG1'], desc: 'Cierra la brecha de Ciencias Básicas físicas conectando electricidad, señales y sistemas con hardware y redes.' },
+        { id: 's2-3', name: 'Fundamentos de Bases de Datos y Modelamiento', mods: 14, sct: 6, line: 'datos', ibtReq: true, ibtReason: 'Requisito IBT (Pilar 3): Modelamiento formal de datos e ingeniería de sistemas.', ibt: ['P3', 'AG3', 'AG5'], desc: 'Modelamiento relacional y no relacional, integridad, SQL y diseño de persistencia.' }
       ],
       3: [
         { id: 's3-1', name: 'Probabilidad, Inferencia Estadística y Análisis Numérico', mods: 14, sct: 6, line: 'ciencias', ibtReq: true, ibtReason: 'Requisito IBT (Pilar 2): Análisis numérico, probabilidad e inferencia exigidos en IBT.', ibt: ['P2', 'AG2', 'AG4'], desc: 'Validación cuantitativa, estimación, pruebas de hipótesis y métodos numéricos.' },
-        { id: 's3-2', name: 'Redes, Cloud, Contenedores y Ciberseguridad Base', mods: 14, sct: 6, line: 'arq', ibtReq: true, ibtReason: 'Requisito IBT (Pilares 3 y 7 / AG 6): Conectividad, cloud, contenedores Docker y ciberseguridad (CERTIFIKA).', ibt: ['P3', 'P7', 'CERTIFIKA'], desc: 'Protocolos, redes digitales, cloud, contenedores y ciberseguridad alineada a AWS CLF-C02, AZ-900 y CSFPC™.' },
         { id: 's3-3', name: 'Desarrollo Full Stack, Ingeniería de Software y Calidad', mods: 14, sct: 6, line: 'prog', ibtReq: true, ibtReason: 'Requisito IBT (Pilares 3 y 5 / AG 3): Full Stack, CI/CD, QA automatizado y agilidad (SMPC®/DEPC®).', ibt: ['P3', 'P5', 'CERTIFIKA'], desc: 'Construcción Full Stack integrada con requisitos, arquitectura, pruebas automatizadas, CI/CD y Scrum/DevOps.' },
+        { id: 's3-2', name: 'Redes, Cloud, Contenedores y Ciberseguridad Base', mods: 14, sct: 6, line: 'arq', ibtReq: true, ibtReason: 'Requisito IBT (Pilares 3 y 7 / AG 6): Conectividad, cloud, contenedores Docker y ciberseguridad (CERTIFIKA).', ibt: ['P3', 'P7', 'CERTIFIKA'], desc: 'Protocolos, redes digitales, cloud, contenedores y ciberseguridad alineada a AWS CLF-C02, AZ-900 y CSFPC™.' },
         { id: 's3-4', name: 'Análisis de Datos y Fundamentos de IA Aplicada', mods: 8, sct: 4, line: 'datos', ibtReq: false, ibtReason: 'Asignatura habilitante tecnológica (Pilar 6): nivelación en datos e IA previo a S4.', ibt: ['P6', 'AG5', 'CERTIFIKA'], desc: 'Visualización, analítica y fundamentos de aprendizaje automático para las especialidades.' }
       ]
     };
@@ -825,12 +853,41 @@
       `;
       section.appendChild(topInfo);
 
+      // Ordered Line Legend Strip (interactive filter pills in exact top-to-bottom row order)
+      const lineLegendBar = document.createElement('div');
+      lineLegendBar.className = 'no-print flex flex-wrap items-center gap-1.5 py-1';
+      const legendTitle = document.createElement('span');
+      legendTitle.className = 'text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mr-0.5';
+      legendTitle.textContent = 'Líneas (orden de filas):';
+      lineLegendBar.appendChild(legendTitle);
+      LINE_ORDER.forEach(lineKey => {
+        if (lineKey === 'minor' && !activeMinorKey) return;
+        const st = LINE_STYLES[lineKey];
+        const isSelected = currentLineFilter === lineKey;
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.title = `Filtrar por: ${st.label}`;
+        pill.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border transition ${
+          isSelected
+            ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+        }`;
+        pill.innerHTML = `<span class="inline-block w-2 h-2 rounded-full ${st.dot} shrink-0"></span><span>${st.short}</span>`;
+        pill.addEventListener('click', () => {
+          currentLineFilter = currentLineFilter === lineKey ? 'all' : lineKey;
+          lineFilterEl.value = currentLineFilter;
+          renderMallas();
+        });
+        lineLegendBar.appendChild(pill);
+      });
+      section.appendChild(lineLegendBar);
+
       // True Landscape 8-Column Grid
       const gridWrap = document.createElement('div');
       gridWrap.className = 'overflow-x-auto';
 
       const inner = document.createElement('div');
-      inner.className = 'min-w-[940px] space-y-2';
+      inner.className = 'min-w-[1040px] space-y-2';
 
       // 3-Stage Articulated Cycle Banners
       const banners = document.createElement('div');
@@ -877,15 +934,15 @@
               : 'bg-slate-50/70 border-slate-200'
         } ${isCertS3Col ? 'ring-2 ring-blue-500/40' : ''} ${isTnsExitCol ? 'ring-2 ring-teal-500/40' : ''}`;
 
-        // Semester Header + 40h/week meter bar
+        // Semester Header + 40h/week meter bar (fixed height for pixel-perfect row alignment)
         const header = document.createElement('div');
-        header.className = 'px-1 pb-1 border-b border-slate-200/80 space-y-1';
+        header.className = 'malla-col-header shrink-0 px-1 pb-1.5 border-b border-slate-200/80 flex flex-col justify-between';
         header.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-extrabold uppercase whitespace-nowrap ${
+          <div class="flex items-center justify-between leading-none">
+            <span class="text-[11px] font-extrabold uppercase whitespace-nowrap leading-none ${
               isCommon ? 'text-blue-900' : isTnsZone ? 'text-teal-900' : 'text-slate-900'
             }">S${sem}${isCertS3Col ? ' 🏅' : ''}${isTnsExitCol ? ' 🎓' : ''}</span>
-            <span class="text-[9.5px] font-bold text-slate-700 whitespace-nowrap">${totalSct} SCT · ${hWeek.toFixed(1)}h</span>
+            <span class="text-[9.5px] font-bold text-slate-700 whitespace-nowrap leading-none">${totalSct} SCT · ${hWeek.toFixed(1)}h</span>
           </div>
           <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden" title="${hWeek.toFixed(1)} h/sem de 40 h máximas (${totalMods}/60 mód)">
             <div class="h-full ${barColor} rounded-full" style="width: ${pct40}%"></div>
@@ -894,7 +951,51 @@
         col.appendChild(header);
 
         const mainCourses = courses.filter(c => !c.isMinor);
-        mainCourses.forEach(course => {
+        let alignedSlots;
+        if (sem <= 6) {
+          alignedSlots = [
+            mainCourses[0] || null,
+            mainCourses[1] || null,
+            mainCourses[2] || null,
+            mainCourses[3] || null,
+            mainCourses[4] || null
+          ];
+        } else if (sem === 7) {
+          alignedSlots = [
+            mainCourses[0] || null,
+            mainCourses[1] || null,
+            mainCourses[2] || null,
+            mainCourses[3] || null,
+            { isPlaceholder: true, line: 'ingles', title: 'Inglés B2 logrado (S6)', sub: 'Aplicado en Capstone' }
+          ];
+        } else {
+          alignedSlots = [
+            mainCourses[0] || null,
+            { isPlaceholder: true, line: 'esp', title: 'Sin cátedra adicional', sub: 'Foco Práctica + Titulación' },
+            mainCourses[1] || null,
+            mainCourses[2] || null,
+            { isPlaceholder: true, line: 'ingles', title: 'Inglés B2 logrado (S6)', sub: 'Defensa bilingüe S8' }
+          ];
+        }
+
+        const rowsGrid = document.createElement('div');
+        rowsGrid.className = 'malla-rows-grid flex-1';
+
+        alignedSlots.forEach(course => {
+          if (!course || course.isPlaceholder) {
+            const ph = document.createElement('div');
+            const dimPh = currentLineFilter !== 'all' || onlyIbtHighlight || onlyHotsHighlight;
+            ph.className = `h-full w-full rounded-md border border-dashed border-slate-200/90 bg-white/45 px-2 py-1.5 flex flex-col items-center justify-center text-center select-none ${dimPh ? 'opacity-25' : ''}`;
+            if (course && course.isPlaceholder) {
+              ph.innerHTML = `
+                <span class="text-[9.5px] font-semibold text-slate-400 leading-tight">${course.title}</span>
+                <span class="text-[8.5px] text-slate-400/90 leading-tight mt-0.5">${course.sub}</span>
+              `;
+            }
+            rowsGrid.appendChild(ph);
+            return;
+          }
+
           const style = LINE_STYLES[course.line];
           const bKey = inferBloom(course);
           const bStyle = BLOOM_STYLES[bKey];
@@ -907,22 +1008,22 @@
 
           const card = document.createElement('button');
           card.type = 'button';
-          card.className = `course-card w-full text-left rounded-md bg-white p-1.5 border flex flex-col justify-between gap-1 ${style.border} ${
+          card.className = `course-card h-full w-full text-left rounded-md bg-white p-1.5 border flex flex-col justify-between overflow-hidden ${style.border} ${
             course.isTnsExit ? 'tns-exit-card' : course.ibtReq ? 'ibt-req-highlight' : ''
           } ${isVisible ? '' : 'course-dimmed'}`;
 
           const topBadge = course.isTnsExit
-            ? `<span class="inline-flex items-center px-1 py-0.2 rounded text-[9px] font-extrabold bg-teal-600 text-white leading-tight">🎓 TNS</span>`
+            ? `<span class="inline-flex items-center px-1 py-0.2 rounded text-[9px] font-extrabold bg-teal-600 text-white leading-tight shrink-0">🎓 TNS</span>`
             : course.ibtReq
-              ? `<span class="inline-flex items-center px-1 py-0.2 rounded text-[9px] font-extrabold bg-amber-400/30 text-amber-950 border border-amber-400/70 leading-tight">★ IBT</span>`
-              : `<span class="inline-block w-1.5 h-1.5 rounded-full ${style.dot} shrink-0"></span>`;
+              ? `<span class="inline-flex items-center px-1 py-0.2 rounded text-[9px] font-extrabold bg-amber-400/30 text-amber-950 border border-amber-400/70 leading-tight shrink-0">★ IBT</span>`
+              : `<span class="inline-flex items-center gap-1 text-[8.5px] font-semibold text-slate-500 leading-tight truncate"><span class="inline-block w-1.5 h-1.5 rounded-full ${style.dot} shrink-0"></span></span>`;
 
-          const modPill = `<span class="text-[8.5px] font-bold ${course.mods === 14 ? 'text-slate-600 bg-slate-100' : 'text-slate-500 bg-slate-50 border border-slate-200'} px-1 rounded whitespace-nowrap">${course.mods}m · ${course.sct} SCT</span>`;
+          const modPill = `<span class="text-[8.5px] font-bold ${course.mods === 14 ? 'text-slate-600 bg-slate-100' : 'text-slate-500 bg-slate-50 border border-slate-200'} px-1 rounded whitespace-nowrap shrink-0">${course.mods}m · ${course.sct} SCT</span>`;
 
-          const bloomPill = `<span class="px-1 py-0.2 rounded text-[8.5px] font-bold border leading-tight ${bStyle.cls}">${bStyle.short}</span>`;
-          const ibtTagsHtml = `<div class="flex flex-wrap items-center gap-0.5 pt-0.5">
+          const bloomPill = `<span class="px-1 py-0.2 rounded text-[8.5px] font-bold border leading-tight whitespace-nowrap shrink-0 ${bStyle.cls}">${bStyle.short}</span>`;
+          const ibtTagsHtml = `<div class="flex items-center gap-0.5 pt-0.5 shrink-0 overflow-hidden whitespace-nowrap">
               ${bloomPill}
-              ${showIbtBadges ? course.ibt.slice(0, 2).map(t => `<span class="px-1 py-0.2 rounded text-[8.5px] font-semibold leading-tight ${
+              ${showIbtBadges ? course.ibt.slice(0, 2).map(t => `<span class="px-1 py-0.2 rounded text-[8px] font-semibold leading-tight truncate ${
                 t === 'CERTIFIKA'
                   ? 'bg-indigo-100 text-indigo-900'
                   : course.isTnsExit
@@ -934,19 +1035,21 @@
             </div>`;
 
           card.innerHTML = `
-            <div class="space-y-1">
-              <div class="flex items-center justify-between gap-1">
+            <div class="space-y-1 min-h-0">
+              <div class="flex items-center justify-between gap-1 shrink-0">
                 ${topBadge}
                 ${modPill}
               </div>
-              <div class="text-[11px] font-bold text-slate-900 leading-tight">${course.displayTitle || course.name}</div>
+              <div class="card-title-clamp text-[10.5px] font-bold text-slate-900 leading-[1.2]">${course.displayTitle || course.name}</div>
             </div>
             ${ibtTagsHtml}
           `;
 
           card.addEventListener('click', () => openModal(course));
-          col.appendChild(card);
+          rowsGrid.appendChild(card);
         });
+
+        col.appendChild(rowsGrid);
 
         grid.appendChild(col);
       }
@@ -959,33 +1062,33 @@
         const minorBand = document.createElement('div');
         minorBand.className = 'mt-3 pt-2.5 border-t-2 border-dashed border-purple-300 grid grid-cols-8 gap-2 items-stretch';
 
-        // Summary panel spanning S1-S5
+        // Summary panel spanning S1-S5 (uniform height aligned with S6-S8 minor cards)
         const minorIntro = document.createElement('div');
-        minorIntro.className = 'col-span-5 rounded-xl bg-gradient-to-r from-purple-900 to-fuchsia-800 text-white p-3 flex flex-col justify-between shadow-sm';
+        minorIntro.className = 'minor-band-slot col-span-5 rounded-xl bg-gradient-to-r from-purple-900 to-fuchsia-800 text-white px-3 py-2.5 flex flex-col justify-between shadow-sm overflow-hidden';
         minorIntro.innerHTML = `
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-white/20 text-[10px] font-extrabold uppercase tracking-wider">✦ Carril Minor Async-First (S6–S8)</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-400/25 text-emerald-100 border border-emerald-300/30 text-[10px] font-bold">Desacoplado de Práctica S5 · Máx. 38,7 h/sem ≤ 40 h</span>
+          <div class="space-y-0.5 min-h-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-white/20 text-[9.5px] font-extrabold uppercase tracking-wider">✦ Carril Minor Async-First (S6–S8)</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-400/25 text-emerald-100 border border-emerald-300/30 text-[9.5px] font-bold">Desacoplado de Práctica S5 · Máx. 38,7 h/sem ≤ 40 h</span>
             </div>
-            <div class="text-sm font-extrabold tracking-tight">${minorLabel} (3 ramos · S6, S7 y S8)</div>
-            <p class="text-[11px] text-purple-100 leading-snug">
+            <div class="text-xs sm:text-sm font-extrabold tracking-tight truncate">${minorLabel} (3 ramos · S6, S7 y S8)</div>
+            <p class="text-[10.5px] text-purple-100 leading-tight truncate">
               ${MINOR_TRACKS[activeMinorKey].recommendedFor ? MINOR_TRACKS[activeMinorKey].recommendedFor : 'Cápsulas grabadas + LMS + clínica sincrónica opcional (17:30 o sábado AM), habilitando acceso real a estudiantes trabajadores y vespertinos.'}
             </p>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-2 mt-2 border-t border-white/15 text-[10.5px]">
-            <div><span class="text-purple-200 block text-[9px] uppercase">Créditos Minor</span><strong>+${stats.minorSct} SCT</strong></div>
-            <div><span class="text-purple-200 block text-[9px] uppercase">Horas Totales (18 sem)</span><strong>${minorHours} h cron.</strong></div>
-            <div><span class="text-purple-200 block text-[9px] uppercase">Modalidad Online</span><strong>Async-First + Clínica</strong></div>
+          <div class="grid grid-cols-3 gap-2 pt-1.5 border-t border-white/15 text-[10px] shrink-0">
+            <div><span class="text-purple-200 block text-[8.5px] uppercase leading-none">Créditos Minor</span><strong>+${stats.minorSct} SCT</strong></div>
+            <div><span class="text-purple-200 block text-[8.5px] uppercase leading-none">Horas Totales (18 sem)</span><strong>${minorHours} h cron.</strong></div>
+            <div><span class="text-purple-200 block text-[8.5px] uppercase leading-none">Modalidad Online</span><strong>Async-First + Clínica</strong></div>
           </div>
         `;
         minorBand.appendChild(minorIntro);
 
-        // Aligned Minor cards for S6, S7, S8
+        // Aligned Minor cards for S6, S7, S8 (identical height)
         for (let sem = 6; sem <= 8; sem++) {
           const mCourses = getSemesterCourses(specKey, sem).filter(c => c.isMinor);
           const slot = document.createElement('div');
-          slot.className = 'col-span-1 flex flex-col';
+          slot.className = 'minor-band-slot col-span-1 flex flex-col';
 
           if (mCourses.length > 0) {
             const course = mCourses[0];
@@ -1000,20 +1103,20 @@
 
             const card = document.createElement('button');
             card.type = 'button';
-            card.className = `course-card minor-card w-full h-full text-left rounded-xl p-2 flex flex-col justify-between gap-1.5 ${isVisible ? '' : 'course-dimmed'}`;
+            card.className = `course-card minor-card w-full h-full text-left rounded-xl p-2 flex flex-col justify-between overflow-hidden ${isVisible ? '' : 'course-dimmed'}`;
             card.innerHTML = `
-              <div class="space-y-1">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-purple-600 text-white">✦ S${sem} MINOR</span>
-                  <span class="text-[9px] font-bold text-purple-900 bg-purple-100 px-1 rounded whitespace-nowrap">${course.mods}m · ${course.sct} SCT</span>
+              <div class="space-y-1 min-h-0">
+                <div class="flex items-center justify-between gap-1 shrink-0">
+                  <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold bg-purple-600 text-white whitespace-nowrap">✦ S${sem} MINOR</span>
+                  <span class="text-[8.5px] font-bold text-purple-900 bg-purple-100 px-1 rounded whitespace-nowrap">${course.mods}m · ${course.sct} SCT</span>
                 </div>
-                <div class="text-[11px] font-bold text-slate-900 leading-tight">${course.displayTitle || course.name}</div>
+                <div class="card-title-clamp text-[10.5px] font-bold text-slate-900 leading-[1.2]">${course.displayTitle || course.name}</div>
               </div>
-              <div class="space-y-1 pt-1 border-t border-purple-200/70">
-                <div class="text-[9.5px] font-semibold text-purple-800">${hSem} h cron. (${hSem/2}h D + ${hSem/2}h A)</div>
-                <div class="flex flex-wrap items-center gap-1">
-                  <span class="px-1 py-0.2 rounded text-[8.5px] font-bold border leading-tight ${bStyle.cls}">${bStyle.short}</span>
-                  ${showIbtBadges ? course.ibt.slice(0, 2).map(t => `<span class="px-1 py-0.2 rounded text-[8.5px] font-semibold bg-purple-100 text-purple-900 leading-tight">${t}</span>`).join('') : ''}
+              <div class="space-y-0.5 pt-1 border-t border-purple-200/70 shrink-0">
+                <div class="text-[9px] font-semibold text-purple-800 whitespace-nowrap truncate">${hSem} h cron. (${hSem/2}h D + ${hSem/2}h A)</div>
+                <div class="flex items-center gap-0.5 overflow-hidden whitespace-nowrap">
+                  <span class="px-1 py-0.2 rounded text-[8.5px] font-bold border leading-tight shrink-0 ${bStyle.cls}">${bStyle.short}</span>
+                  ${showIbtBadges ? course.ibt.slice(0, 2).map(t => `<span class="px-1 py-0.2 rounded text-[8px] font-semibold bg-purple-100 text-purple-900 leading-tight truncate">${t}</span>`).join('') : ''}
                 </div>
               </div>
             `;
@@ -1138,7 +1241,7 @@
         semSec.innerHTML = `<h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 px-1">${semTitle}</h3>`;
 
         const grid = document.createElement('div');
-        grid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-3';
+        grid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-stretch auto-rows-fr';
 
         list.forEach(course => {
           const ficha = getFicha(course);
@@ -1148,7 +1251,7 @@
           const hSem = Math.round((course.mods * 40 / 60) * 18);
 
           const card = document.createElement('article');
-          card.className = `rounded-xl bg-white p-4 border shadow-2xs space-y-2.5 ${style.border} ${
+          card.className = `h-full rounded-xl bg-white p-4 border shadow-2xs flex flex-col gap-2.5 ${style.border} ${
             course.isMinor ? 'minor-card' : course.isTnsExit ? 'tns-exit-card' : course.ibtReq ? 'ibt-req-highlight' : ''
           }`;
 
@@ -1160,6 +1263,8 @@
                 ? '<span class="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold bg-amber-400/35 text-amber-950 border border-amber-400/70">★ IBT</span>'
                 : '<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-100 text-slate-700">Complementaria</span>';
 
+          const lineTag = `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-slate-50 text-slate-700 border border-slate-200"><span class="inline-block w-1.5 h-1.5 rounded-full ${style.dot}"></span>${style.short}</span>`;
+
           const contHtml = ficha.cont.map(item => {
             const parts = item.split(':');
             if (parts.length > 1) {
@@ -1169,21 +1274,22 @@
           }).join('');
 
           card.innerHTML = `
-            <div class="flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-slate-200/80">
-              <div class="space-y-1">
+            <div class="min-h-[58px] flex flex-col justify-between gap-1.5 pb-2 border-b border-slate-200/80 shrink-0">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <div class="flex flex-wrap items-center gap-1.5">
                   ${badge}
+                  ${lineTag}
                   <span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold border ${bStyle.cls}">${bStyle.short}</span>
-                  <span class="text-[10px] font-bold text-slate-500">${course.mods}m · ${course.sct} SCT · ${hSem}h</span>
                 </div>
-                <h4 class="text-sm font-extrabold text-slate-900 leading-snug">${course.name}</h4>
+                <span class="text-[10px] font-bold text-slate-500 whitespace-nowrap">${course.mods}m · ${course.sct} SCT · ${hSem}h</span>
               </div>
+              <h4 class="text-sm font-extrabold text-slate-900 leading-snug">${course.name}</h4>
             </div>
-            <div class="rounded-lg bg-blue-50/70 border border-blue-200/80 px-3 py-2">
+            <div class="min-h-[72px] flex flex-col justify-center rounded-lg bg-blue-50/70 border border-blue-200/80 px-3 py-2 shrink-0">
               <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-blue-900">Competencia clave</div>
               <p class="text-xs font-semibold text-slate-800 leading-snug mt-0.5">${ficha.comp}</p>
             </div>
-            <div>
+            <div class="flex-1 flex flex-col">
               <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">5 Contenidos claves</div>
               <ol class="list-decimal pl-4 space-y-1 text-[11.5px] text-slate-700">${contHtml}</ol>
             </div>
@@ -1317,18 +1423,18 @@
 
         days.forEach(d => {
           const cell = document.createElement('div');
-          cell.className = 'rounded-xl bg-slate-50 border border-slate-200 p-2 space-y-1.5 min-h-[110px]';
+          cell.className = 'rounded-xl bg-slate-50 border border-slate-200 p-2 grid auto-rows-[56px] gap-1.5 min-h-[110px]';
           ONLINE_MINORS_DATA.forEach(m => {
             m.courses.slice(0, minorSize).forEach(c => {
               if (c.slotIdx === sl.idx && c.days.includes(d)) {
                 const chip = document.createElement('div');
-                chip.className = `rounded-lg border p-1.5 space-y-0.5 ${m.soft}`;
+                chip.className = `h-full rounded-lg border p-1.5 flex flex-col justify-between overflow-hidden ${m.soft}`;
                 chip.innerHTML = `
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="px-1.5 py-0.2 rounded text-[8.5px] font-extrabold text-white ${m.color}">${m.name.replace('Minor en ', '')} · S${c.sem}</span>
-                    <span class="text-[8.5px] font-bold text-slate-600">3m</span>
+                  <div class="flex items-center justify-between gap-1 shrink-0">
+                    <span class="px-1.5 py-0.2 rounded text-[8.5px] font-extrabold text-white truncate ${m.color}">${m.name.replace('Minor en ', '')} · S${c.sem}</span>
+                    <span class="text-[8.5px] font-bold text-slate-600 shrink-0">3m</span>
                   </div>
-                  <div class="text-[10px] font-bold text-slate-900 leading-tight">${c.name}</div>
+                  <div class="text-[10px] font-bold text-slate-900 leading-tight line-clamp-2">${c.name}</div>
                 `;
                 cell.appendChild(chip);
               }
@@ -1343,26 +1449,28 @@
       intro.appendChild(tableWrap);
       wrap.appendChild(intro);
 
-      // Summary cards of all 7 Minors
+      // Summary cards of all Minors (equal height)
       const cardsGrid = document.createElement('section');
-      cardsGrid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3';
+      cardsGrid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 items-stretch auto-rows-fr';
       ONLINE_MINORS_DATA.forEach(m => {
         const list = m.courses.slice(0, minorSize);
         const totSct = list.reduce((a, c) => a + c.sct, 0);
         const totH = list.reduce((a, c) => a + c.h, 0);
         const card = document.createElement('div');
-        card.className = `rounded-xl bg-white border p-3.5 shadow-2xs space-y-2`;
+        card.className = `h-full rounded-xl bg-white border p-3.5 shadow-2xs flex flex-col justify-between gap-2`;
         card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded text-[9.5px] font-extrabold text-white ${m.color}">${m.cat}</span>
-            <span class="text-[10.5px] font-bold text-slate-600">+${totSct} SCT · ${totH} h</span>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded text-[9.5px] font-extrabold text-white ${m.color}">${m.cat}</span>
+              <span class="text-[10.5px] font-bold text-slate-600">+${totSct} SCT · ${totH} h</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900">${m.name}</h3>
+            <div class="text-[10.5px] font-bold text-purple-800 bg-purple-50 border border-purple-200 rounded-md px-2 py-1">${m.rec}</div>
+            <ol class="list-decimal pl-4 space-y-1 text-[11px] text-slate-700">
+              ${list.map(c => `<li><strong>S${c.sem} (${c.mods}m · ${c.sct} SCT):</strong> ${c.name} <span class="text-slate-500">[${c.days.join('/')} ${c.slot}]</span></li>`).join('')}
+            </ol>
           </div>
-          <h3 class="text-sm font-extrabold text-slate-900">${m.name}</h3>
-          <div class="text-[10.5px] font-bold text-purple-800 bg-purple-50 border border-purple-200 rounded-md px-2 py-1">${m.rec}</div>
-          <ol class="list-decimal pl-4 space-y-1 text-[11px] text-slate-700">
-            ${list.map(c => `<li><strong>S${c.sem} (${c.mods}m · ${c.sct} SCT):</strong> ${c.name} <span class="text-slate-500">[${c.days.join('/')} ${c.slot}]</span></li>`).join('')}
-          </ol>
-          <div class="text-[10px] text-indigo-900 bg-indigo-50 rounded-lg px-2 py-1 border border-indigo-200">
+          <div class="text-[10px] text-indigo-900 bg-indigo-50 rounded-lg px-2 py-1 border border-indigo-200 shrink-0">
             <strong>CERTIFIKA:</strong> ${m.cert}
           </div>
         `;
