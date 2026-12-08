@@ -7,51 +7,87 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --mck-navy: #051C2C;
+      --mck-navy-mid: #0D2C44;
+      --mck-navy-border: #1A3B56;
+      --mck-electric: #2251FF;
+      --mck-cyan: #00A9F4;
+      --mck-teal: #027B7F;
+      --mck-plum: #3D2C6D;
+      --mck-brass: #946B16;
+      --mck-canvas: #F4F6F8;
+      --mck-rule: #D4DCE4;
+    }
     @page {
       size: A4 landscape;
       margin: 6mm;
     }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--mck-canvas);
+      color: var(--mck-navy);
+    }
+    .mck-serif {
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      letter-spacing: -0.015em;
     }
     .course-card {
-      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      border-radius: 2px;
+      border-color: #D5DDE5;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
     .course-card:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.16);
+      border-top-color: #2251FF;
+      border-right-color: #2251FF;
+      border-bottom-color: #2251FF;
+      box-shadow: 0 6px 16px -4px rgba(5, 28, 44, 0.14);
     }
     .course-dimmed {
-      opacity: 0.2;
-      filter: grayscale(60%);
+      opacity: 0.18;
+      filter: grayscale(75%);
     }
     .ibt-req-highlight {
-      box-shadow: 0 0 0 1.25px rgba(217, 119, 6, 0.48);
-      background-color: #fffbeb;
+      background-color: #FAF8F3;
+      border-top-color: #DFC997;
+      border-right-color: #DFC997;
+      border-bottom-color: #DFC997;
     }
     .tns-exit-card {
-      box-shadow: 0 0 0 1.5px rgba(13, 148, 136, 0.55);
-      background-color: #f0fdfa;
+      background-color: #F2F8F8;
+      border-top-color: #93C6C8;
+      border-right-color: #93C6C8;
+      border-bottom-color: #93C6C8;
     }
     .minor-card {
-      border: 1.5px dashed #9333ea !important;
-      background: linear-gradient(135deg, #faf5ff 0%, #fdf4ff 100%) !important;
-      box-shadow: 0 2px 8px -2px rgba(147, 51, 234, 0.18);
+      border-radius: 2px !important;
+      border: 1px dashed #3D2C6D !important;
+      border-left: 4px solid #3D2C6D !important;
+      background: #F7F6FB !important;
+      box-shadow: none;
+    }
+    .minor-card:hover {
+      border-color: #2251FF !important;
+      border-left-color: #2251FF !important;
+      box-shadow: 0 6px 16px -4px rgba(5, 28, 44, 0.14) !important;
     }
     .malla-col-header {
       height: 40px;
     }
     .malla-rows-grid {
       display: grid;
-      grid-template-rows: repeat(5, 104px);
-      gap: 0.375rem;
+      grid-template-rows: repeat(4, 108px);
+      gap: 0.65rem;
+    }
+    .malla-english-slot {
+      height: 108px;
+      margin-top: 1.3rem;
     }
     .minor-band-slot {
-      height: 114px;
+      height: 116px;
     }
     .card-title-clamp {
       display: -webkit-box;
@@ -59,16 +95,43 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    @media print {
-      .malla-rows-grid {
-        grid-template-rows: repeat(5, 86px);
-        gap: 0.25rem;
-      }
-      .minor-band-slot {
-        height: 96px;
-      }
+    .ibt-pill-link {
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+    }
+    .ibt-pill-link:hover,
+    .ibt-pill-link:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 1.5px #2251FF;
+      outline: none;
+    }
+    .ibt-anchor-card {
+      scroll-margin-top: 24px;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    }
+    @keyframes ibtPulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(34, 81, 255, 0.5), 0 0 0 2.5px #2251FF; }
+      65% { box-shadow: 0 0 0 10px rgba(34, 81, 255, 0), 0 0 0 2.5px #2251FF; }
+      100% { box-shadow: 0 0 0 0 rgba(34, 81, 255, 0), 0 0 0 2px #2251FF; }
+    }
+    .ibt-target-active {
+      border-color: #2251FF !important;
+      background-color: #F4F7FF !important;
+      box-shadow: 0 0 0 2px #2251FF;
+      animation: ibtPulseHighlight 1.1s ease-out 1;
     }
     @media print {
+      .malla-rows-grid {
+        grid-template-rows: repeat(4, 88px);
+        gap: 0.375rem;
+      }
+      .malla-english-slot {
+        height: 88px;
+        margin-top: 0.75rem;
+      }
+      .minor-band-slot {
+        height: 98px;
+      }
       body {
         background: #ffffff !important;
         -webkit-print-color-adjust: exact;
@@ -79,7 +142,8 @@
       }
       .landscape-sheet {
         box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
+        border: 1px solid #C5D0DB !important;
+        border-top: 3px solid #051C2C !important;
         break-inside: avoid;
         page-break-after: always;
         margin: 0 !important;
@@ -94,104 +158,92 @@
 <body class="min-h-screen antialiased">
   <div class="max-w-[1680px] mx-auto px-3 sm:px-5 py-3 space-y-3">
 
-    <!-- Compact Landscape Toolbar Header -->
-    <header class="no-print bg-slate-900 text-white rounded-xl px-4 py-3 shadow-sm border border-slate-800 space-y-2.5">
-      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-2">
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight">
-            Malla IBT · 8 Semestres + Minor Cruzado (≤ 40 h/sem)
-          </h1>
-          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-400/20 text-purple-200 border border-purple-400/35">
-            ✦ Minor S6–S8 Async-First (≤ 38,7 h/s)
-          </span>
-          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-400/20 text-emerald-200 border border-emerald-400/35">
-            4 Ramos Base + Línea Inglés (S1–S6)
-          </span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-1.5">
-          <div class="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700">
-            <button id="mode-single" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 transition">
-              1 Malla
-            </button>
-            <button id="mode-all" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition">
-              Las 5 Mallas
-            </button>
-            <button id="mode-fichas" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold text-amber-300 hover:text-white transition">
-              Fichas (32+)
-            </button>
-            <button id="mode-minors" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold text-purple-300 hover:text-white transition">
-              Minors 17:30
-            </button>
+    <!-- McKinsey & Co. Corporate Website Header & Navigation -->
+    <header class="no-print bg-[#051C2C] text-white rounded-[2px] shadow-sm border-t-[3px] border-t-[#2251FF] border-x border-b border-[#163852] overflow-hidden">
+      <!-- Masthead Content -->
+      <div class="px-4 sm:px-6 py-3.5 space-y-3">
+        <!-- Top Row: Page Title + Print button on the right -->
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div id="masthead-kicker" class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#00A9F4]">CAPE 2028 · Ingeniería con Base Tecnológica</div>
+            <h1 id="masthead-title" class="mck-serif text-lg sm:text-2xl font-bold tracking-tight text-white leading-snug">
+              Propuesta malla profesional de 8 Semestres + Minors
+            </h1>
           </div>
 
-          <button id="toggle-only-ibt" type="button" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-amber-400/50 bg-amber-400/15 text-amber-200 hover:bg-amber-400/25 transition">
-            <span>★</span>
-            <span id="only-ibt-label">Solo Requisitos IBT: OFF</span>
-          </button>
-
-          <button id="toggle-only-hots" type="button" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-fuchsia-400/50 bg-fuchsia-400/15 text-fuchsia-200 hover:bg-fuchsia-400/25 transition">
-            <span id="only-hots-label">Solo Bloom L4–L6: OFF</span>
-          </button>
-
-          <button id="toggle-ibt-badges" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
-            <span>Pilares/AG: ON</span>
-          </button>
-
-          <button id="btn-print" type="button" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition">
-            <span>Imprimir Landscape</span>
+          <button id="btn-print" type="button" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-[2px] bg-[#2251FF] hover:bg-[#1B42D6] text-white transition cursor-pointer">
+            <span>Imprimir propuesta</span>
           </button>
         </div>
-      </div>
 
-      <!-- Second row: Specialty + Minor Cruzado selector + Minor Depth + Line filter -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
-        <div class="flex flex-wrap items-center gap-3">
-          <div id="specialty-tabs-wrap" class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Especialidad:</span>
-            <div id="specialty-tabs" class="flex flex-wrap gap-1" role="tablist" aria-label="5 Especialidades"></div>
-          </div>
+        <!-- Second Row: Professional vs Technical (TNS) career proposal buttons -->
+        <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[#163852]" role="group" aria-label="Seleccionar propuesta de carreras">
+          <button id="btn-view-prof" type="button" aria-pressed="true" class="select-none inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-[2px] border border-[#00A9F4] bg-[#00A9F4] text-[#051C2C] shadow-xs transition cursor-pointer">
+            <span id="dot-view-prof" class="inline-block w-2 h-2 rounded-full bg-[#051C2C]"></span>
+            <span>Ver propuesta de carreras profesionales</span>
+          </button>
+          <button id="btn-view-tns" type="button" aria-pressed="false" class="select-none inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-[2px] border border-[#274B69] bg-[#0D2C44] text-[#C5D2DE] hover:bg-[#133B5C] hover:border-[#00A9F4] hover:text-white transition cursor-pointer">
+            <span id="dot-view-tns" class="inline-block w-2 h-2 rounded-full bg-[#4A6B88]"></span>
+            <span>Ver propuesta de carreras técnicas</span>
+          </button>
+        </div>
 
-          <div class="flex flex-wrap items-center gap-1.5">
-            <label for="minor-select" class="text-[11px] font-semibold uppercase tracking-wider text-purple-300">✦ Minor (S6–S8):</label>
-            <select id="minor-select" class="text-xs font-bold bg-purple-950/70 border border-purple-500/50 rounded-lg px-2.5 py-1 text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-400">
-              <option value="none">Sin Minor (solo 4 ramos · 180 SCT)</option>
-              <option value="ia">Minor en Inteligencia Artificial</option>
-              <option value="ciencia_datos">Minor en Ciencia de Datos</option>
-              <option value="desarrollo">Minor en Desarrollo de Software</option>
-              <option value="ciberseguridad">Minor en Ciberseguridad</option>
-              <option value="redes_2032">Minor en Infraestructura y Redes 2032</option>
-              <option value="robotica">Minor en Robótica y Sistemas Ciberfísicos (Physical AI)</option>
-            </select>
+        <!-- Third Row: Specialty + Minor Cruzado selector + Line filter -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[#163852]">
+          <div class="flex flex-wrap items-center gap-3">
+            <div id="specialty-tabs-wrap" class="flex flex-wrap items-center gap-1.5">
+              <span id="specialty-label" class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#8FA6B8]">Especialidad:</span>
+              <div id="specialty-tabs" class="flex flex-wrap gap-1" role="tablist" aria-label="5 Especialidades"></div>
+            </div>
 
-            <div id="minor-size-wrap" class="inline-flex rounded-lg bg-slate-800 p-0.5 border border-purple-500/40">
-              <button id="minor-3" type="button" class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-600 text-white transition">
-                3 ramos (+14 SCT · S6–S8)
-              </button>
-              <button id="minor-4" type="button" class="px-2 py-0.5 rounded text-[11px] font-semibold text-slate-300 hover:text-white transition">
-                Async-First (S6–S8)
-              </button>
+            <div id="minor-controls-wrap" class="flex flex-wrap items-center gap-1.5">
+              <label for="minor-select" class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#8FA6B8]">Minor (S6–S8):</label>
+              <select id="minor-select" class="text-xs font-semibold bg-[#0D2C44] border border-[#274B69] rounded-[2px] px-2.5 py-1 text-white focus:outline-none focus:border-[#00A9F4]">
+                <option value="none">Sin Minor (solo 4 ramos · 176 SCT)</option>
+                <option value="ia">Minor en Inteligencia Artificial</option>
+                <option value="ciencia_datos">Minor en Ciencia de Datos</option>
+                <option value="desarrollo">Minor en Desarrollo de Software</option>
+                <option value="ciberseguridad">Minor en Ciberseguridad</option>
+                <option value="redes_2032">Minor en Redes e Infraestructura Cloud</option>
+                <option value="robotica">Minor en Robótica y Sistemas Ciberfísicos (Physical AI)</option>
+              </select>
             </div>
           </div>
-        </div>
 
-        <div class="flex flex-wrap items-center gap-1.5 ml-auto">
-          <label for="line-filter" class="text-[11px] font-semibold text-slate-400">Línea:</label>
-          <select id="line-filter" class="text-xs font-medium bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="all">Todas las líneas (ordenadas por fila)</option>
-            <option value="ciencias">1. Ciencias Básicas y Matemáticas</option>
-            <option value="prog">2. Programación y Algoritmia</option>
-            <option value="arq">3. Arquitectura y Redes</option>
-            <option value="datos">4. Datos e IA</option>
-            <option value="ing">5. Ingeniería, Gestión y Ética</option>
-            <option value="esp">6. Disciplinar de Especialidad (S4–S8)</option>
-            <option value="ibt">7. Núcleo IBT Transversal (S4–S8)</option>
-            <option value="tns">8. Hito Salida Intermedia TNS (S5)</option>
-            <option value="ingles">9. Línea Paralela Inglés Técnico (S1–S6)</option>
-            <option value="minor">10. ✦ Asignaturas del Minor Cruzado (S6–S8)</option>
-          </select>
+          <div class="flex flex-wrap items-center gap-1.5 ml-auto">
+            <label for="line-filter" class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#8FA6B8]">Línea formativa:</label>
+            <select id="line-filter" class="text-xs font-medium bg-[#0D2C44] border border-[#274B69] rounded-[2px] px-2.5 py-1 text-white focus:outline-none focus:border-[#00A9F4]">
+              <option value="all">Todas las líneas formativas</option>
+              <option value="ciencias">1. Ciencias Básicas y Matemáticas</option>
+              <option value="prog">2. Programación y Algoritmia</option>
+              <option value="arq">3. Arquitectura y Redes</option>
+              <option value="datos">4. Datos e IA</option>
+              <option value="ing">5. Ingeniería, Gestión y Ética</option>
+              <option value="esp">6. Disciplinar de Especialidad (S4–S8)</option>
+              <option value="ibt">7. Núcleo IBT Transversal (S4–S8)</option>
+              <option value="tns">8. Hito Salida Intermedia TNS (S5)</option>
+              <option value="ingles">9. Línea Paralela Inglés Técnico (S1–S6)</option>
+              <option value="minor">10. Asignaturas del Minor Cruzado (S6–S8)</option>
+            </select>
+          </div>
         </div>
       </div>
+
+      <!-- Bottom Website Navigation Bar (aligned right at bottom of banner) -->
+      <nav aria-label="Navegación principal" class="bg-[#03131F] px-4 sm:px-6 border-t border-[#163852] flex flex-wrap items-center justify-end gap-1 sm:gap-2">
+        <button id="mode-single" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-white border-b-[3px] border-[#00A9F4] bg-[#0A253A]/60 transition cursor-pointer">
+          Mallas
+        </button>
+        <button id="mode-fichas" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+          Detalle de Asignaturas
+        </button>
+        <button id="mode-minors" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+          Minors
+        </button>
+        <button id="mode-ibt" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+          Ingenierías IBT
+        </button>
+      </nav>
     </header>
 
     <!-- Landscape 8-Semester Mallas Container -->
@@ -199,66 +251,69 @@
 
   </div>
 
-  <!-- Course Detail Modal -->
-  <div id="course-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-5 py-4 bg-slate-900 text-white flex items-start justify-between gap-4 shrink-0">
+  <!-- Course Detail Modal (McKinsey Exhibit Detail) -->
+  <div id="course-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-[#051C2C]/65 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-[2px] max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-[#C5D0DB] border-t-[3px] border-t-[#2251FF] overflow-hidden">
+      <div class="px-5 py-4 bg-[#051C2C] text-white flex items-start justify-between gap-4 shrink-0">
         <div>
-          <div id="modal-meta" class="text-xs font-semibold uppercase tracking-wider text-slate-300"></div>
-          <h3 id="modal-title" class="text-lg font-bold mt-0.5"></h3>
+          <div id="modal-meta" class="text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#00A9F4]"></div>
+          <h3 id="modal-title" class="mck-serif text-lg sm:text-xl font-bold mt-0.5 text-white"></h3>
         </div>
-        <button id="modal-close" type="button" class="text-slate-300 hover:text-white rounded-lg p-1 text-xl leading-none" aria-label="Cerrar">&times;</button>
+        <button id="modal-close" type="button" class="text-[#9FB2C4] hover:text-white rounded-[2px] p-1 text-xl leading-none" aria-label="Cerrar">&times;</button>
       </div>
-      <div class="p-5 space-y-3.5 text-sm overflow-y-auto">
-        <div id="modal-ibt-status" class="rounded-xl p-2.5 text-xs font-semibold"></div>
-        <div class="rounded-xl bg-blue-50/80 border border-blue-200 p-3 space-y-1">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-blue-900">Competencia Clave a Alcanzar</div>
-          <p id="modal-comp" class="text-xs sm:text-sm font-semibold text-slate-900 leading-snug"></p>
+      <div class="p-5 space-y-4 text-sm overflow-y-auto">
+        <div id="modal-ibt-status" class="rounded-[2px] p-2.5 text-xs font-semibold"></div>
+        <div class="rounded-[2px] bg-[#F4F7FF] border border-[#D4E0FF] border-l-[3px] border-l-[#2251FF] p-3.5 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#2251FF]">Competencia Clave a Alcanzar</div>
+          <p id="modal-comp" class="text-xs sm:text-sm font-semibold text-[#051C2C] leading-snug"></p>
         </div>
         <div class="space-y-1.5">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">5 Contenidos Claves</div>
-          <ol id="modal-cont" class="space-y-1.5 text-xs text-slate-700 list-decimal pl-5"></ol>
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#52687A]">5 Contenidos Claves</div>
+          <ol id="modal-cont" class="space-y-1.5 text-xs text-[#243B4E] list-decimal pl-5"></ol>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] pt-1">
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="font-bold text-slate-500 uppercase text-[9.5px]">Módulos (40m)</div>
-            <div id="modal-mods" class="font-semibold text-slate-900 mt-0.5"></div>
+          <div class="p-2.5 rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5]">
+            <div class="font-bold text-[#52687A] uppercase tracking-wider text-[9.5px]">Módulos (40m)</div>
+            <div id="modal-mods" class="font-semibold text-[#051C2C] mt-0.5"></div>
           </div>
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="font-bold text-slate-500 uppercase text-[9.5px]">SCT (18 sem)</div>
-            <div id="modal-sct" class="font-semibold text-slate-900 mt-0.5"></div>
+          <div class="p-2.5 rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5]">
+            <div class="font-bold text-[#52687A] uppercase tracking-wider text-[9.5px]">SCT (18 sem)</div>
+            <div id="modal-sct" class="font-semibold text-[#051C2C] mt-0.5"></div>
           </div>
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="font-bold text-slate-500 uppercase text-[9.5px]">Línea</div>
-            <div id="modal-line" class="font-semibold text-slate-900 mt-0.5"></div>
+          <div class="p-2.5 rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5]">
+            <div class="font-bold text-[#52687A] uppercase tracking-wider text-[9.5px]">Línea</div>
+            <div id="modal-line" class="font-semibold text-[#051C2C] mt-0.5"></div>
           </div>
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="font-bold text-slate-500 uppercase text-[9.5px]">Bloom Salida</div>
-            <div id="modal-bloom" class="font-semibold text-slate-900 mt-0.5"></div>
+          <div class="p-2.5 rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5]">
+            <div class="font-bold text-[#52687A] uppercase tracking-wider text-[9.5px]">Bloom Salida</div>
+            <div id="modal-bloom" class="font-semibold text-[#051C2C] mt-0.5"></div>
           </div>
         </div>
         <div class="space-y-1.5">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Mapeo Acredita CI / Hito Curricular</div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#52687A]">Mapeo Acredita CI / Hito Curricular</div>
           <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Floating Instant Tooltip for IBT Pillars (P1-P9) and Graduate Attributes -->
+  <div id="ibt-tooltip" class="no-print fixed z-[80] hidden pointer-events-none max-w-xs rounded-[2px] bg-[#051C2C] text-white px-3 py-2 shadow-xl border border-[#1E435F] border-l-[3px] border-l-[#00A9F4] text-[11px] leading-snug"></div>
+
   <script>
     const LINE_ORDER = ['ciencias', 'prog', 'arq', 'datos', 'ing', 'esp', 'ibt', 'tns', 'ingles', 'minor'];
 
     const LINE_STYLES = {
-      ciencias: { short: '1. Ciencias y Mat.', label: 'Ciencias Básicas y Matemáticas', border: 'border-l-4 border-l-sky-500 border-slate-200', dot: 'bg-sky-500' },
-      prog: { short: '2. Programación', label: 'Programación y Algoritmia', border: 'border-l-4 border-l-indigo-500 border-slate-200', dot: 'bg-indigo-500' },
-      arq: { short: '3. Arq. y Redes', label: 'Arquitectura y Redes', border: 'border-l-4 border-l-cyan-600 border-slate-200', dot: 'bg-cyan-600' },
-      datos: { short: '4. Datos e IA', label: 'Datos e IA', border: 'border-l-4 border-l-violet-500 border-slate-200', dot: 'bg-violet-500' },
-      ing: { short: '5. Ing. y Ética', label: 'Ingeniería, Gestión y Ética', border: 'border-l-4 border-l-amber-500 border-slate-200', dot: 'bg-amber-500' },
-      esp: { short: '6. Especialidad', label: 'Disciplinar de Especialidad', border: 'border-l-4 border-l-emerald-600 border-slate-200', dot: 'bg-emerald-600' },
-      ibt: { short: '7. Núcleo IBT', label: 'Núcleo IBT Transversal (S4–S8)', border: 'border-l-4 border-l-rose-600 border-rose-200', dot: 'bg-rose-600' },
-      tns: { short: '8. Salida TNS', label: 'Hito Salida Intermedia TNS (S5)', border: 'border-l-4 border-l-teal-600 border-teal-300', dot: 'bg-teal-600' },
-      ingles: { short: '9. Inglés S1–S6', label: 'Línea Paralela Inglés Técnico (S1–S6)', border: 'border-l-4 border-l-blue-500 border-blue-200', dot: 'bg-blue-500' },
-      minor: { short: '10. Minor S6–S8', label: 'Minor Cruzado Optativo (S6–S8)', border: 'border-purple-500', dot: 'bg-purple-600' }
+      ciencias: { short: '1. Ciencias y Mat.', label: 'Ciencias Básicas y Matemáticas', border: 'border-l-4 border-l-[#00A9F4] border-[#D5DDE5]', dot: 'bg-[#00A9F4]' },
+      prog: { short: '2. Programación', label: 'Programación y Algoritmia', border: 'border-l-4 border-l-[#2251FF] border-[#D5DDE5]', dot: 'bg-[#2251FF]' },
+      arq: { short: '3. Arq. y Redes', label: 'Arquitectura y Redes', border: 'border-l-4 border-l-[#051C2C] border-[#D5DDE5]', dot: 'bg-[#051C2C]' },
+      datos: { short: '4. Datos e IA', label: 'Datos e IA', border: 'border-l-4 border-l-[#1B6EC2] border-[#D5DDE5]', dot: 'bg-[#1B6EC2]' },
+      ing: { short: '5. Ing. y Ética', label: 'Ingeniería, Gestión y Ética', border: 'border-l-4 border-l-[#946B16] border-[#D5DDE5]', dot: 'bg-[#946B16]' },
+      esp: { short: '6. Especialidad', label: 'Disciplinar de Especialidad', border: 'border-l-4 border-l-[#027B7F] border-[#D5DDE5]', dot: 'bg-[#027B7F]' },
+      ibt: { short: '7. Núcleo IBT', label: 'Núcleo IBT Transversal (S4–S8)', border: 'border-l-4 border-l-[#7A2038] border-[#D5DDE5]', dot: 'bg-[#7A2038]' },
+      tns: { short: '8. Salida TNS', label: 'Hito Salida Intermedia TNS (S5)', border: 'border-l-4 border-l-[#0B5563] border-[#B6D4D8]', dot: 'bg-[#0B5563]' },
+      ingles: { short: '9. Inglés S1–S6', label: 'Línea Paralela Inglés Técnico (S1–S6)', border: 'border-l-4 border-l-[#526D85] border-[#CDD7E0]', dot: 'bg-[#526D85]' },
+      minor: { short: '10. Minor S6–S8', label: 'Minor Cruzado Optativo (S6–S8)', border: 'border-[#3D2C6D]', dot: 'bg-[#3D2C6D]' }
     };
 
 
@@ -276,10 +331,10 @@
     }
 
     const BLOOM_STYLES = {
-      L3: { short: 'L3 Aplicar', full: 'L3 — Aplicar (Base habilitante)', cls: 'bg-slate-200/80 text-slate-700 border-slate-300' },
-      L4: { short: 'L4 Analizar', full: 'L4 — Analizar (HOTS)', cls: 'bg-sky-100 text-sky-900 border-sky-300' },
-      L5: { short: 'L5 Evaluar', full: 'L5 — Evaluar (HOTS)', cls: 'bg-violet-100 text-violet-900 border-violet-300' },
-      L6: { short: 'L6 Crear', full: 'L6 — Crear (HOTS)', cls: 'bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300 font-extrabold' }
+      L3: { short: 'L3 Aplicar', full: 'L3 — Aplicar (Base habilitante)', cls: 'bg-[#EDF1F5] text-[#334E68] border-[#C9D3DF]' },
+      L4: { short: 'L4 Analizar', full: 'L4 — Analizar (HOTS)', cls: 'bg-[#E3F4FE] text-[#005A8D] border-[#9CD8FC]' },
+      L5: { short: 'L5 Evaluar', full: 'L5 — Evaluar (HOTS)', cls: 'bg-[#E4EAFF] text-[#1A3CB8] border-[#A9BCFF]' },
+      L6: { short: 'L6 Crear', full: 'L6 — Crear (HOTS)', cls: 'bg-[#051C2C] text-white border-[#051C2C] font-extrabold' }
     };
 
     function inferBloom(course) {
@@ -411,17 +466,17 @@
         }
       },
       redes_2032: {
-        label: 'Minor en Infraestructura y Redes 2032',
+        label: 'Minor en Redes e Infraestructura Cloud',
         courses: {
-          5: { name: 'Green Networking, Eficiencia Energética y Regulación Telco', mods: 8, sct: 4, bloom: 'L5', ibt: ['Minor Redes', 'P5'], desc: 'Asignatura de entrada del Minor 2032 (8 mód.): sostenibilidad de data centers, regulación SUBTEL y eficiencia energética.' },
-          6: { name: 'Enrutamiento Avanzado, SDN y Programabilidad (NetDevOps)', mods: 14, sct: 6, bloom: 'L5', ibt: ['Minor Redes', 'P4'], desc: 'Asignatura troncal de Redes 2032 (14 mód.): SDN, automatización como código y redes programables.' },
+          5: { name: 'Green Networking, Eficiencia Energética y Regulación Telco', mods: 8, sct: 4, bloom: 'L5', ibt: ['Minor Redes', 'P5'], desc: 'Asignatura de entrada del Minor (8 mód.): sostenibilidad de data centers, regulación SUBTEL y eficiencia energética.' },
+          6: { name: 'Enrutamiento Avanzado, SDN y Programabilidad (NetDevOps)', mods: 14, sct: 6, bloom: 'L5', ibt: ['Minor Redes', 'P4'], desc: 'Asignatura troncal de Redes e Infraestructura Cloud (14 mód.): SDN, automatización como código y redes programables.' },
           7: { name: 'Electivo: Redes Satelitales NTN / 6G / Minería Autónoma', mods: 8, sct: 4, bloom: 'L5', ibt: ['Minor Redes', 'AG11'], desc: 'Electivo de 8 mód. en conectividad híbrida LEO/5G/6G e infraestructura productiva.' },
           8: { name: 'Redes Autónomas (AIOps), Agentes y Gemelos Digitales', mods: 14, sct: 6, bloom: 'L6', ibt: ['Minor Redes', 'P6'], desc: 'Cierre avanzado del Minor de 4 ramos (14 mód.): operación autónoma de red con IA y Network Digital Twins.' }
         }
       },
       robotica: {
         label: 'Minor en Robótica y Sistemas Ciberfísicos (Physical AI)',
-        recommendedFor: 'Recomendado para: IA (#1) · Redes 2032 (#2) · Ciberseguridad OT (#3) · Desarrollo SW (#4)',
+        recommendedFor: 'Recomendado para: IA (#1) · Redes e Infraestructura Cloud (#2) · Ciberseguridad OT (#3) · Desarrollo SW (#4)',
         courses: {
           5: { name: 'Robótica Software-Defined (ROS 2), Sensores y Actuadores', mods: 8, sct: 4, bloom: 'L4', ibt: ['Physical AI', 'P1', 'P3'], desc: 'Arquitectura ROS 2, lectura de sensores (LiDAR/cámaras/IMU) y control por software (online + simulación Gazebo + hitos CITT).' },
           6: { name: 'Sistemas Ciberfísicos, Gemelos Digitales y Physical AI', mods: 14, sct: 6, bloom: 'L6', ibt: ['Physical AI', 'P4', 'P6'], desc: 'Integración de percepción multimodal, navegación autónoma y validación en gemelos digitales 3D (Isaac Sim / ROS 2).' },
@@ -434,10 +489,11 @@
     const SPECIALTIES = {
       ia: {
         short: 'Inteligencia Artificial (IA)',
-        tabLabel: 'IA',
+        tabLabel: 'Inteligencia Artificial',
         tnsTitle: 'Técnico en Inteligencia Artificial',
+        stripeColor: '#8B5CF6',
         defaultMinor: 'ciberseguridad',
-        accent: 'from-violet-700 to-indigo-600',
+        accent: 'from-[#183883] to-[#2251FF]',
         certifika: {
           hyperscalers: ['AWS Certified AI Practitioner (AIF-C01)', 'Microsoft Azure AI Fundamentals (AI-900)', 'Google Cloud Digital Leader / GenAI'],
           certiprof: ['Generative AI (GAIPC™)', 'Prompt Engineering Foundation (CPEFPC™)', 'AI Governance (AIGPC™) · AI Security (AISECPC™)']
@@ -469,8 +525,9 @@
         short: 'Ciencia de Datos',
         tabLabel: 'Ciencia de Datos',
         tnsTitle: 'Técnico en Ciencia de Datos',
+        stripeColor: '#00A9F4',
         defaultMinor: 'ia',
-        accent: 'from-blue-700 to-cyan-600',
+        accent: 'from-[#0B4A7D] to-[#0082C8]',
         certifika: {
           hyperscalers: ['Microsoft Azure Data Fundamentals (DP-900)', 'AWS Certified AI Practitioner (AIF-C01)', 'Google Associate Data Practitioner'],
           certiprof: ['Artificial Intelligence Professional (CAIPC)', 'Lean Six Sigma Yellow Belt (LSSYBPC™)', 'OKR Master (OKRMPC™) · AI Risk Manager']
@@ -502,8 +559,9 @@
         short: 'Desarrollo de Software',
         tabLabel: 'Desarrollo de Software',
         tnsTitle: 'Analista Programador',
+        stripeColor: '#10B981',
         defaultMinor: 'ciberseguridad',
-        accent: 'from-emerald-700 to-teal-600',
+        accent: 'from-[#084D54] to-[#027B7F]',
         certifika: {
           hyperscalers: ['AWS Certified Cloud Practitioner / Developer', 'Microsoft Azure Fundamentals (AZ-900)', 'Google Associate Cloud Engineer'],
           certiprof: ['Scrum Developer (SDPC™) · Scrum Master (SMPC®)', 'DevOps Essentials (DEPC®)', 'User Stories Foundations (USFC™) · Kanban (KEPC™)']
@@ -535,8 +593,9 @@
         short: 'Ciberseguridad',
         tabLabel: 'Ciberseguridad',
         tnsTitle: 'Técnico en Ciberseguridad',
+        stripeColor: '#F43F5E',
         defaultMinor: 'desarrollo',
-        accent: 'from-slate-800 to-rose-700',
+        accent: 'from-[#051C2C] to-[#193B58]',
         certifika: {
           hyperscalers: ['Microsoft Security, Compliance & Identity (SC-900)', 'AWS Certified Cloud Practitioner (CLF-C02)', 'Google Cloud Digital Leader / Security'],
           certiprof: ['Cybersecurity Foundation (CSFPC™)', 'Ethical Hacking (CEHPC™)', 'ISO 27001 Lead Auditor (I27001LA™) · AI Security (AISECPC™)']
@@ -565,11 +624,13 @@
         }
       },
       redes_2032: {
-        short: 'Infraestructura Autónoma, Cloud y Telco (2032)',
-        tabLabel: 'Redes 2032',
-        tnsTitle: 'Téc. en Redes Inteligentes e Infra. Cloud',
+        profTitle: 'Ingeniería en Redes e Infraestructura Cloud',
+        short: 'Redes e Infraestructura Cloud',
+        tabLabel: 'Redes',
+        tnsTitle: 'Técnico en Redes e Infraestructura Cloud',
+        stripeColor: '#F59E0B',
         defaultMinor: 'ciberseguridad',
-        accent: 'from-cyan-700 to-sky-600',
+        accent: 'from-[#0A385C] to-[#1E6294]',
         certifika: {
           hyperscalers: ['AWS Certified Cloud Practitioner / Networking', 'Microsoft Azure Fundamentals (AZ-900)', 'Google Associate Cloud Engineer'],
           certiprof: ['DevOps Essentials (DEPC®)', 'Cybersecurity Foundation (CSFPC™)', 'ISO 22301 / Continuidad · Cisco DevNet / CNCF']
@@ -599,9 +660,15 @@
       }
     };
 
-    // Estado inicial: Desarrollo de Software + Minor en Ciberseguridad (3 ramos S5–S7) para mostrar la estrategia activa de inmediato
     let viewMode = 'single';
-    let currentSpecialty = 'redes_2032';
+    let previousViewBeforeIbt = 'single';
+    let savedViewOnTnsHold = null;
+    let highlightedIbtAnchor = null;
+    let tnsMode = false;
+    function isTnsActive() {
+      return tnsMode;
+    }
+    let currentSpecialty = 'ia';
     let currentMinor = 'ciberseguridad';
     let minorSize = 3; // 3 (S5-S7, +14 SCT) or 4 (S5-S8, +20 SCT)
     let currentLineFilter = 'all';
@@ -609,23 +676,144 @@
     let onlyIbtHighlight = false;
     let onlyHotsHighlight = false;
 
+    const IBT_PILLARS = {
+      P1: {
+        code: 'P1',
+        name: 'Ciencias básicas y ciencias sociales',
+        anchorId: 'ibt-detail-P1',
+        badgeCls: 'bg-[#00A9F4] text-[#051C2C]',
+        softCls: 'bg-[#F0F9FE] border-[#BCE6FD] text-[#051C2C]',
+        standard: 'Exige comprensión sistemática y teórica de las ciencias naturales del mundo físico aplicables a la especialidad (electricidad, electromagnetismo, óptica, señales y sistemas), complementada con conciencia de ciencias sociales pertinentes.',
+        implementation: 'Se resuelve explícitamente en el Plan Común mediante Física Aplicada a TI: Electricidad, Señales y Sistemas (S2), cerrando una brecha histórica de las mallas informáticas tradicionales y habilitando fundamentos reales de hardware, fibra óptica, RF/5G, IoT y robótica.'
+      },
+      P2: {
+        code: 'P2',
+        name: 'Matemáticas e informática formal',
+        anchorId: 'ibt-detail-P2',
+        badgeCls: 'bg-[#2251FF] text-white',
+        softCls: 'bg-[#F2F5FF] border-[#C9D6FF] text-[#051C2C]',
+        standard: 'Requiere matemáticas conceptuales, análisis numérico, probabilidad, estadística, análisis de datos y aspectos formales de las ciencias de la computación para modelar problemas y justificar rigurosamente las soluciones.',
+        implementation: 'Articula una columna vertebral continua en S1–S3 (Cálculo y Matemática Discreta → Álgebra Lineal y Estadística → Probabilidad, Inferencia y Análisis Numérico, junto a Programación y Algoritmos) que luego escala en S4 hacia Optimización, Modelos Lineales o Criptografía Matemática.'
+      },
+      P3: {
+        code: 'P3',
+        name: 'Ciencias de la ingeniería',
+        anchorId: 'ibt-detail-P3',
+        badgeCls: 'bg-[#051C2C] text-white',
+        softCls: 'bg-[#F3F6F9] border-[#C8D4E0] text-[#051C2C]',
+        standard: 'Comprende la formulación sistemática y teórica de los principios fundamentales de ingeniería computacional que conectan la ciencia base con el diseño de sistemas tecnológicos.',
+        implementation: 'Se construye en Arquitectura de Computadores y SS.OO. (S1), Paradigmas y Algoritmos (S2), Modelamiento de Bases de Datos (S2), Redes/Cloud/Contenedores (S3) y Desarrollo Full Stack e Ingeniería de Software (S3), proyectándose en arquitecturas distribuidas y de seguridad en S4–S5.'
+      },
+      P4: {
+        code: 'P4',
+        name: 'Conocimiento especializado en ingeniería',
+        anchorId: 'ibt-detail-P4',
+        badgeCls: 'bg-[#027B7F] text-white',
+        softCls: 'bg-[#F0F8F8] border-[#BCE0E2] text-[#051C2C]',
+        standard: 'Demanda el dominio profundo de marcos teóricos, arquitecturas avanzadas y cuerpos de conocimiento propios de la mención o área de especialización elegida.',
+        implementation: 'Concentra el núcleo disciplinar de S4 a S7 en cada una de las 5 trayectorias (Inteligencia Artificial, Ciencia de Datos, Desarrollo de Software, Ciberseguridad y Redes e Infraestructura Cloud), permitiendo tanto la salida intermedia TNS en S5 como el nivel ingenieril autónomo en S6–S8.'
+      },
+      P5: {
+        code: 'P5',
+        name: 'Diseño sostenible y ciclo de vida',
+        anchorId: 'ibt-detail-P5',
+        badgeCls: 'bg-[#0B5563] text-white',
+        softCls: 'bg-[#F1F6F8] border-[#C2D8DE] text-[#051C2C]',
+        standard: 'Incorpora el diseño y operación considerando uso eficiente de recursos, impactos ambientales, costo total del ciclo de vida (TCO/FinOps), reutilización y metas de carbono neto cero.',
+        implementation: 'Se aborda transversalmente en Ética, Regulación, Sostenibilidad y ODS (S4) y Gestión de Proyectos y Finanzas TI (S6), además de ramos especializados en Green AI / MLOps, Software Verde / SRE, AnalyticsOps y Green Networking en Data Centers.'
+      },
+      P6: {
+        code: 'P6',
+        name: 'Tecnologías de la ingeniería',
+        anchorId: 'ibt-detail-P6',
+        badgeCls: 'bg-[#1B6EC2] text-white',
+        softCls: 'bg-[#F1F7FD] border-[#C4DCF5] text-[#051C2C]',
+        standard: 'Exige el dominio práctico y criterio de selección sobre herramientas modernas, plataformas industriales, infraestructura cloud y tecnologías vigentes en la práctica profesional.',
+        implementation: 'Atraviesa laboratorios aplicados desde Análisis de Datos e IA Base (S3) hasta infraestructuras GPU/Cloud, arquitecturas RAG/Agentes, Kubernetes/Observabilidad, SIEM/Zero Trust, NetDevOps/AIOps y preparación de certificaciones internacionales CERTIFIKA.'
+      },
+      P7: {
+        code: 'P7',
+        name: 'Tecnología y sociedad',
+        anchorId: 'ibt-detail-P7',
+        badgeCls: 'bg-[#946B16] text-white',
+        softCls: 'bg-[#FAF7F0] border-[#E2D2AF] text-[#051C2C]',
+        standard: 'Evalúa el rol de la ingeniería en la sociedad, la protección de la seguridad pública, el cumplimiento regulatorio sectorial y la contribución medible a los 17 Objetivos de Desarrollo Sostenible (ODS) de la ONU.',
+        implementation: 'Integra seguridad desde S3, regulación tecnológica y ODS en S4, y asignaturas críticas de impacto público en cada mención: Auditoría de Sesgos y Seguridad IA, Privacidad de Datos (Ley 21.719), Ley Marco de Ciberseguridad/OT y Regulación Telco/Continuidad País.'
+      },
+      P8: {
+        code: 'P8',
+        name: 'Literatura tecnológica y pensamiento crítico',
+        anchorId: 'ibt-detail-P8',
+        badgeCls: 'bg-[#3D2C6D] text-white',
+        softCls: 'bg-[#F5F3FA] border-[#D3CBE8] text-[#051C2C]',
+        standard: 'Fomenta el compromiso activo con literatura científica/técnica actual (papers, RFCs, normas ISO/IEEE/NIST), validación experimental y pensamiento crítico frente a la obsolescencia tecnológica.',
+        implementation: 'Se formaliza en Metodología de Indagación y Experimentación Aplicada (S6) y culmina en los Seminarios de Tendencias, Estándares y Certificación CERTIFIKA (S8), articulados con lectura técnica en inglés (S1–S6).'
+      },
+      P9: {
+        code: 'P9',
+        name: 'Ética, normativa e inclusión',
+        anchorId: 'ibt-detail-P9',
+        badgeCls: 'bg-[#7A2038] text-white',
+        softCls: 'bg-[#FAF2F4] border-[#E4C5CE] text-[#051C2C]',
+        standard: 'Garantiza el ejercicio ético de la profesión, el cumplimiento legal nacional e internacional, el respeto a la propiedad intelectual y la promoción activa de diversidad, equidad, accesibilidad e inclusión.',
+        implementation: 'Opera en doble bucle obligatorio: inicia en S1 con Comunicación Técnica, Trabajo en Equipo y Ética Profesional (diseño inclusivo y códigos de conducta) y madura en S4 con Ética, Regulación, Sostenibilidad y ODS en TI.'
+      }
+    };
+
+    const IBT_EXTRA_REFS = {
+      AG1: { code: 'AG1', kind: 'Atributo del Graduado 1', name: 'Conocimiento de ingeniería', anchorId: 'ibt-detail-AG1', desc: 'Aplica conocimientos matemáticos, ciencias naturales, fundamentos de ingeniería y especialización a problemas tecnológicos definidos a grandes rasgos.' },
+      AG2: { code: 'AG2', kind: 'Atributo del Graduado 2', name: 'Análisis de problemas', anchorId: 'ibt-detail-AG2', desc: 'Identifica, formula, investiga literatura y analiza problemas de ingeniería definidos a grandes rasgos alcanzando conclusiones fundamentadas.' },
+      AG3: { code: 'AG3', kind: 'Atributo del Graduado 3', name: 'Diseño y desarrollo de soluciones', anchorId: 'ibt-detail-AG3', desc: 'Diseña soluciones para sistemas, componentes o procesos considerando salud y seguridad pública, costo de ciclo de vida, carbono neto cero y restricciones culturales/ambientales.' },
+      AG4: { code: 'AG4', kind: 'Atributo del Graduado 4', name: 'Indagación y diseño experimental', anchorId: 'ibt-detail-AG4', desc: 'Conduce investigaciones de problemas aplicados mediante revisión bibliográfica, diseño y ejecución de experimentos e interpretación válida de datos.' },
+      AG5: { code: 'AG5', kind: 'Atributo del Graduado 5', name: 'Uso de herramientas modernas', anchorId: 'ibt-detail-AG5', desc: 'Crea, selecciona y aplica técnicas, recursos y herramientas modernas de ingeniería y TI, comprendiendo sus alcances y limitaciones.' },
+      AG6: { code: 'AG6', kind: 'Atributo del Graduado 6', name: 'El ingeniero y el mundo (17 ODS)', anchorId: 'ibt-detail-AG6', desc: 'Analiza y evalúa impactos sociales, ambientales y de sostenibilidad de soluciones tecnológicas en relación con los 17 ODS de Naciones Unidas.' },
+      AG7: { code: 'AG7', kind: 'Atributo del Graduado 7', name: 'Ética, normativa, diversidad e inclusión', anchorId: 'ibt-detail-AG7', desc: 'Aplica principios éticos, responsabilidad profesional, cumplimiento normativo y compromiso con entornos diversos e inclusivos.' },
+      AG8: { code: 'AG8', kind: 'Atributo del Graduado 8', name: 'Trabajo individual y en equipo', anchorId: 'ibt-detail-AG8', desc: 'Se desempeña eficazmente como individuo, miembro o líder en equipos diversos y multidisciplinarios, tanto presenciales como remotos.' },
+      AG9: { code: 'AG9', kind: 'Atributo del Graduado 9', name: 'Comunicación eficaz e inclusiva', anchorId: 'ibt-detail-AG9', desc: 'Comunica con claridad informes técnicos, documentación de diseño e instrucciones ejecutivas ante audiencias técnicas y no técnicas.' },
+      AG10: { code: 'AG10', kind: 'Atributo del Graduado 10', name: 'Gestión de proyectos y finanzas', anchorId: 'ibt-detail-AG10', desc: 'Demuestra conocimiento de principios de gestión de ingeniería, evaluación económica, FinOps y toma de decisiones financieras en proyectos multidisciplinarios.' },
+      AG11: { code: 'AG11', kind: 'Atributo del Graduado 11', name: 'Aprendizaje permanente y pensamiento crítico', anchorId: 'ibt-detail-AG11', desc: 'Reconoce la necesidad y posee la capacidad metacognitiva para el aprendizaje autónomo continuo frente a tecnologías emergentes.' },
+      'AG1–11': { code: 'AG1–11', kind: 'Síntesis de Egreso S8', name: 'Integración de los 11 Atributos del Graduado (Acuerdo de Sídney)', anchorId: 'ibt-detail-AG-SECTION', desc: 'Evidencia integradora exigida en la Actividad de Titulación de S8 para demostrar el logro conjunto de los 11 Atributos del Graduado.' },
+      '4.e': { code: '4.e', kind: 'Criterio 4.e Acredita CI', name: 'Práctica Profesional de Ingeniería consistente con el perfil', anchorId: 'ibt-detail-4_e', desc: 'Exige práctica profesional formal de nivel ingenieril en contexto organizacional real, articulada con convenios y vinculación con el medio (S8).' },
+      '4.f': { code: '4.f', kind: 'Criterio 4.f Acredita CI', name: 'Proyecto Integrador Capstone en cursos superiores', anchorId: 'ibt-detail-4_f', desc: 'Exige al menos una experiencia integradora tipo Capstone distinta a la práctica profesional, centrada en problemas definidos a grandes rasgos (S7).' },
+      '4.h': { code: '4.h', kind: 'Criterio 4.h Acredita CI', name: 'Actividad de Titulación integrada en los 4 años', anchorId: 'ibt-detail-4_h', desc: 'Exige una actividad formal de titulación integrada dentro de los 8 semestres declarados que valide los 11 Atributos del Graduado (S8).' }
+    };
+
+    function getIbtRef(tag) {
+      if (IBT_PILLARS[tag]) {
+        return { ...IBT_PILLARS[tag], kind: `Pilar ${tag.slice(1)} del Perfil de Conocimientos IBT`, isPillar: true };
+      }
+      if (IBT_EXTRA_REFS[tag]) {
+        return { ...IBT_EXTRA_REFS[tag], isPillar: false };
+      }
+      return null;
+    }
+
+    function renderIbtTagPill(tag, cls) {
+      const ref = getIbtRef(tag);
+      if (!ref) {
+        return `<span class="${cls}">${tag}</span>`;
+      }
+      return `<span role="link" tabindex="0" data-ibt-code="${tag}" aria-label="${ref.code}: ${ref.name}" class="ibt-pill-link ${cls}">${tag}</span>`;
+    }
+
     const modeSingleBtn = document.getElementById('mode-single');
-    const modeAllBtn = document.getElementById('mode-all');
     const modeFichasBtn = document.getElementById('mode-fichas');
     const modeMinorsBtn = document.getElementById('mode-minors');
+    const modeIbtBtn = document.getElementById('mode-ibt');
+    const ibtTooltipEl = document.getElementById('ibt-tooltip');
     const specialtyTabsWrap = document.getElementById('specialty-tabs-wrap');
+    const specialtyLabelEl = document.getElementById('specialty-label');
     const specialtyTabsEl = document.getElementById('specialty-tabs');
+    const minorControlsWrap = document.getElementById('minor-controls-wrap');
     const minorSelectEl = document.getElementById('minor-select');
-    const minorSizeWrap = document.getElementById('minor-size-wrap');
-    const minor3Btn = document.getElementById('minor-3');
-    const minor4Btn = document.getElementById('minor-4');
     const lineFilterEl = document.getElementById('line-filter');
-    const toggleIbtBtn = document.getElementById('toggle-ibt-badges');
-    const toggleOnlyIbtBtn = document.getElementById('toggle-only-ibt');
-    const onlyIbtLabel = document.getElementById('only-ibt-label');
-    const toggleOnlyHotsBtn = document.getElementById('toggle-only-hots');
-    const onlyHotsLabel = document.getElementById('only-hots-label');
     const btnPrint = document.getElementById('btn-print');
+    const btnViewProf = document.getElementById('btn-view-prof');
+    const btnViewTns = document.getElementById('btn-view-tns');
+    const dotViewProf = document.getElementById('dot-view-prof');
+    const dotViewTns = document.getElementById('dot-view-tns');
+    const mastheadKickerEl = document.getElementById('masthead-kicker');
+    const mastheadTitleEl = document.getElementById('masthead-title');
     const mallasContainer = document.getElementById('mallas-container');
 
     const modalEl = document.getElementById('course-modal');
@@ -642,17 +830,19 @@
     const modalCloseBtn = document.getElementById('modal-close');
 
     function resolveMinorFor(specKey) {
+      if (isTnsActive()) return null;
       if (currentMinor === 'none') return null;
       if (currentMinor === specKey) return SPECIALTIES[specKey].defaultMinor;
       return currentMinor;
     }
 
-    function getSemesterCourses(specKey, sem) {
+    function getSemesterCourses(specKey, sem, tnsOnly = isTnsActive()) {
+      if (tnsOnly && sem > 5) return [];
       if (sem <= 3) {
-        const list = PLAN_COMUN[sem].map(c => ({ ...c, sem, cycle: 'Plan Común (60% IBT)' }));
+        const list = PLAN_COMUN[sem].map(c => ({ ...c, sem, cycle: tnsOnly ? 'Ciclo 1 · Plan Común TNS' : 'Plan Común (60% IBT)' }));
         if (ENGLISH_TRACK[sem]) {
           const e = ENGLISH_TRACK[sem];
-          list.push({ ...e, displayTitle: e.shortName, sem, cycle: 'Línea Paralela Inglés (S1–S6)' });
+          list.push({ ...e, displayTitle: e.shortName, sem, cycle: tnsOnly ? 'Línea Paralela Inglés (S1–S5)' : 'Línea Paralela Inglés (S1–S6)' });
         }
         return list;
       }
@@ -669,53 +859,58 @@
         ibt: c.ibt,
         desc: c.desc,
         sem,
-        cycle: sem <= 5 ? `Ciclo Técnico (${spec.tnsTitle})` : `Continuidad Ingeniería (${spec.tabLabel})`
+        cycle: tnsOnly ? `Especialidad TNS (${spec.tnsTitle})` : `Especialidad Ingeniería (${spec.tabLabel})`
       }));
 
-      const tCourses = (TRANSVERSAL_CYCLE2[sem] || []).map(c => ({
+      // En la malla profesional (!tnsOnly) NO se incluye la asignatura de Salida TNS (c.isTnsExit)
+      const rawTransversal = (TRANSVERSAL_CYCLE2[sem] || []).filter(c => tnsOnly ? true : !c.isTnsExit);
+      const tCourses = rawTransversal.map(c => ({
         ...c,
         sem,
         name: c.isTnsExit ? `Portafolio y Práctica Laboral (${spec.tnsTitle})` : c.name,
-        cycle: c.isTnsExit ? `Salida Intermedia S5 — ${spec.tnsTitle}` : 'Núcleo IBT Transversal (40% IBT)'
+        cycle: c.isTnsExit ? `Titulación Carrera TNS — ${spec.tnsTitle}` : 'Núcleo IBT Transversal (40% IBT)'
       }));
 
       const list = [...specCourses, ...tCourses];
 
       if (ENGLISH_TRACK[sem]) {
         const e = ENGLISH_TRACK[sem];
-        list.push({ ...e, displayTitle: e.shortName, sem, cycle: 'Línea Paralela Inglés (S1–S6)' });
+        list.push({ ...e, displayTitle: e.shortName, sem, cycle: tnsOnly ? 'Línea Paralela Inglés (S1–S5)' : 'Línea Paralela Inglés (S1–S6)' });
       }
 
-      const activeMinorKey = resolveMinorFor(specKey);
-      if (activeMinorKey && sem >= 6) {
-        const mTrack = MINOR_TRACKS[activeMinorKey];
-        const mapSem = sem === 6 ? 5 : sem === 7 ? 7 : 6;
-        const mCourse = mTrack.courses[mapSem];
-        if (mCourse && (minorSize === 3 || sem <= 8)) {
-          list.push({
-            id: `minor-${activeMinorKey}-s${sem}`,
-            name: mCourse.name,
-            mods: mCourse.mods,
-            sct: mCourse.sct,
-            bloom: mCourse.bloom,
-            line: 'minor',
-            isMinor: true,
-            ibtReq: false,
-            ibtReason: `Asignatura optativa Async-First del ${mTrack.label} (desacoplada de S5 TNS; carga total ≤ 38,7 h/sem).`,
-            ibt: mCourse.ibt,
-            desc: mCourse.desc,
-            sem,
-            cycle: `✦ ${mTrack.label} (S6–S8 · Async-First)`
-          });
+      if (!tnsOnly) {
+        const activeMinorKey = resolveMinorFor(specKey);
+        if (activeMinorKey && sem >= 6) {
+          const mTrack = MINOR_TRACKS[activeMinorKey];
+          const mapSem = sem === 6 ? 5 : sem === 7 ? 7 : 6;
+          const mCourse = mTrack.courses[mapSem];
+          if (mCourse && (minorSize === 3 || sem <= 8)) {
+            list.push({
+              id: `minor-${activeMinorKey}-s${sem}`,
+              name: mCourse.name,
+              mods: mCourse.mods,
+              sct: mCourse.sct,
+              bloom: mCourse.bloom,
+              line: 'minor',
+              isMinor: true,
+              ibtReq: false,
+              ibtReason: `Asignatura optativa Async-First del ${mTrack.label} (carga total ≤ 38,7 h/sem).`,
+              ibt: mCourse.ibt,
+              desc: mCourse.desc,
+              sem,
+              cycle: `✦ ${mTrack.label} (S6–S8 · Async-First)`
+            });
+          }
         }
       }
       return list;
     }
 
-    function countStats(specKey) {
+    function countStats(specKey, tnsOnly = isTnsActive()) {
+      const maxSem = tnsOnly ? 5 : 8;
       let ibtTotal = 0, ibtCommon = 0, ibtSpec = 0, totalSct = 0, minorSct = 0, totalCourses = 0, maxHours = 0;
-      for (let sem = 1; sem <= 8; sem++) {
-        const list = getSemesterCourses(specKey, sem);
+      for (let sem = 1; sem <= maxSem; sem++) {
+        const list = getSemesterCourses(specKey, sem, tnsOnly);
         let semMods = 0;
         list.forEach(c => {
           totalCourses++;
@@ -763,24 +958,35 @@
       modalSctEl.textContent = `${course.sct} SCT (${hSem} h)`;
 
       if (course.isMinor) {
-        modalIbtStatusEl.className = 'rounded-xl p-3 text-xs font-semibold bg-purple-50 text-purple-900 border border-purple-300';
+        modalIbtStatusEl.className = 'rounded-[2px] p-3 text-xs font-semibold bg-[#F5F3FA] text-[#2A1D4E] border border-[#D3CBE8] border-l-[3px] border-l-[#3D2C6D]';
         modalIbtStatusEl.textContent = `✦ ${course.ibtReason}`;
       } else if (course.isTnsExit) {
-        modalIbtStatusEl.className = 'rounded-xl p-3 text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300';
+        modalIbtStatusEl.className = 'rounded-[2px] p-3 text-xs font-semibold bg-[#EFF7F7] text-[#084249] border border-[#B6D8DA] border-l-[3px] border-l-[#027B7F]';
         modalIbtStatusEl.textContent = `🎓 ${course.ibtReason}`;
       } else if (course.ibtReq) {
-        modalIbtStatusEl.className = 'rounded-xl p-3 text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-300';
-        modalIbtStatusEl.textContent = `★ ${course.ibtReason}`;
+        modalIbtStatusEl.className = 'rounded-[2px] p-3 text-xs font-semibold bg-[#FAF7F0] text-[#5C410A] border border-[#E2D2AF] border-l-[3px] border-l-[#946B16]';
+        modalIbtStatusEl.textContent = course.ibtReason;
       } else {
-        modalIbtStatusEl.className = 'rounded-xl p-3 text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+        modalIbtStatusEl.className = 'rounded-[2px] p-3 text-xs font-semibold bg-[#F5F7FA] text-[#334E68] border border-[#D5DDE5] border-l-[3px] border-l-[#526D85]';
         modalIbtStatusEl.textContent = `Complementaria / Profundización — ${course.ibtReason}`;
       }
 
       modalTagsEl.innerHTML = '';
       course.ibt.forEach(tag => {
+        const ref = getIbtRef(tag);
         const span = document.createElement('span');
-        span.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200';
-        span.textContent = tag;
+        if (ref) {
+          span.setAttribute('role', 'link');
+          span.setAttribute('tabindex', '0');
+          span.setAttribute('data-ibt-code', tag);
+          span.className = ref.isPillar
+            ? 'ibt-pill-link px-2.5 py-1 rounded-[2px] text-xs font-bold bg-[#051C2C] text-white border border-[#051C2C]'
+            : 'ibt-pill-link px-2.5 py-1 rounded-[2px] text-xs font-semibold bg-[#EEF2FF] text-[#1A3CB8] border border-[#C5D2FF]';
+          span.textContent = `${tag} · ${ref.name}`;
+        } else {
+          span.className = 'px-2.5 py-1 rounded-[2px] text-xs font-semibold bg-[#F4F6F8] text-[#334E68] border border-[#D5DDE5]';
+          span.textContent = tag;
+        }
         modalTagsEl.appendChild(span);
       });
 
@@ -794,6 +1000,10 @@
     }
 
     function renderSpecialtyTabs() {
+      const tnsOnly = isTnsActive();
+      if (specialtyLabelEl) {
+        specialtyLabelEl.textContent = tnsOnly ? 'Carrera TNS:' : 'Especialidad:';
+      }
       specialtyTabsEl.innerHTML = '';
       Object.entries(SPECIALTIES).forEach(([key, spec]) => {
         const active = key === currentSpecialty;
@@ -802,9 +1012,10 @@
         btn.role = 'tab';
         btn.setAttribute('aria-selected', String(active));
         btn.className = active
-          ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500 text-slate-950 transition'
-          : 'px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition';
-        btn.textContent = spec.tabLabel;
+          ? 'px-3 py-1.5 rounded-[2px] text-xs font-bold bg-white text-[#051C2C] border border-white border-l-[5px] shadow-xs transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-[2px] text-xs font-medium bg-[#0D2C44] text-[#D5E1EC] border border-[#1E435F] border-l-[5px] hover:bg-[#133B5C] hover:border-[#3B6990] hover:text-white transition cursor-pointer';
+        btn.style.borderLeftColor = spec.stripeColor;
+        btn.textContent = tnsOnly ? spec.tnsTitle : spec.tabLabel;
         btn.addEventListener('click', () => {
           currentSpecialty = key;
           if (currentMinor === key) {
@@ -818,61 +1029,86 @@
     }
 
     function buildMallaSection(specKey, indexNumber) {
+      const tnsOnly = isTnsActive();
+      const maxSem = tnsOnly ? 5 : 8;
       const spec = SPECIALTIES[specKey];
-      const stats = countStats(specKey);
-      const activeMinorKey = resolveMinorFor(specKey);
+      const stats = countStats(specKey, tnsOnly);
+      const activeMinorKey = tnsOnly ? null : resolveMinorFor(specKey);
       const minorLabel = activeMinorKey ? MINOR_TRACKS[activeMinorKey].label : null;
+      const baseProfSct = stats.totalSct - stats.minorSct;
 
       const section = document.createElement('section');
-      section.className = 'landscape-sheet bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-slate-200 space-y-2.5';
+      section.className = 'landscape-sheet bg-white rounded-[2px] p-3.5 sm:p-5 shadow-xs border border-[#D4DCE4] border-t-[3px] border-t-[#051C2C] space-y-3';
 
-      // Sheet Header with Telemetry
+      // McKinsey Exhibit Header with Telemetry
       const topInfo = document.createElement('div');
-      topInfo.className = 'flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200';
-      topInfo.innerHTML = `
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-slate-900 text-white">Malla ${indexNumber}/${Object.keys(SPECIALTIES).length}</span>
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">
-            Ing. en Informática — ${spec.short}${minorLabel ? ` <span class="text-purple-700">+ ${minorLabel}</span>` : ''}
+      topInfo.className = 'flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#D4DCE4]';
+      topInfo.innerHTML = tnsOnly
+        ? `
+        <div class="flex flex-wrap items-baseline gap-2.5">
+          <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.1em] bg-[#027B7F] text-white">Carrera TNS ${indexNumber}/${Object.keys(SPECIALTIES).length}</span>
+          <h2 class="mck-serif text-base sm:text-lg font-bold text-[#051C2C]">
+            ${spec.tnsTitle} <span class="text-[#007EC6] font-normal text-sm">(5 Semestres · Nivel Técnico Superior)</span>
           </h2>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
-          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">
-            ⏱ Pico: ${stats.maxHours.toFixed(1)} h/sem ≤ 40 h
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#F2F5FF] text-[#1A3CB8] border border-[#C9D6FF] font-semibold">
+            Peak: ${stats.maxHours.toFixed(1)} h/sem ≤ 40 h
           </span>
-          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-300 font-bold">
-            ${stats.totalSct} SCT totales${stats.minorSct ? ` (180 + ${stats.minorSct} Minor)` : ''}
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#EFF7F7] text-[#084249] border border-[#B6D8DA] font-bold">
+            ${stats.totalSct} SCT · ${stats.totalCourses} asignaturas (incluye Portafolio y Práctica TNS)
           </span>
-          <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-900 border border-teal-300 font-bold">
-            🎓 S5: ${spec.tnsTitle}
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#FAF7F0] text-[#6E4F0E] border border-[#DFC997] font-bold">
+            ${stats.ibtTotal} Base IBT articulable
           </span>
-          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 font-bold">
-            ★ ${stats.ibtTotal} IBT
+        </div>
+      `
+        : `
+        <div class="flex flex-wrap items-baseline gap-2.5">
+          <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.1em] bg-[#051C2C] text-white">Carrera Profesional ${indexNumber}/${Object.keys(SPECIALTIES).length}</span>
+          <h2 class="mck-serif text-base sm:text-lg font-bold text-[#051C2C]">
+            ${spec.profTitle || `Ingeniería en Informática — ${spec.short}`}${minorLabel ? ` <span class="text-[#2251FF]">+ ${minorLabel}</span>` : ''}
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#F2F5FF] text-[#1A3CB8] border border-[#C9D6FF] font-semibold">
+            Peak: ${stats.maxHours.toFixed(1)} h/sem ≤ 40 h
+          </span>
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#F4F6F8] text-[#051C2C] border border-[#D4DCE4] font-semibold">
+            ${stats.totalSct} SCT totales${stats.minorSct ? ` (${baseProfSct} base + ${stats.minorSct} Minor)` : ''}
+          </span>
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#EEF7FC] text-[#051C2C] border border-[#BFE0F5] font-semibold">
+            Título S8 · Sin ramo Salida TNS
+          </span>
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#FAF7F0] text-[#6E4F0E] border border-[#DFC997] font-bold">
+            ${stats.ibtTotal} Requisitos IBT
           </span>
         </div>
       `;
       section.appendChild(topInfo);
 
-      // Ordered Line Legend Strip (interactive filter pills in exact top-to-bottom row order)
+      // Ordered Line Legend Strip (hides Salida TNS in Professional mode, hides Minor in TNS mode)
       const lineLegendBar = document.createElement('div');
-      lineLegendBar.className = 'no-print flex flex-wrap items-center gap-1.5 py-1';
+      lineLegendBar.className = 'no-print flex flex-wrap items-center gap-1.5 py-0.5';
       const legendTitle = document.createElement('span');
-      legendTitle.className = 'text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mr-0.5';
-      legendTitle.textContent = 'Líneas (orden de filas):';
+      legendTitle.className = 'text-[10px] font-bold uppercase tracking-[0.08em] text-[#52687A] mr-0.5';
+      legendTitle.textContent = 'Líneas formativas (clic para filtrar):';
       lineLegendBar.appendChild(legendTitle);
       LINE_ORDER.forEach(lineKey => {
-        if (lineKey === 'minor' && !activeMinorKey) return;
+        if (!tnsOnly && lineKey === 'tns') return;
+        if (tnsOnly && lineKey === 'minor') return;
+        if (!tnsOnly && lineKey === 'minor' && !activeMinorKey) return;
         const st = LINE_STYLES[lineKey];
         const isSelected = currentLineFilter === lineKey;
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.title = `Filtrar por: ${st.label}`;
-        pill.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border transition ${
+        pill.className = `inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10px] font-semibold border transition ${
           isSelected
-            ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            ? 'bg-[#051C2C] text-white border-[#051C2C]'
+            : 'bg-[#F8FAFC] text-[#243B4E] border-[#D5DDE5] hover:border-[#2251FF] hover:text-[#051C2C]'
         }`;
-        pill.innerHTML = `<span class="inline-block w-2 h-2 rounded-full ${st.dot} shrink-0"></span><span>${st.short}</span>`;
+        pill.innerHTML = `<span class="inline-block w-2 h-2 rounded-[1px] ${st.dot} shrink-0"></span><span>${st.short}</span>`;
         pill.addEventListener('click', () => {
           currentLineFilter = currentLineFilter === lineKey ? 'all' : lineKey;
           lineFilterEl.value = currentLineFilter;
@@ -882,77 +1118,95 @@
       });
       section.appendChild(lineLegendBar);
 
-      // True Landscape 8-Column Grid
+      // Landscape Grid (5 columns for TNS S1-S5, 8 columns for Professional S1-S8)
       const gridWrap = document.createElement('div');
       gridWrap.className = 'overflow-x-auto';
 
       const inner = document.createElement('div');
-      inner.className = 'min-w-[1040px] space-y-2';
+      inner.className = tnsOnly ? 'min-w-[680px] space-y-2' : 'min-w-[1040px] space-y-2';
 
-      // 3-Stage Articulated Cycle Banners
+      // Articulated Cycle Banners (McKinsey Blue Tones)
       const banners = document.createElement('div');
-      banners.className = 'grid grid-cols-8 gap-2';
-      banners.innerHTML = `
-        <div class="col-span-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-1">
-          <span class="text-[10px] font-extrabold uppercase tracking-wide truncate">🏅 Plan Común + CERTIFIKA Base (S1–S3)</span>
-          <span class="text-[10px] font-bold bg-white/20 px-1.5 py-0.5 rounded whitespace-nowrap">60% IBT · 72 SCT</span>
+      banners.className = tnsOnly ? 'grid grid-cols-5 gap-2' : 'grid grid-cols-8 gap-2';
+      banners.innerHTML = tnsOnly
+        ? `
+        <div class="col-span-3 bg-[#051C2C] text-white rounded-[2px] px-2.5 py-1.5 flex items-center justify-between gap-1.5 border-l-[3px] border-l-[#00A9F4]">
+          <span class="text-[10px] font-bold uppercase tracking-[0.06em] truncate">Ciclo 1 · Plan Común + CERTIFIKA Base (S1–S3)</span>
+          <span class="text-[10px] font-semibold bg-white/15 px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">72 SCT</span>
         </div>
-        <div class="col-span-2 bg-gradient-to-r from-teal-700 to-teal-600 text-white rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-1">
-          <span class="text-[10px] font-extrabold uppercase tracking-wide truncate">🎓 ${spec.tnsTitle}</span>
-          <span class="text-[10px] font-bold bg-white/20 px-1.5 py-0.5 rounded whitespace-nowrap">S5 · 120 SCT</span>
+        <div class="col-span-2 bg-[#2251FF] text-white rounded-[2px] px-2.5 py-1.5 flex items-center justify-between gap-1.5 border-l-[3px] border-l-[#9BDDFB]">
+          <span class="text-[10px] font-bold uppercase tracking-[0.06em] truncate">Ciclo 2 · Especialidad y Titulación TNS (S4–S5)</span>
+          <span class="text-[10px] font-semibold bg-white/20 px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">Título TNS · ${stats.totalSct} SCT</span>
         </div>
-        <div class="col-span-3 bg-gradient-to-r ${spec.accent} text-white rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-1">
-          <span class="text-[10px] font-extrabold uppercase tracking-wide truncate">Continuidad Ing. IBT (S6–S8)${minorLabel ? ' + ✦ Minor' : ''}</span>
-          <span class="text-[10px] font-bold bg-white/20 px-1.5 py-0.5 rounded whitespace-nowrap">${stats.totalSct} SCT</span>
+      `
+        : `
+        <div class="col-span-3 bg-[#051C2C] text-white rounded-[2px] px-2.5 py-1.5 flex items-center justify-between gap-1.5 border-l-[3px] border-l-[#00A9F4]">
+          <span class="text-[10px] font-bold uppercase tracking-[0.06em] truncate">Ciclo 1 · Plan Común + CERTIFIKA Base (S1–S3)</span>
+          <span class="text-[10px] font-semibold bg-white/15 px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">60% IBT · 72 SCT</span>
+        </div>
+        <div class="col-span-2 bg-[#2251FF] text-white rounded-[2px] px-2.5 py-1.5 flex items-center justify-between gap-1.5 border-l-[3px] border-l-[#9BDDFB]">
+          <span class="text-[10px] font-bold uppercase tracking-[0.06em] truncate">Ciclo 2A · Núcleo de Especialidad (S4–S5)</span>
+          <span class="text-[10px] font-semibold bg-white/20 px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">S4–S5 · 44 SCT</span>
+        </div>
+        <div class="col-span-3 bg-[#007EC6] text-white rounded-[2px] px-2.5 py-1.5 flex items-center justify-between gap-1.5 border-l-[3px] border-l-[#051C2C]">
+          <span class="text-[10px] font-bold uppercase tracking-[0.06em] truncate">Ciclo 2B · Continuidad Ing. IBT (S6–S8)${minorLabel ? ' + Minor' : ''}</span>
+          <span class="text-[10px] font-semibold bg-[#051C2C]/25 px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">${stats.totalSct} SCT</span>
         </div>
       `;
       inner.appendChild(banners);
 
-      // 8 Semesters side-by-side
+      // Semesters side-by-side (5 in TNS mode, 8 in Professional mode)
       const grid = document.createElement('div');
-      grid.className = 'grid grid-cols-8 gap-2 items-stretch';
+      grid.className = tnsOnly ? 'grid grid-cols-5 gap-2 items-stretch' : 'grid grid-cols-8 gap-2 items-stretch';
 
-      for (let sem = 1; sem <= 8; sem++) {
-        const courses = getSemesterCourses(specKey, sem);
+      for (let sem = 1; sem <= maxSem; sem++) {
+        const courses = getSemesterCourses(specKey, sem, tnsOnly);
         const totalSct = courses.reduce((acc, c) => acc + c.sct, 0);
         const totalMods = courses.reduce((acc, c) => acc + c.mods, 0);
         const hWeek = (totalMods * 40) / 60;
         const pct40 = Math.min(100, Math.round((hWeek / 40) * 100));
-        const barColor = hWeek > 40 ? 'bg-red-500' : hWeek >= 37 ? 'bg-purple-600' : 'bg-emerald-500';
+        const barColor = hWeek > 40 ? 'bg-[#7A2038]' : hWeek >= 37 ? 'bg-[#051C2C]' : 'bg-[#2251FF]';
 
         const isCommon = sem <= 3;
         const isCertS3Col = sem === 3;
-        const isTnsZone = sem === 4 || sem === 5;
-        const isTnsExitCol = sem === 5;
+        const isSpecZone = sem === 4 || sem === 5;
+        const isTnsExitCol = tnsOnly && sem === 5;
 
         const col = document.createElement('div');
-        col.className = `rounded-lg p-1.5 space-y-1.5 border flex flex-col ${
+        col.className = `rounded-[2px] p-1.5 space-y-2 border flex flex-col ${
           isCommon
-            ? 'bg-blue-50/40 border-blue-200/70'
-            : isTnsZone
-              ? 'bg-teal-50/35 border-teal-200/80'
-              : 'bg-slate-50/70 border-slate-200'
-        } ${isCertS3Col ? 'ring-2 ring-blue-500/40' : ''} ${isTnsExitCol ? 'ring-2 ring-teal-500/40' : ''}`;
+            ? 'bg-[#F3F5F8] border-[#CBD5E1]'
+            : isSpecZone
+              ? 'bg-[#EFF3FF] border-[#C7D4FF]'
+              : 'bg-[#EEF7FC] border-[#BFE0F5]'
+        } ${isCertS3Col ? 'border-t-2 border-t-[#051C2C]' : ''} ${isTnsExitCol ? 'border-t-2 border-t-[#027B7F]' : ''}`;
 
         // Semester Header + 40h/week meter bar (fixed height for pixel-perfect row alignment)
         const header = document.createElement('div');
-        header.className = 'malla-col-header shrink-0 px-1 pb-1.5 border-b border-slate-200/80 flex flex-col justify-between';
+        header.className = 'malla-col-header shrink-0 px-1 pb-1.5 border-b border-[#D5DDE5] flex flex-col justify-between';
         header.innerHTML = `
-          <div class="flex items-center justify-between leading-none">
-            <span class="text-[11px] font-extrabold uppercase whitespace-nowrap leading-none ${
-              isCommon ? 'text-blue-900' : isTnsZone ? 'text-teal-900' : 'text-slate-900'
-            }">S${sem}${isCertS3Col ? ' 🏅' : ''}${isTnsExitCol ? ' 🎓' : ''}</span>
-            <span class="text-[9.5px] font-bold text-slate-700 whitespace-nowrap leading-none">${totalSct} SCT · ${hWeek.toFixed(1)}h</span>
+          <div class="flex items-center justify-between gap-1 leading-none">
+            <span class="text-[11px] font-extrabold uppercase tracking-wide whitespace-nowrap leading-none text-[#051C2C]">S${sem}${isCertS3Col ? ' · Hito' : ''}${isTnsExitCol ? ' · Título TNS' : ''}</span>
+            <span class="text-[9.5px] font-semibold text-[#48627A] whitespace-nowrap leading-none">${totalSct} SCT · ${hWeek.toFixed(1)}h</span>
           </div>
-          <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden" title="${hWeek.toFixed(1)} h/sem de 40 h máximas (${totalMods}/60 mód)">
-            <div class="h-full ${barColor} rounded-full" style="width: ${pct40}%"></div>
+          <div class="w-full h-1 bg-[#DCE3EA] rounded-none overflow-hidden" title="${hWeek.toFixed(1)} h/sem de 40 h máximas (${totalMods}/60 mód)">
+            <div class="h-full ${barColor}" style="width: ${pct40}%"></div>
           </div>
         `;
         col.appendChild(header);
 
         const mainCourses = courses.filter(c => !c.isMinor);
         let alignedSlots;
-        if (sem <= 6) {
+        if (sem === 5 && !tnsOnly) {
+          // En la malla profesional NO va la asignatura de Salida TNS en Fila 4; Inglés V permanece alineado en Fila 5
+          alignedSlots = [
+            mainCourses[0] || null,
+            mainCourses[1] || null,
+            mainCourses[2] || null,
+            null,
+            mainCourses[3] || null
+          ];
+        } else if (sem <= 6) {
           alignedSlots = [
             mainCourses[0] || null,
             mainCourses[1] || null,
@@ -966,33 +1220,36 @@
             mainCourses[1] || null,
             mainCourses[2] || null,
             mainCourses[3] || null,
-            { isPlaceholder: true, line: 'ingles', title: 'Inglés B2 logrado (S6)', sub: 'Aplicado en Capstone' }
+            null
           ];
         } else {
+          // S8: 3 asignaturas de corrido arriba (Filas 1 a 3), sin recuadros punteados vacíos
           alignedSlots = [
             mainCourses[0] || null,
-            { isPlaceholder: true, line: 'esp', title: 'Sin cátedra adicional', sub: 'Foco Práctica + Titulación' },
             mainCourses[1] || null,
             mainCourses[2] || null,
-            { isPlaceholder: true, line: 'ingles', title: 'Inglés B2 logrado (S6)', sub: 'Defensa bilingüe S8' }
+            null,
+            null
           ];
         }
 
-        const rowsGrid = document.createElement('div');
-        rowsGrid.className = 'malla-rows-grid flex-1';
+        const tracksWrap = document.createElement('div');
+        tracksWrap.className = 'flex-1 flex flex-col';
 
-        alignedSlots.forEach(course => {
-          if (!course || course.isPlaceholder) {
-            const ph = document.createElement('div');
-            const dimPh = currentLineFilter !== 'all' || onlyIbtHighlight || onlyHotsHighlight;
-            ph.className = `h-full w-full rounded-md border border-dashed border-slate-200/90 bg-white/45 px-2 py-1.5 flex flex-col items-center justify-center text-center select-none ${dimPh ? 'opacity-25' : ''}`;
-            if (course && course.isPlaceholder) {
-              ph.innerHTML = `
-                <span class="text-[9.5px] font-semibold text-slate-400 leading-tight">${course.title}</span>
-                <span class="text-[8.5px] text-slate-400/90 leading-tight mt-0.5">${course.sub}</span>
-              `;
-            }
-            rowsGrid.appendChild(ph);
+        const rowsGrid = document.createElement('div');
+        rowsGrid.className = 'malla-rows-grid';
+
+        const englishSlotWrap = document.createElement('div');
+        englishSlotWrap.className = 'malla-english-slot';
+
+        alignedSlots.forEach((course, slotIdx) => {
+          const targetContainer = slotIdx === 4 ? englishSlotWrap : rowsGrid;
+
+          if (!course) {
+            const emptySlot = document.createElement('div');
+            emptySlot.className = 'h-full w-full pointer-events-none select-none';
+            emptySlot.setAttribute('aria-hidden', 'true');
+            targetContainer.appendChild(emptySlot);
             return;
           }
 
@@ -1008,30 +1265,31 @@
 
           const card = document.createElement('button');
           card.type = 'button';
-          card.className = `course-card h-full w-full text-left rounded-md bg-white p-1.5 border flex flex-col justify-between overflow-hidden ${style.border} ${
+          card.className = `course-card h-full w-full text-left bg-white p-1.5 border flex flex-col justify-between overflow-hidden ${style.border} ${
             course.isTnsExit ? 'tns-exit-card' : course.ibtReq ? 'ibt-req-highlight' : ''
           } ${isVisible ? '' : 'course-dimmed'}`;
 
           const topBadge = course.isTnsExit
-            ? `<span class="inline-flex items-center px-1 py-0.2 rounded text-[9px] font-extrabold bg-teal-600 text-white leading-tight shrink-0">🎓 TNS</span>`
+            ? `<span class="inline-flex items-center px-1.5 py-0.2 rounded-[2px] text-[8.5px] font-bold uppercase tracking-wider bg-[#027B7F] text-white leading-tight shrink-0">TNS S5</span>`
             : course.ibtReq
-              ? `<span class="inline-flex items-center px-1 py-0.2 rounded text-[9px] font-extrabold bg-amber-400/30 text-amber-950 border border-amber-400/70 leading-tight shrink-0">★ IBT</span>`
-              : `<span class="inline-flex items-center gap-1 text-[8.5px] font-semibold text-slate-500 leading-tight truncate"><span class="inline-block w-1.5 h-1.5 rounded-full ${style.dot} shrink-0"></span></span>`;
+              ? `<span class="inline-flex items-center px-1.5 py-0.2 rounded-[2px] text-[8.5px] font-bold uppercase tracking-wider bg-[#F3ECE0] text-[#6E4F0E] border border-[#D8C292] leading-tight shrink-0">IBT</span>`
+              : `<span class="inline-flex items-center gap-1 text-[8.5px] font-semibold text-[#52687A] leading-tight truncate"><span class="inline-block w-1.5 h-1.5 rounded-[1px] ${style.dot} shrink-0"></span></span>`;
 
-          const modPill = `<span class="text-[8.5px] font-bold ${course.mods === 14 ? 'text-slate-600 bg-slate-100' : 'text-slate-500 bg-slate-50 border border-slate-200'} px-1 rounded whitespace-nowrap shrink-0">${course.mods}m · ${course.sct} SCT</span>`;
+          const modPill = `<span class="text-[8.5px] font-semibold ${course.mods === 14 ? 'text-[#243B4E] bg-[#EEF2F6]' : 'text-[#52687A] bg-[#F6F8FA] border border-[#DCE3EA]'} px-1 rounded-[2px] whitespace-nowrap shrink-0">${course.mods}m · ${course.sct} SCT</span>`;
 
-          const bloomPill = `<span class="px-1 py-0.2 rounded text-[8.5px] font-bold border leading-tight whitespace-nowrap shrink-0 ${bStyle.cls}">${bStyle.short}</span>`;
+          const bloomPill = `<span class="px-1 py-0.2 rounded-[2px] text-[8px] font-bold border leading-tight whitespace-nowrap shrink-0 ${bStyle.cls}">${bStyle.short}</span>`;
+          const orderedCardTags = [...course.ibt].sort((a, b) => (IBT_PILLARS[b] ? 1 : 0) - (IBT_PILLARS[a] ? 1 : 0)).slice(0, 3);
           const ibtTagsHtml = `<div class="flex items-center gap-0.5 pt-0.5 shrink-0 overflow-hidden whitespace-nowrap">
               ${bloomPill}
-              ${showIbtBadges ? course.ibt.slice(0, 2).map(t => `<span class="px-1 py-0.2 rounded text-[8px] font-semibold leading-tight truncate ${
+              ${showIbtBadges ? orderedCardTags.map(t => renderIbtTagPill(t, `px-1 py-0.2 rounded-[2px] text-[8px] font-semibold leading-tight truncate ${
                 t === 'CERTIFIKA'
-                  ? 'bg-indigo-100 text-indigo-900'
-                  : course.isTnsExit
-                    ? 'bg-teal-100 text-teal-900'
-                    : course.ibtReq
-                      ? 'bg-amber-100 text-amber-950'
-                      : 'bg-slate-100 text-slate-600'
-              }">${t}</span>`).join('') : ''}
+                  ? 'bg-[#EEF2FF] text-[#1A3CB8] border border-[#C9D6FF]'
+                  : IBT_PILLARS[t]
+                    ? 'bg-[#051C2C] text-white font-bold'
+                    : course.isTnsExit
+                      ? 'bg-[#E6F4F4] text-[#084249]'
+                      : 'bg-[#EEF2F6] text-[#334E68]'
+              }`)).join('') : ''}
             </div>`;
 
           card.innerHTML = `
@@ -1040,46 +1298,48 @@
                 ${topBadge}
                 ${modPill}
               </div>
-              <div class="card-title-clamp text-[10.5px] font-bold text-slate-900 leading-[1.2]">${course.displayTitle || course.name}</div>
+              <div class="card-title-clamp text-[10.5px] font-normal text-black leading-[1.28]">${course.displayTitle || course.name}</div>
             </div>
             ${ibtTagsHtml}
           `;
 
           card.addEventListener('click', () => openModal(course));
-          rowsGrid.appendChild(card);
+          targetContainer.appendChild(card);
         });
 
-        col.appendChild(rowsGrid);
+        tracksWrap.appendChild(rowsGrid);
+        tracksWrap.appendChild(englishSlotWrap);
+        col.appendChild(tracksWrap);
 
         grid.appendChild(col);
       }
 
       inner.appendChild(grid);
 
-      // Separate Horizontal Minor Band aligned directly underneath S6-S8 (decoupled from S5 TNS!)
+      // Separate Horizontal Minor Band aligned directly underneath S6-S8 (McKinsey Deep Navy + Consulting Plum)
       if (activeMinorKey) {
         const minorHours = 360;
         const minorBand = document.createElement('div');
-        minorBand.className = 'mt-3 pt-2.5 border-t-2 border-dashed border-purple-300 grid grid-cols-8 gap-2 items-stretch';
+        minorBand.className = 'mt-3.5 pt-3 border-t border-dashed border-[#A8B6C4] grid grid-cols-8 gap-2 items-stretch';
 
         // Summary panel spanning S1-S5 (uniform height aligned with S6-S8 minor cards)
         const minorIntro = document.createElement('div');
-        minorIntro.className = 'minor-band-slot col-span-5 rounded-xl bg-gradient-to-r from-purple-900 to-fuchsia-800 text-white px-3 py-2.5 flex flex-col justify-between shadow-sm overflow-hidden';
+        minorIntro.className = 'minor-band-slot col-span-5 rounded-[2px] bg-[#051C2C] border-l-4 border-l-[#00A9F4] text-white px-3.5 py-2.5 flex flex-col justify-between overflow-hidden';
         minorIntro.innerHTML = `
           <div class="space-y-0.5 min-h-0">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded bg-white/20 text-[9.5px] font-extrabold uppercase tracking-wider">✦ Carril Minor Async-First (S6–S8)</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-400/25 text-emerald-100 border border-emerald-300/30 text-[9.5px] font-bold">Desacoplado de Práctica S5 · Máx. 38,7 h/sem ≤ 40 h</span>
+              <span class="px-2 py-0.5 rounded-[2px] bg-[#0D2C44] border border-[#1E435F] text-[#00A9F4] text-[9.5px] font-bold uppercase tracking-[0.08em]">Carril Minor Async-First (S6–S8)</span>
+              <span class="px-2 py-0.5 rounded-[2px] bg-[#0D2C44] text-[#C5D2DE] border border-[#1E435F] text-[9.5px] font-semibold">Desacoplado de Práctica S5 · Máx. 38,7 h/sem ≤ 40 h</span>
             </div>
-            <div class="text-xs sm:text-sm font-extrabold tracking-tight truncate">${minorLabel} (3 ramos · S6, S7 y S8)</div>
-            <p class="text-[10.5px] text-purple-100 leading-tight truncate">
+            <div class="mck-serif text-xs sm:text-sm font-bold tracking-tight truncate text-white">${minorLabel} (3 ramos · S6, S7 y S8)</div>
+            <p class="text-[10.5px] text-[#B8C7D4] leading-tight truncate">
               ${MINOR_TRACKS[activeMinorKey].recommendedFor ? MINOR_TRACKS[activeMinorKey].recommendedFor : 'Cápsulas grabadas + LMS + clínica sincrónica opcional (17:30 o sábado AM), habilitando acceso real a estudiantes trabajadores y vespertinos.'}
             </p>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1.5 border-t border-white/15 text-[10px] shrink-0">
-            <div><span class="text-purple-200 block text-[8.5px] uppercase leading-none">Créditos Minor</span><strong>+${stats.minorSct} SCT</strong></div>
-            <div><span class="text-purple-200 block text-[8.5px] uppercase leading-none">Horas Totales (18 sem)</span><strong>${minorHours} h cron.</strong></div>
-            <div><span class="text-purple-200 block text-[8.5px] uppercase leading-none">Modalidad Online</span><strong>Async-First + Clínica</strong></div>
+          <div class="grid grid-cols-3 gap-2 pt-1.5 border-t border-[#163852] text-[10px] shrink-0">
+            <div><span class="text-[#8FA6B8] block text-[8.5px] uppercase tracking-wider leading-none">Créditos Minor</span><strong>+${stats.minorSct} SCT</strong></div>
+            <div><span class="text-[#8FA6B8] block text-[8.5px] uppercase tracking-wider leading-none">Horas Totales (18 sem)</span><strong>${minorHours} h cron.</strong></div>
+            <div><span class="text-[#8FA6B8] block text-[8.5px] uppercase tracking-wider leading-none">Modalidad Online</span><strong>Async-First + Clínica</strong></div>
           </div>
         `;
         minorBand.appendChild(minorIntro);
@@ -1103,20 +1363,22 @@
 
             const card = document.createElement('button');
             card.type = 'button';
-            card.className = `course-card minor-card w-full h-full text-left rounded-xl p-2 flex flex-col justify-between overflow-hidden ${isVisible ? '' : 'course-dimmed'}`;
+            card.className = `course-card minor-card w-full h-full text-left p-2 flex flex-col justify-between overflow-hidden ${isVisible ? '' : 'course-dimmed'}`;
             card.innerHTML = `
               <div class="space-y-1 min-h-0">
                 <div class="flex items-center justify-between gap-1 shrink-0">
-                  <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold bg-purple-600 text-white whitespace-nowrap">✦ S${sem} MINOR</span>
-                  <span class="text-[8.5px] font-bold text-purple-900 bg-purple-100 px-1 rounded whitespace-nowrap">${course.mods}m · ${course.sct} SCT</span>
+                  <span class="px-1.5 py-0.2 rounded-[2px] text-[8.5px] font-bold uppercase tracking-wider bg-[#3D2C6D] text-white whitespace-nowrap">S${sem} MINOR</span>
+                  <span class="text-[8.5px] font-semibold text-[#3D2C6D] bg-[#EAE6F3] px-1 rounded-[2px] whitespace-nowrap">${course.mods}m · ${course.sct} SCT</span>
                 </div>
-                <div class="card-title-clamp text-[10.5px] font-bold text-slate-900 leading-[1.2]">${course.displayTitle || course.name}</div>
+                <div class="card-title-clamp text-[10.5px] font-normal text-black leading-[1.28]">${course.displayTitle || course.name}</div>
               </div>
-              <div class="space-y-0.5 pt-1 border-t border-purple-200/70 shrink-0">
-                <div class="text-[9px] font-semibold text-purple-800 whitespace-nowrap truncate">${hSem} h cron. (${hSem/2}h D + ${hSem/2}h A)</div>
+              <div class="space-y-0.5 pt-1 border-t border-[#DCD6EC] shrink-0">
+                <div class="text-[9px] font-semibold text-[#3D2C6D] whitespace-nowrap truncate">${hSem} h cron. (${hSem/2}h D + ${hSem/2}h A)</div>
                 <div class="flex items-center gap-0.5 overflow-hidden whitespace-nowrap">
-                  <span class="px-1 py-0.2 rounded text-[8.5px] font-bold border leading-tight shrink-0 ${bStyle.cls}">${bStyle.short}</span>
-                  ${showIbtBadges ? course.ibt.slice(0, 2).map(t => `<span class="px-1 py-0.2 rounded text-[8px] font-semibold bg-purple-100 text-purple-900 leading-tight truncate">${t}</span>`).join('') : ''}
+                  <span class="px-1 py-0.2 rounded-[2px] text-[8px] font-bold border leading-tight shrink-0 ${bStyle.cls}">${bStyle.short}</span>
+                  ${showIbtBadges ? course.ibt.slice(0, 3).map(t => renderIbtTagPill(t, `px-1 py-0.2 rounded-[2px] text-[8px] font-semibold leading-tight truncate ${
+                    IBT_PILLARS[t] ? 'bg-[#051C2C] text-white font-bold' : 'bg-[#EAE6F3] text-[#2A1D4E]'
+                  }`)).join('') : ''}
                 </div>
               </div>
             `;
@@ -1124,8 +1386,8 @@
             slot.appendChild(card);
           } else {
             slot.innerHTML = `
-              <div class="h-full rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-2 flex flex-col items-center justify-center text-center text-[10px] text-slate-400">
-                <span class="font-bold text-slate-500">S${sem} libre de Minor</span>
+              <div class="h-full rounded-[2px] border border-dashed border-[#CFD8E2] bg-[#F7F9FB] p-2 flex flex-col items-center justify-center text-center text-[10px] text-[#687E91]">
+                <span class="font-bold text-[#334E68]">S${sem} libre de Minor</span>
                 <span class="mt-0.5">Foco 100% en Práctica y Titulación</span>
               </div>
             `;
@@ -1138,59 +1400,93 @@
       gridWrap.appendChild(inner);
       section.appendChild(gridWrap);
 
-      // Under-grid Structured Strip: Credencial S3 + CERTIFIKA + Minor Cruzado
+      // Under-grid Structured Strip: McKinsey Editorial Footnote Exhibits
       const certStrip = document.createElement('div');
-      certStrip.className = 'grid grid-cols-1 md:grid-cols-3 gap-2 pt-1';
-      certStrip.innerHTML = `
-        <div class="rounded-lg bg-purple-50/80 border border-purple-200 px-2.5 py-2 space-y-1">
-          <div class="text-[10px] font-extrabold uppercase tracking-wide text-purple-900">✦ Estrategia Minor Cruzado (≤ 40 h/sem)</div>
-          <p class="text-[10px] text-slate-700 leading-snug">
-            ${minorLabel
-              ? `<strong>${minorLabel}</strong> (${minorSize} ramos · +${stats.minorSct} SCT · ${minorSize === 3 ? '360 h' : '528 h'}): usa 8 mód. en S5/S7 y 14 mód. en S6${minorSize === 4 ? '/S8' : ''}, manteniéndose siempre bajo <strong>38,7 h/sem</strong>.`
-              : 'Sin Minor activo: carga base de 180 SCT (máx. 4 ramos en S4–S8). Selecciona un Minor arriba para simular la 5ª asignatura desde S5.'}
+      certStrip.className = 'grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1';
+      certStrip.innerHTML = tnsOnly
+        ? `
+        <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D4DCE4] border-l-[3px] border-l-[#027B7F] px-3 py-2 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-[0.07em] text-[#051C2C]">Titulación Carrera TNS en S5 (120 SCT)</div>
+          <p class="text-[10px] text-[#334E68] leading-snug">
+            Incluye en <strong>S5</strong> la asignatura exclusiva de titulación técnica <strong>Portafolio y Práctica Laboral (${spec.tnsTitle})</strong> (8 mód. · 4 SCT), completando 120 SCT y 25 asignaturas.
           </p>
         </div>
 
-        <div class="rounded-lg bg-indigo-50/70 border border-indigo-200 px-2.5 py-2 space-y-1">
-          <div class="text-[10px] font-extrabold uppercase tracking-wide text-indigo-900">🏅 S3 Credencial (70 SCT) + CERTIFIKA Base</div>
-          <div class="text-[10px] text-slate-700 leading-snug">
+        <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D4DCE4] border-l-[3px] border-l-[#2251FF] px-3 py-2 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-[0.07em] text-[#051C2C]">S3 Credencial (72 SCT) + CERTIFIKA Base</div>
+          <div class="text-[10px] text-[#334E68] leading-snug">
             <strong>AWS / MS / Google:</strong> ${CERTIFIKA_BASE_S3.hyperscalers.join(' · ')}
           </div>
-          <div class="text-[10px] text-indigo-950 leading-snug">
+          <div class="text-[10px] text-[#051C2C] leading-snug">
             <strong>CertiProf:</strong> ${CERTIFIKA_BASE_S3.certiprof.join(' · ')}
           </div>
         </div>
 
-        <div class="rounded-lg bg-emerald-50/70 border border-emerald-200 px-2.5 py-2 space-y-1">
-          <div class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-900">CERTIFIKA Ad Hoc · ${spec.tabLabel} (S4–S8)</div>
-          <div class="text-[10px] text-slate-700 leading-snug">
+        <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D4DCE4] border-l-[3px] border-l-[#007EC6] px-3 py-2 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-[0.07em] text-[#051C2C]">CERTIFIKA Especialidad TNS · ${spec.tabLabel} (S4–S5)</div>
+          <div class="text-[10px] text-[#334E68] leading-snug">
             <strong>AWS / MS / Google:</strong> ${spec.certifika.hyperscalers.join(' · ')}
           </div>
-          <div class="text-[10px] text-emerald-950 leading-snug">
+          <div class="text-[10px] text-[#051C2C] leading-snug">
+            <strong>CertiProf:</strong> ${spec.certifika.certiprof.join(' · ')}
+          </div>
+        </div>
+      `
+        : `
+        <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D4DCE4] border-l-[3px] border-l-[#3D2C6D] px-3 py-2 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-[0.07em] text-[#051C2C]">Estrategia Minor Cruzado (≤ 40 h/sem)</div>
+          <p class="text-[10px] text-[#334E68] leading-snug">
+            ${minorLabel
+              ? `<strong>${minorLabel}</strong> (${minorSize} ramos · +${stats.minorSct} SCT · ${minorSize === 3 ? '360 h' : '528 h'}): se cursa en S6–S8 manteniéndose siempre bajo <strong>38,7 h/sem</strong>.`
+              : 'Sin Minor activo: carga profesional base de 176 SCT (sin ramo de salida TNS). Selecciona un Minor arriba para simular la ruta S6–S8.'}
+          </p>
+        </div>
+
+        <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D4DCE4] border-l-[3px] border-l-[#2251FF] px-3 py-2 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-[0.07em] text-[#051C2C]">S3 Credencial (72 SCT) + CERTIFIKA Base</div>
+          <div class="text-[10px] text-[#334E68] leading-snug">
+            <strong>AWS / MS / Google:</strong> ${CERTIFIKA_BASE_S3.hyperscalers.join(' · ')}
+          </div>
+          <div class="text-[10px] text-[#051C2C] leading-snug">
+            <strong>CertiProf:</strong> ${CERTIFIKA_BASE_S3.certiprof.join(' · ')}
+          </div>
+        </div>
+
+        <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D4DCE4] border-l-[3px] border-l-[#027B7F] px-3 py-2 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-[0.07em] text-[#051C2C]">CERTIFIKA Ad Hoc · ${spec.tabLabel} (S4–S8)</div>
+          <div class="text-[10px] text-[#334E68] leading-snug">
+            <strong>AWS / MS / Google:</strong> ${spec.certifika.hyperscalers.join(' · ')}
+          </div>
+          <div class="text-[10px] text-[#051C2C] leading-snug">
             <strong>CertiProf:</strong> ${spec.certifika.certiprof.join(' · ')}
           </div>
         </div>
       `;
       section.appendChild(certStrip);
 
-      // Compact footer legend
+      // Clear, self-explanatory footer legend (McKinsey Sequential Blue Scale)
       const footer = document.createElement('div');
-      footer.className = 'pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500';
+      footer.className = 'pt-2.5 border-t border-[#DCE3EA] space-y-1.5 text-[10.5px] text-[#334E68]';
       footer.innerHTML = `
-        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span class="font-bold text-slate-700">1 mód = 40m (50%D/50%A):</span>
-          <span><strong>14m</strong>=6 SCT (9,3h/s)</span>
-          <span><strong>8m</strong>=4 SCT (5,3h/s)</span>
-          <span class="px-1 rounded bg-amber-200 text-amber-950 font-bold text-[9px]">★ IBT</span>
-          <span class="px-1 rounded bg-teal-600 text-white font-bold text-[9px]">🎓 TNS S5</span>
-          <span class="px-1 rounded bg-purple-600 text-white font-bold text-[9px]">✦ MINOR</span>
-          <span class="font-bold text-slate-700">Bloom:</span>
-          <span class="px-1 rounded bg-slate-200 text-slate-700 font-bold text-[9px]">L3</span>
-          <span class="px-1 rounded bg-sky-100 text-sky-900 font-bold text-[9px]">L4</span>
-          <span class="px-1 rounded bg-violet-100 text-violet-900 font-bold text-[9px]">L5</span>
-          <span class="px-1 rounded bg-fuchsia-100 text-fuchsia-900 font-extrabold text-[9px]">L6</span>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class="font-bold text-[#051C2C]">Equivalencia horaria (1 módulo = 40 min · 50% docencia directa + 50% trabajo autónomo):</span>
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#F4F6F8] border border-[#D5DDE5]"><strong class="text-[#051C2C]">14 mód./sem</strong> = <strong>6 SCT</strong> (9,3 h/sem · 168 h totales)</span>
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#F4F6F8] border border-[#D5DDE5]"><strong class="text-[#051C2C]">8 mód./sem</strong> = <strong>4 SCT</strong> (5,3 h/sem · 96 h totales)</span>
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#F4F6F8] border border-[#D5DDE5]"><strong class="text-[#051C2C]">4 mód./sem (Inglés)</strong> = <strong>2 SCT</strong> (2,7 h/sem · 48 h totales)</span>
         </div>
-        <span class="no-print font-medium">Barra superior por semestre = % de 40 h/sem</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#52687A]">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="font-bold text-[#051C2C]">Nomenclatura:</span>
+            <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.2 rounded-[2px] bg-[#F3ECE0] text-[#6E4F0E] border border-[#D8C292] font-bold text-[9px]">IBT</span> Exigencia acreditación IBT</span>
+            ${tnsOnly ? '<span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.2 rounded-[2px] bg-[#027B7F] text-white font-bold text-[9px]">TNS S5</span> Titulación técnica</span>' : '<span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.2 rounded-[2px] bg-[#3D2C6D] text-white font-bold text-[9px]">MINOR</span> Asignatura optativa Minor</span>'}
+            <span class="font-bold text-[#051C2C] ml-1">Taxonomía de Bloom:</span>
+            <span class="px-1.5 py-0.2 rounded-[2px] bg-[#EDF1F5] text-[#334E68] border border-[#C9D3DF] font-bold text-[9px]">L3 Aplicar</span>
+            <span class="px-1.5 py-0.2 rounded-[2px] bg-[#E3F4FE] text-[#005A8D] border border-[#9CD8FC] font-bold text-[9px]">L4 Analizar</span>
+            <span class="px-1.5 py-0.2 rounded-[2px] bg-[#E4EAFF] text-[#1A3CB8] border border-[#A9BCFF] font-bold text-[9px]">L5 Evaluar</span>
+            <span class="px-1.5 py-0.2 rounded-[2px] bg-[#051C2C] text-white font-extrabold text-[9px]">L6 Crear</span>
+          </div>
+          <span class="no-print font-medium">Barra superior por semestre = % de dedicación respecto al tope de 40 h/semana</span>
+        </div>
       `;
       section.appendChild(footer);
 
@@ -1199,33 +1495,35 @@
 
 
     function buildFichasCatalog(specKey) {
+      const tnsOnly = isTnsActive();
+      const maxSem = tnsOnly ? 5 : 8;
       const spec = SPECIALTIES[specKey];
-      const stats = countStats(specKey);
-      const activeMinorKey = resolveMinorFor(specKey);
+      const stats = countStats(specKey, tnsOnly);
+      const activeMinorKey = tnsOnly ? null : resolveMinorFor(specKey);
       const minorLabel = activeMinorKey ? MINOR_TRACKS[activeMinorKey].label : null;
 
       const wrap = document.createElement('div');
       wrap.className = 'space-y-5';
 
       const headerCard = document.createElement('section');
-      headerCard.className = 'bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3';
+      headerCard.className = 'bg-white rounded-[2px] p-4 sm:p-5 shadow-xs border border-[#D4DCE4] border-t-[3px] border-t-[#051C2C] flex flex-wrap items-center justify-between gap-3';
       headerCard.innerHTML = `
         <div>
-          <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-amber-500 text-slate-950">Catálogo de Fichas Curriculares</span>
-          <h2 class="text-lg font-extrabold text-slate-900 mt-1">
-            Ing. en Informática — ${spec.short}${minorLabel ? ` <span class="text-purple-700">+ ${minorLabel}</span>` : ''}
+          <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.1em] ${tnsOnly ? 'bg-[#027B7F]' : 'bg-[#051C2C]'} text-white">Catálogo de Fichas · ${tnsOnly ? 'Carrera TNS (S1–S5)' : 'Carrera Profesional (S1–S8)'}</span>
+          <h2 class="mck-serif text-lg sm:text-xl font-bold text-[#051C2C] mt-1">
+            ${tnsOnly ? spec.tnsTitle : `${spec.profTitle || `Ingeniería en Informática — ${spec.short}`}${minorLabel ? ` <span class="text-[#2251FF]">+ ${minorLabel}</span>` : ''}`}
           </h2>
-          <p class="text-xs text-slate-600 mt-0.5">Competencia clave y 5 contenidos claves por asignatura (Plan Común S1–S3 + Especialidad S4–S8${minorLabel ? ' + Minor' : ''}).</p>
+          <p class="text-xs text-[#48627A] mt-0.5">${tnsOnly ? 'Competencia clave y 5 contenidos claves de las 25 asignaturas de la carrera TNS (S1–S5, incluye Portafolio y Práctica TNS).' : `Competencia clave y 5 contenidos claves de la malla profesional (S1–S8, sin ramo de salida TNS${minorLabel ? ' + Minor' : ''}).`}</p>
         </div>
         <div class="flex flex-wrap gap-2 text-xs">
-          <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-bold text-slate-800 border border-slate-200">${stats.totalCourses} fichas · ${stats.totalSct} SCT</span>
-          <span class="px-2.5 py-1 rounded-lg bg-amber-100 font-bold text-amber-900 border border-amber-300">★ ${stats.ibtTotal} ramos IBT</span>
+          <span class="px-2.5 py-1 rounded-[2px] bg-[#F4F6F8] font-bold text-[#051C2C] border border-[#D4DCE4]">${stats.totalCourses} fichas · ${stats.totalSct} SCT</span>
+          <span class="px-2.5 py-1 rounded-[2px] bg-[#FAF7F0] font-bold text-[#6E4F0E] border border-[#DFC997]">${stats.ibtTotal} ramos IBT</span>
         </div>
       `;
       wrap.appendChild(headerCard);
 
-      for (let sem = 1; sem <= 8; sem++) {
-        const list = getSemesterCourses(specKey, sem).filter(c => {
+      for (let sem = 1; sem <= maxSem; sem++) {
+        const list = getSemesterCourses(specKey, sem, tnsOnly).filter(c => {
           const bKey = inferBloom(c);
           const isHots = bKey === 'L4' || bKey === 'L5' || bKey === 'L6';
           const okLine = currentLineFilter === 'all' || c.line === currentLineFilter;
@@ -1237,8 +1535,8 @@
 
         const semSec = document.createElement('section');
         semSec.className = 'space-y-2.5';
-        const semTitle = sem <= 3 ? `Semestre ${sem} · Plan Común` : sem <= 5 ? `Semestre ${sem} · Ciclo Técnico (${spec.tnsTitle})` : `Semestre ${sem} · Continuidad Ingeniería IBT`;
-        semSec.innerHTML = `<h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 px-1">${semTitle}</h3>`;
+        const semTitle = sem <= 3 ? `Semestre ${sem} · Plan Común` : sem <= 5 ? (tnsOnly ? `Semestre ${sem} · Especialidad y Titulación TNS (${spec.tnsTitle})` : `Semestre ${sem} · Núcleo de Especialidad (${spec.tabLabel})`) : `Semestre ${sem} · Continuidad Ingeniería IBT`;
+        semSec.innerHTML = `<h3 class="text-xs font-extrabold uppercase tracking-[0.1em] text-[#051C2C] px-1 border-l-[3px] border-l-[#2251FF] pl-2.5">${semTitle}</h3>`;
 
         const grid = document.createElement('div');
         grid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-stretch auto-rows-fr';
@@ -1251,47 +1549,54 @@
           const hSem = Math.round((course.mods * 40 / 60) * 18);
 
           const card = document.createElement('article');
-          card.className = `h-full rounded-xl bg-white p-4 border shadow-2xs flex flex-col gap-2.5 ${style.border} ${
+          card.className = `h-full rounded-[2px] bg-white p-4 border shadow-2xs flex flex-col gap-2.5 ${style.border} ${
             course.isMinor ? 'minor-card' : course.isTnsExit ? 'tns-exit-card' : course.ibtReq ? 'ibt-req-highlight' : ''
           }`;
 
           const badge = course.isMinor
-            ? '<span class="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold bg-purple-600 text-white">✦ MINOR</span>'
+            ? '<span class="px-1.5 py-0.5 rounded-[2px] text-[9px] font-bold uppercase tracking-wider bg-[#3D2C6D] text-white">MINOR</span>'
             : course.isTnsExit
-              ? '<span class="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold bg-teal-600 text-white">🎓 TNS S5</span>'
+              ? '<span class="px-1.5 py-0.5 rounded-[2px] text-[9px] font-bold uppercase tracking-wider bg-[#027B7F] text-white">TNS S5</span>'
               : course.ibtReq
-                ? '<span class="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold bg-amber-400/35 text-amber-950 border border-amber-400/70">★ IBT</span>'
-                : '<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-100 text-slate-700">Complementaria</span>';
+                ? '<span class="px-1.5 py-0.5 rounded-[2px] text-[9px] font-bold uppercase tracking-wider bg-[#F3ECE0] text-[#6E4F0E] border border-[#D8C292]">IBT</span>'
+                : '<span class="px-1.5 py-0.5 rounded-[2px] text-[9px] font-bold uppercase tracking-wider bg-[#EEF2F6] text-[#334E68]">Complementaria</span>';
 
-          const lineTag = `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-slate-50 text-slate-700 border border-slate-200"><span class="inline-block w-1.5 h-1.5 rounded-full ${style.dot}"></span>${style.short}</span>`;
+          const lineTag = `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-semibold bg-[#F7F9FB] text-[#243B4E] border border-[#D5DDE5]"><span class="inline-block w-1.5 h-1.5 rounded-[1px] ${style.dot}"></span>${style.short}</span>`;
 
           const contHtml = ficha.cont.map(item => {
             const parts = item.split(':');
             if (parts.length > 1) {
-              return `<li class="leading-snug"><strong class="text-slate-900">${parts[0]}:</strong>${parts.slice(1).join(':')}</li>`;
+              return `<li class="leading-snug"><strong class="text-[#051C2C]">${parts[0]}:</strong>${parts.slice(1).join(':')}</li>`;
             }
             return `<li class="leading-snug">${item}</li>`;
           }).join('');
 
+          const fichaIbtPills = course.ibt.map(t => renderIbtTagPill(t, `px-1.5 py-0.5 rounded-[2px] text-[9px] font-bold border ${
+            IBT_PILLARS[t]
+              ? 'bg-[#051C2C] text-white border-[#051C2C]'
+              : 'bg-[#EEF2F6] text-[#334E68] border-[#D5DDE5]'
+          }`)).join('');
+
           card.innerHTML = `
-            <div class="min-h-[58px] flex flex-col justify-between gap-1.5 pb-2 border-b border-slate-200/80 shrink-0">
+            <div class="min-h-[62px] flex flex-col justify-between gap-1.5 pb-2 border-b border-[#DCE3EA] shrink-0">
               <div class="flex flex-wrap items-center justify-between gap-1.5">
-                <div class="flex flex-wrap items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1">
                   ${badge}
                   ${lineTag}
-                  <span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold border ${bStyle.cls}">${bStyle.short}</span>
+                  <span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-bold border ${bStyle.cls}">${bStyle.short}</span>
+                  ${fichaIbtPills}
                 </div>
-                <span class="text-[10px] font-bold text-slate-500 whitespace-nowrap">${course.mods}m · ${course.sct} SCT · ${hSem}h</span>
+                <span class="text-[10px] font-semibold text-[#52687A] whitespace-nowrap">${course.mods}m · ${course.sct} SCT · ${hSem}h</span>
               </div>
-              <h4 class="text-sm font-extrabold text-slate-900 leading-snug">${course.name}</h4>
+              <h4 class="text-sm sm:text-[15px] font-normal text-black leading-snug">${course.name}</h4>
             </div>
-            <div class="min-h-[72px] flex flex-col justify-center rounded-lg bg-blue-50/70 border border-blue-200/80 px-3 py-2 shrink-0">
-              <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-blue-900">Competencia clave</div>
-              <p class="text-xs font-semibold text-slate-800 leading-snug mt-0.5">${ficha.comp}</p>
+            <div class="min-h-[72px] flex flex-col justify-center rounded-[2px] bg-[#F4F7FF] border border-[#D4E0FF] border-l-[3px] border-l-[#2251FF] px-3 py-2 shrink-0">
+              <div class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#2251FF]">Competencia clave</div>
+              <p class="text-xs font-semibold text-[#051C2C] leading-snug mt-0.5">${ficha.comp}</p>
             </div>
             <div class="flex-1 flex flex-col">
-              <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">5 Contenidos claves</div>
-              <ol class="list-decimal pl-4 space-y-1 text-[11.5px] text-slate-700">${contHtml}</ol>
+              <div class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#52687A] mb-1">5 Contenidos claves</div>
+              <ol class="list-decimal pl-4 space-y-1 text-[11.5px] text-[#243B4E]">${contHtml}</ol>
             </div>
           `;
           grid.appendChild(card);
@@ -1306,7 +1611,7 @@
 
 
     const ONLINE_MINORS_DATA = [
-      { key: 'ing_datos', cat: 'Nuevo Ad Hoc', rec: 'Recomendado: Ciencia de Datos · IA · Desarrollo SW', name: 'Minor en Ingeniería de Datos', color: 'bg-amber-600', soft: 'bg-amber-50 border-amber-300',
+      { key: 'ing_datos', cat: 'Nuevo Ad Hoc', rec: 'Recomendado: Ciencia de Datos · IA · Desarrollo SW', name: 'Minor en Ingeniería de Datos', color: 'bg-[#1B6EC2]', soft: 'bg-[#F2F7FD] border-[#C4DCF5]',
         cert: 'AWS Data Engineer / CLF · Azure DP-900 · Google Data Practitioner · CertiProf DEPC',
         courses: [
           { sem: 5, mods: 8, sct: 4, h: 96, days: ['Viernes'], slot: '17:30–19:30', slotIdx: 0, name: 'Modelamiento de Datos, DWH y SQL Analítico' },
@@ -1315,7 +1620,7 @@
           { sem: 8, mods: 14, sct: 6, h: 168, days: ['Martes', 'Jueves'], slot: '19:40–21:40', slotIdx: 1, name: 'Plataformas de Datos para IA y Feature Stores' }
         ]
       },
-      { key: 'automatizacion', cat: 'Nuevo Ad Hoc', rec: 'Recomendado: Desarrollo SW · IA · Ciencia de Datos', name: 'Minor en Automatización e Hiperautomatización', color: 'bg-orange-600', soft: 'bg-orange-50 border-orange-300',
+      { key: 'automatizacion', cat: 'Nuevo Ad Hoc', rec: 'Recomendado: Desarrollo SW · IA · Ciencia de Datos', name: 'Minor en Automatización e Hiperautomatización', color: 'bg-[#946B16]', soft: 'bg-[#FAF7F0] border-[#E2D2AF]',
         cert: 'Microsoft AI-900 / Power Platform · AWS CLF · CertiProf LSSYBPC · AIGPC',
         courses: [
           { sem: 5, mods: 8, sct: 4, h: 96, days: ['Miércoles'], slot: '19:40–21:40', slotIdx: 1, name: 'Modelamiento de Procesos (BPM) y RPA Empresarial' },
@@ -1324,7 +1629,7 @@
           { sem: 8, mods: 14, sct: 6, h: 168, days: ['Lunes', 'Miércoles'], slot: '19:40–21:40', slotIdx: 1, name: 'Centros de Excelencia (CoE) y Automatización Sostenible' }
         ]
       },
-      { key: 'redes_cloud', cat: 'Nuevo Ad Hoc', rec: 'Recomendado: Ciberseguridad · Desarrollo SW · IA', name: 'Minor en Redes, Cloud y Telecomunicaciones', color: 'bg-cyan-600', soft: 'bg-cyan-50 border-cyan-300',
+      { key: 'redes_cloud', cat: 'Nuevo Ad Hoc', rec: 'Recomendado: Ciberseguridad · Desarrollo SW · IA', name: 'Minor en Redes, Cloud y Telecomunicaciones', color: 'bg-[#0B5563]', soft: 'bg-[#F0F7F8] border-[#BED8DE]',
         cert: 'AWS Networking/CLF · Azure AZ-900 · Google ACE · CertiProf DEPC',
         courses: [
           { sem: 5, mods: 8, sct: 4, h: 96, days: ['Jueves'], slot: '19:40–21:40', slotIdx: 1, name: 'Enrutamiento Avanzado, Conmutación y Seguridad Perimetral' },
@@ -1333,7 +1638,7 @@
           { sem: 8, mods: 14, sct: 6, h: 168, days: ['Lunes', 'Viernes'], slot: '19:40–21:40', slotIdx: 1, name: 'Arquitecturas Multi-Cloud y Continuidad Operacional' }
         ]
       },
-      { key: 'ciberseguridad', cat: 'Cruzado Malla', rec: 'Recomendado: Desarrollo SW · Redes 2032 · IA', name: 'Minor en Ciberseguridad', color: 'bg-rose-600', soft: 'bg-rose-50 border-rose-200',
+      { key: 'ciberseguridad', cat: 'Cruzado Malla', rec: 'Recomendado: Desarrollo SW · Redes e Infra. Cloud · IA', name: 'Minor en Ciberseguridad', color: 'bg-[#051C2C]', soft: 'bg-[#F2F5F8] border-[#C5D1DC]',
         cert: 'Microsoft SC-900 · AWS CLF · CertiProf CSFPC · CEHPC · ISO 27001',
         courses: [
           { sem: 5, mods: 8, sct: 4, h: 96, days: ['Lunes'], slot: '17:30–19:30', slotIdx: 0, name: 'Gestión de Riesgos, Estándares y Marco Legal (GRC)' },
@@ -1342,7 +1647,7 @@
           { sem: 8, mods: 14, sct: 6, h: 168, days: ['Lunes', 'Miércoles'], slot: '19:40–21:40', slotIdx: 1, name: 'Seguridad en Aplicaciones (AppSec) y Cloud Zero Trust' }
         ]
       },
-      { key: 'ia', cat: 'Cruzado Malla', rec: 'Recomendado: Ciencia de Datos · Desarrollo SW · Redes 2032', name: 'Minor en Inteligencia Artificial', color: 'bg-violet-600', soft: 'bg-violet-50 border-violet-200',
+      { key: 'ia', cat: 'Cruzado Malla', rec: 'Recomendado: Ciencia de Datos · Desarrollo SW · Redes e Infra. Cloud', name: 'Minor en Inteligencia Artificial', color: 'bg-[#2251FF]', soft: 'bg-[#F2F5FF] border-[#C5D2FF]',
         cert: 'AWS AI Practitioner · Azure AI-900 · CertiProf GAIPC · CPEFPC',
         courses: [
           { sem: 5, mods: 8, sct: 4, h: 96, days: ['Martes'], slot: '17:30–19:30', slotIdx: 0, name: 'Evaluación de Sesgos, Explicabilidad y Seguridad IA' },
@@ -1351,7 +1656,7 @@
           { sem: 8, mods: 14, sct: 6, h: 168, days: ['Martes', 'Jueves'], slot: '19:40–21:40', slotIdx: 1, name: 'IA Generativa, LLMs y Sistemas Agénticos' }
         ]
       },
-      { key: 'ciencia_datos', cat: 'Cruzado Malla', rec: 'Recomendado: IA · Desarrollo SW · Ciberseguridad', name: 'Minor en Ciencia de Datos', color: 'bg-sky-600', soft: 'bg-sky-50 border-sky-200',
+      { key: 'ciencia_datos', cat: 'Cruzado Malla', rec: 'Recomendado: IA · Desarrollo SW · Ciberseguridad', name: 'Minor en Ciencia de Datos', color: 'bg-[#0077B3]', soft: 'bg-[#EFF8FE] border-[#BAE2FB]',
         cert: 'Azure DP-900 · Google Data Practitioner · CertiProf CAIPC',
         courses: [
           { sem: 5, mods: 8, sct: 4, h: 96, days: ['Miércoles'], slot: '17:30–19:30', slotIdx: 0, name: 'Gobernanza, Calidad y Privacidad de Datos' },
@@ -1360,7 +1665,7 @@
           { sem: 8, mods: 14, sct: 6, h: 168, days: ['Lunes', 'Miércoles'], slot: '19:40–21:40', slotIdx: 1, name: 'Diseño de Experimentos e Inferencia Causal' }
         ]
       },
-      { key: 'desarrollo', cat: 'Cruzado Malla', rec: 'Recomendado: Ciberseguridad · IA · Redes 2032', name: 'Minor en Desarrollo de Software', color: 'bg-emerald-600', soft: 'bg-emerald-50 border-emerald-200',
+      { key: 'desarrollo', cat: 'Cruzado Malla', rec: 'Recomendado: Ciberseguridad · IA · Redes e Infra. Cloud', name: 'Minor en Desarrollo de Software', color: 'bg-[#027B7F]', soft: 'bg-[#EFF7F7] border-[#BCE0E2]',
         cert: 'AWS CLF/Dev · Azure AZ-900 · CertiProf SDPC · SMPC',
         courses: [
           { sem: 5, mods: 8, sct: 4, h: 96, days: ['Jueves'], slot: '17:30–19:30', slotIdx: 0, name: 'Ingeniería de Requisitos y Diseño Centrado en Usuario' },
@@ -1369,7 +1674,7 @@
           { sem: 8, mods: 14, sct: 6, h: 168, days: ['Martes', 'Viernes'], slot: '19:40–21:40', slotIdx: 1, name: 'Verificación, Validación y Pruebas de Software (QA)' }
         ]
       },
-      { key: 'robotica', cat: 'Nuevo Ad Hoc (Online + CITT)', rec: '★ Recomendado: IA (#1) · Redes 2032 (#2) · Ciberseguridad OT (#3) · Desarrollo SW (#4)', name: 'Minor en Robótica y Sistemas Ciberfísicos (Physical AI)', color: 'bg-fuchsia-700', soft: 'bg-fuchsia-50 border-fuchsia-300',
+      { key: 'robotica', cat: 'Nuevo Ad Hoc (Online + CITT)', rec: 'Recomendado: IA (#1) · Redes e Infra. Cloud (#2) · Ciberseguridad OT (#3) · Desarrollo SW (#4)', name: 'Minor en Robótica y Sistemas Ciberfísicos (Physical AI)', color: 'bg-[#3D2C6D]', soft: 'bg-[#F5F3FA] border-[#D3CBE8]',
         cert: 'NVIDIA Isaac / Edge AI · AWS IoT / Cloud Practitioner · CertiProf AI Foundation',
         courses: [
           { sem: 5, mods: 8, sct: 4, h: 96, days: ['Viernes'], slot: '19:40–21:40', slotIdx: 1, name: 'Robótica Software-Defined (ROS 2), Sensores y Actuadores' },
@@ -1385,15 +1690,15 @@
       wrap.className = 'space-y-4';
 
       const intro = document.createElement('section');
-      intro.className = 'bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3';
+      intro.className = 'bg-white rounded-[2px] p-4 sm:p-5 shadow-xs border border-[#D4DCE4] border-t-[3px] border-t-[#051C2C] space-y-3';
       intro.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#D4DCE4]">
           <div>
-            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-purple-600 text-white">Modalidad Online Sincrónica + LMS</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Parrilla Semanal de los 8 Minors (Lunes a Viernes desde 17:30 · Máx. 3 mód/día)</h2>
-            <p class="text-xs text-slate-600">3 ramos (S5–S7) = 14 SCT · 360 h cronológicas | 4 ramos (S5–S8) = 20 SCT · 528 h | 8m = 1 día (3m sinc + 5m LMS) · 14m = 2 días (6m sinc + 8m LMS).</p>
+            <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.1em] bg-[#051C2C] text-white">Modalidad Online Sincrónica + LMS</span>
+            <h2 class="mck-serif text-base sm:text-xl font-bold text-[#051C2C] mt-1">Parrilla Semanal de los 8 Minors (Lunes a Viernes desde 17:30 · Máx. 3 mód/día)</h2>
+            <p class="text-xs text-[#48627A]">3 ramos (S5–S7) = 14 SCT · 360 h cronológicas | 4 ramos (S5–S8) = 20 SCT · 528 h | 8m = 1 día (3m sinc + 5m LMS) · 14m = 2 días (6m sinc + 8m LMS).</p>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold">Bloque 3 mód = 120 min (2 h)</span>
+          <span class="px-2.5 py-1 rounded-[2px] bg-[#F2F5FF] text-[#1A3CB8] border border-[#C5D2FF] text-xs font-bold">Bloque 3 mód = 120 min (2 h)</span>
         </div>
       `;
 
@@ -1407,34 +1712,34 @@
       tableWrap.className = 'overflow-x-auto';
       const inner = document.createElement('div');
       inner.className = 'min-w-[860px] space-y-2';
-      inner.innerHTML = `<div class="grid grid-cols-6 gap-2 text-xs font-extrabold uppercase text-slate-600">
-        <div class="px-2">Bloque</div>
-        ${days.map(d => `<div class="text-center bg-slate-100 rounded-lg py-1.5">${d}</div>`).join('')}
+      inner.innerHTML = `<div class="grid grid-cols-6 gap-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[#334E68]">
+        <div class="px-2 py-1.5">Bloque</div>
+        ${days.map(d => `<div class="text-center bg-[#EEF2F6] border border-[#D5DDE5] rounded-[2px] py-1.5 text-[#051C2C]">${d}</div>`).join('')}
       </div>`;
 
       slots.forEach(sl => {
         const row = document.createElement('div');
         row.className = 'grid grid-cols-6 gap-2 items-stretch';
-        row.innerHTML = `<div class="rounded-xl bg-slate-900 text-white p-3 flex flex-col justify-center">
-          <div class="text-[10px] uppercase text-slate-400 font-bold">${sl.title}</div>
-          <div class="text-sm font-extrabold">${sl.time}</div>
-          <div class="text-[9.5px] text-slate-300 mt-0.5">${sl.sub}</div>
+        row.innerHTML = `<div class="rounded-[2px] bg-[#051C2C] border-l-[3px] border-l-[#00A9F4] text-white p-3 flex flex-col justify-center">
+          <div class="text-[10px] uppercase tracking-wider text-[#00A9F4] font-bold">${sl.title}</div>
+          <div class="mck-serif text-sm font-bold">${sl.time}</div>
+          <div class="text-[9.5px] text-[#B8C7D4] mt-0.5">${sl.sub}</div>
         </div>`;
 
         days.forEach(d => {
           const cell = document.createElement('div');
-          cell.className = 'rounded-xl bg-slate-50 border border-slate-200 p-2 grid auto-rows-[56px] gap-1.5 min-h-[110px]';
+          cell.className = 'rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] p-2 grid auto-rows-[56px] gap-1.5 min-h-[110px]';
           ONLINE_MINORS_DATA.forEach(m => {
             m.courses.slice(0, minorSize).forEach(c => {
               if (c.slotIdx === sl.idx && c.days.includes(d)) {
                 const chip = document.createElement('div');
-                chip.className = `h-full rounded-lg border p-1.5 flex flex-col justify-between overflow-hidden ${m.soft}`;
+                chip.className = `h-full rounded-[2px] border p-1.5 flex flex-col justify-between overflow-hidden ${m.soft}`;
                 chip.innerHTML = `
                   <div class="flex items-center justify-between gap-1 shrink-0">
-                    <span class="px-1.5 py-0.2 rounded text-[8.5px] font-extrabold text-white truncate ${m.color}">${m.name.replace('Minor en ', '')} · S${c.sem}</span>
-                    <span class="text-[8.5px] font-bold text-slate-600 shrink-0">3m</span>
+                    <span class="px-1.5 py-0.2 rounded-[2px] text-[8.5px] font-bold text-white truncate ${m.color}">${m.name.replace('Minor en ', '')} · S${c.sem}</span>
+                    <span class="text-[8.5px] font-bold text-[#334E68] shrink-0">3m</span>
                   </div>
-                  <div class="text-[10px] font-bold text-slate-900 leading-tight line-clamp-2">${c.name}</div>
+                  <div class="text-[10px] font-normal text-black leading-tight line-clamp-2">${c.name}</div>
                 `;
                 cell.appendChild(chip);
               }
@@ -1449,7 +1754,7 @@
       intro.appendChild(tableWrap);
       wrap.appendChild(intro);
 
-      // Summary cards of all Minors (equal height)
+      // Summary cards of all Minors (equal height, McKinsey Exhibit style)
       const cardsGrid = document.createElement('section');
       cardsGrid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 items-stretch auto-rows-fr';
       ONLINE_MINORS_DATA.forEach(m => {
@@ -1457,20 +1762,20 @@
         const totSct = list.reduce((a, c) => a + c.sct, 0);
         const totH = list.reduce((a, c) => a + c.h, 0);
         const card = document.createElement('div');
-        card.className = `h-full rounded-xl bg-white border p-3.5 shadow-2xs flex flex-col justify-between gap-2`;
+        card.className = `h-full rounded-[2px] bg-white border border-[#D4DCE4] border-t-2 border-t-[#051C2C] p-4 shadow-2xs flex flex-col justify-between gap-2.5`;
         card.innerHTML = `
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded text-[9.5px] font-extrabold text-white ${m.color}">${m.cat}</span>
-              <span class="text-[10.5px] font-bold text-slate-600">+${totSct} SCT · ${totH} h</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[9.5px] font-bold uppercase tracking-wider text-white ${m.color}">${m.cat}</span>
+              <span class="text-[10.5px] font-bold text-[#334E68]">+${totSct} SCT · ${totH} h</span>
             </div>
-            <h3 class="text-sm font-extrabold text-slate-900">${m.name}</h3>
-            <div class="text-[10.5px] font-bold text-purple-800 bg-purple-50 border border-purple-200 rounded-md px-2 py-1">${m.rec}</div>
-            <ol class="list-decimal pl-4 space-y-1 text-[11px] text-slate-700">
-              ${list.map(c => `<li><strong>S${c.sem} (${c.mods}m · ${c.sct} SCT):</strong> ${c.name} <span class="text-slate-500">[${c.days.join('/')} ${c.slot}]</span></li>`).join('')}
+            <h3 class="mck-serif text-sm sm:text-[15px] font-bold text-[#051C2C]">${m.name}</h3>
+            <div class="text-[10.5px] font-semibold text-[#1A3CB8] bg-[#F4F7FF] border border-[#D4E0FF] rounded-[2px] px-2.5 py-1">${m.rec}</div>
+            <ol class="list-decimal pl-4 space-y-1 text-[11px] text-[#243B4E]">
+              ${list.map(c => `<li><strong class="text-[#051C2C]">S${c.sem} (${c.mods}m · ${c.sct} SCT):</strong> <span class="font-normal text-black">${c.name}</span> <span class="text-[#52687A]">[${c.days.join('/')} ${c.slot}]</span></li>`).join('')}
             </ol>
           </div>
-          <div class="text-[10px] text-indigo-900 bg-indigo-50 rounded-lg px-2 py-1 border border-indigo-200 shrink-0">
+          <div class="text-[10px] text-[#051C2C] bg-[#F7F9FB] rounded-[2px] px-2.5 py-1.5 border border-[#D5DDE5] shrink-0">
             <strong>CERTIFIKA:</strong> ${m.cert}
           </div>
         `;
@@ -1480,94 +1785,374 @@
       return wrap;
     }
 
+    function buildIbtReferenceView(specKey) {
+      const spec = SPECIALTIES[specKey];
+      const stats = countStats(specKey, false);
+
+      // Map courses of active specialty to each IBT code (8-semester Professional IBT curriculum)
+      const allSpecCourses = [];
+      for (let sem = 1; sem <= 8; sem++) {
+        getSemesterCourses(specKey, sem, false).forEach(c => {
+          if (!c.isMinor) allSpecCourses.push(c);
+        });
+      }
+
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-5';
+
+      // 1. Short Executive Introduction + Quick Jump Bar (McKinsey Editorial Brief)
+      const introSec = document.createElement('section');
+      introSec.className = 'bg-white rounded-[2px] p-5 sm:p-6 shadow-xs border border-[#D4DCE4] border-t-[3px] border-t-[#051C2C] space-y-4';
+      introSec.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[#D4DCE4]">
+          <div class="space-y-1.5 max-w-4xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.1em] bg-[#051C2C] text-white">Marco Internacional · Acuerdo de Sídney & Acredita CI</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold bg-[#FAF7F0] text-[#6E4F0E] border border-[#DFC997]">${stats.ibtTotal} asignaturas IBT en ${spec.tabLabel} (60% Plan Común · 40% Especialidad)</span>
+            </div>
+            <h2 class="mck-serif text-xl sm:text-2xl font-bold text-[#051C2C]">Ingeniería de Base Tecnológica (IBT)<span class="text-[#00A9F4]">.</span></h2>
+            <p class="text-xs sm:text-sm text-[#243B4E] leading-relaxed">
+              En Chile, el estándar de referencia para acreditar internacionalmente carreras de ingeniería aplicada de <strong>hasta 4 años (8 semestres)</strong> corresponde al <strong>Acuerdo de Sídney (<em>Sydney Accord</em>, International Engineering Alliance)</strong>, operacionalizado por <strong>Acredita CI</strong> (Manual Marco Ciclo 2025–2026). A diferencia de la ingeniería civil de base científica (Acuerdo de Washington), la <strong>IBT</strong> forma profesionales capaces de diseñar, implementar y operar soluciones para <strong>problemas de ingeniería definidos a grandes rasgos</strong> (<em>broadly-defined engineering problems</em>): sistemas complejos con múltiples variables técnicas, estándares probados, restricciones reales de costo/sostenibilidad y grupos de interés contrapuestos.
+            </p>
+            <p class="text-xs text-[#48627A] leading-relaxed">
+              Para cumplir este estándar, el Criterio 4 exige que el plan de estudios cubra íntegramente un <strong>Perfil de Conocimientos de 9 Pilares (P1 a P9)</strong>, desarrolle los <strong>11 Atributos del Graduado (AG1 a AG11)</strong> e incorpore hitos obligatorios de <strong>Capstone (4.f)</strong>, <strong>Práctica Profesional (4.e)</strong> y <strong>Actividad de Titulación integrada en 4 años (4.h)</strong>.
+            </p>
+          </div>
+          <button id="btn-back-from-ibt" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[2px] text-xs font-bold bg-[#2251FF] text-white hover:bg-[#1B42D6] transition">
+            <span>← Volver a ${previousViewBeforeIbt === 'fichas' ? 'Detalle de Asignaturas' : previousViewBeforeIbt === 'minors' ? 'Minors' : 'Mallas'}</span>
+          </button>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-bold uppercase tracking-[0.09em] text-[#52687A]">Acceso rápido a los 9 Pilares del Perfil de Conocimientos (pasa el cursor o haz clic):</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${Object.values(IBT_PILLARS).map(p => `
+              <button type="button" data-ibt-jump="${p.anchorId}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] text-xs font-semibold border transition hover:border-[#2251FF] ${p.softCls}">
+                <span class="px-1.5 py-0.2 rounded-[2px] text-[10px] font-extrabold ${p.badgeCls}">${p.code}</span>
+                <span>${p.name}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      wrap.appendChild(introSec);
+
+      // 2. Detailed 9 Pillars Grid (P1 - P9)
+      const pillarsSec = document.createElement('section');
+      pillarsSec.className = 'space-y-3';
+      pillarsSec.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <h3 class="text-xs font-extrabold uppercase tracking-[0.1em] text-[#051C2C] border-l-[3px] border-l-[#2251FF] pl-2.5">Los 9 Pilares del Perfil de Conocimientos IBT (P1 – P9)</h3>
+          <span class="text-xs text-[#52687A]">Trazabilidad curricular activa para la especialidad: <strong class="text-[#051C2C]">${spec.short}</strong></span>
+        </div>
+      `;
+
+      const pillarsGrid = document.createElement('div');
+      pillarsGrid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 items-stretch auto-rows-fr';
+
+      Object.values(IBT_PILLARS).forEach(p => {
+        const matchingCourses = allSpecCourses.filter(c => c.ibt.includes(p.code));
+        const isHighlighted = highlightedIbtAnchor === p.anchorId;
+
+        const card = document.createElement('article');
+        card.id = p.anchorId;
+        card.className = `ibt-anchor-card h-full rounded-[2px] bg-white p-4 border border-[#D4DCE4] border-t-2 border-t-[#051C2C] shadow-2xs flex flex-col justify-between gap-3 ${isHighlighted ? 'ibt-target-active' : ''}`;
+
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#DCE3EA]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-[2px] text-xs font-extrabold shrink-0 ${p.badgeCls}">${p.code}</span>
+                <h4 class="mck-serif text-sm sm:text-[15px] font-bold text-[#051C2C] leading-snug">${p.name}</h4>
+              </div>
+              <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold bg-[#F4F6F8] text-[#334E68] border border-[#D5DDE5] whitespace-nowrap shrink-0">${matchingCourses.length} ramos</span>
+            </div>
+
+            <div class="rounded-[2px] p-2.5 border border-l-[3px] border-l-[#051C2C] ${p.softCls} space-y-1">
+              <div class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#334E68]">Exigencia Acredita CI / Acuerdo de Sídney</div>
+              <p class="text-xs leading-relaxed font-medium text-[#051C2C]">${p.standard}</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#52687A]">Cómo se implementa en CAPE 2028–2032</div>
+              <p class="text-xs text-[#243B4E] leading-relaxed">${p.implementation}</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-[#E6ECF2] space-y-1.5">
+            <div class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#52687A]">Asignaturas que tributan en ${spec.tabLabel} (clic para abrir ficha):</div>
+            <div class="flex flex-wrap gap-1" data-pillar-courses="${p.code}"></div>
+          </div>
+        `;
+
+        const chipsWrap = card.querySelector(`[data-pillar-courses="${p.code}"]`);
+        matchingCourses.forEach(c => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] text-[10px] font-normal bg-[#F7F9FB] hover:bg-[#EEF2FF] text-black border border-[#D5DDE5] hover:border-[#2251FF] transition text-left';
+          chip.innerHTML = `<strong class="text-[#2251FF]">S${c.sem}</strong> <span class="truncate max-w-[190px]">${c.displayTitle || c.name}</span>`;
+          chip.addEventListener('click', () => openModal(c));
+          chipsWrap.appendChild(chip);
+        });
+
+        pillarsGrid.appendChild(card);
+      });
+
+      pillarsSec.appendChild(pillarsGrid);
+      wrap.appendChild(pillarsSec);
+
+      // 3. Companion Reference: AG1-AG11 & Mandatory Criterion 4 Milestones (4.e, 4.f, 4.h)
+      const extraSec = document.createElement('section');
+      extraSec.id = 'ibt-detail-AG-SECTION';
+      extraSec.className = `ibt-anchor-card bg-white rounded-[2px] p-4 sm:p-5 shadow-xs border border-[#D4DCE4] border-t-2 border-t-[#051C2C] space-y-3.5 ${highlightedIbtAnchor === 'ibt-detail-AG-SECTION' ? 'ibt-target-active' : ''}`;
+      extraSec.innerHTML = `
+        <div class="pb-2 border-b border-[#DCE3EA]">
+          <h3 class="mck-serif text-base font-bold text-[#051C2C]">Otras Etiquetas IBT en las Fichas: Atributos del Graduado (AG1–AG11) e Hitos Criterio 4</h3>
+          <p class="text-xs text-[#48627A] mt-0.5">Además de los 9 Pilares (P1–P9), las fichas muestran a qué Atributo del Graduado del Acuerdo de Sídney o exigencia estructural de Acredita CI tributa directamente cada asignatura.</p>
+        </div>
+      `;
+
+      const extraGrid = document.createElement('div');
+      extraGrid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 items-stretch auto-rows-fr';
+
+      Object.values(IBT_EXTRA_REFS).filter(r => r.code !== 'AG1–11').forEach(r => {
+        const isCrit4 = r.code.startsWith('4.');
+        const isHighlighted = highlightedIbtAnchor === r.anchorId;
+        const item = document.createElement('div');
+        item.id = r.anchorId;
+        item.className = `ibt-anchor-card h-full rounded-[2px] p-3 border flex flex-col justify-between gap-1.5 ${
+          isCrit4 ? 'bg-[#FAF2F4] border-[#E4C5CE] border-l-[3px] border-l-[#7A2038]' : 'bg-[#F7F9FB] border-[#D5DDE5] border-l-[3px] border-l-[#2251FF]'
+        } ${isHighlighted ? 'ibt-target-active' : ''}`;
+        item.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-extrabold ${isCrit4 ? 'bg-[#7A2038] text-white' : 'bg-[#051C2C] text-white'}">${r.code}</span>
+            <span class="text-xs font-bold text-[#051C2C] leading-tight">${r.name}</span>
+          </div>
+          <p class="text-[11px] text-[#243B4E] leading-snug">${r.desc}</p>
+        `;
+        extraGrid.appendChild(item);
+      });
+
+      extraSec.appendChild(extraGrid);
+      wrap.appendChild(extraSec);
+
+      setTimeout(() => {
+        const backBtn = wrap.querySelector('#btn-back-from-ibt');
+        if (backBtn) {
+          backBtn.addEventListener('click', () => {
+            viewMode = previousViewBeforeIbt || 'single';
+            highlightedIbtAnchor = null;
+            renderAll();
+          });
+        }
+        wrap.querySelectorAll('[data-ibt-jump]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-ibt-jump');
+            highlightedIbtAnchor = targetId;
+            wrap.querySelectorAll('.ibt-target-active').forEach(el => el.classList.remove('ibt-target-active'));
+            const el = document.getElementById(targetId);
+            if (el) {
+              el.classList.add('ibt-target-active');
+              el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          });
+        });
+      }, 0);
+
+      return wrap;
+    }
+
     function renderMallas() {
       mallasContainer.innerHTML = '';
       const keys = Object.keys(SPECIALTIES);
 
-      minorSizeWrap.classList.toggle('hidden', currentMinor === 'none');
-      minor3Btn.className = minorSize === 3
-        ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-purple-600 text-white transition'
-        : 'px-2 py-0.5 rounded text-[11px] font-semibold text-slate-300 hover:text-white transition';
-      minor4Btn.className = minorSize === 4
-        ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-purple-600 text-white transition'
-        : 'px-2 py-0.5 rounded text-[11px] font-semibold text-slate-300 hover:text-white transition';
-
-      if (viewMode === 'single') {
-        specialtyTabsWrap.classList.remove('hidden');
-        const idx = keys.indexOf(currentSpecialty) + 1;
-        mallasContainer.appendChild(buildMallaSection(currentSpecialty, idx));
-      } else if (viewMode === 'fichas') {
+      if (viewMode === 'fichas') {
         specialtyTabsWrap.classList.remove('hidden');
         mallasContainer.appendChild(buildFichasCatalog(currentSpecialty));
       } else if (viewMode === 'minors') {
         specialtyTabsWrap.classList.add('hidden');
         mallasContainer.appendChild(buildMinorsScheduleView());
+      } else if (viewMode === 'ibt') {
+        specialtyTabsWrap.classList.remove('hidden');
+        mallasContainer.appendChild(buildIbtReferenceView(currentSpecialty));
       } else {
-        specialtyTabsWrap.classList.add('hidden');
-        keys.forEach((key, i) => {
-          mallasContainer.appendChild(buildMallaSection(key, i + 1));
-        });
+        specialtyTabsWrap.classList.remove('hidden');
+        const idx = keys.indexOf(currentSpecialty) + 1;
+        mallasContainer.appendChild(buildMallaSection(currentSpecialty, idx));
       }
     }
 
     function renderAll() {
-      modeSingleBtn.className = viewMode === 'single'
-        ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 transition'
-        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition';
-      modeAllBtn.className = viewMode === 'all'
-        ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 transition'
-        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition';
-      modeFichasBtn.className = viewMode === 'fichas'
-        ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-amber-400 text-slate-950 transition'
-        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-amber-300 hover:text-white transition';
-      modeMinorsBtn.className = viewMode === 'minors'
-        ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-purple-500 text-white transition'
-        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-purple-300 hover:text-white transition';
+      const tnsOnly = isTnsActive();
+      if (!tnsOnly && currentLineFilter === 'tns') currentLineFilter = 'all';
+      if (tnsOnly && currentLineFilter === 'minor') currentLineFilter = 'all';
+
+      // Sync #line-filter option visibility
+      const tnsOpt = lineFilterEl.querySelector('option[value="tns"]');
+      const minorOpt = lineFilterEl.querySelector('option[value="minor"]');
+      if (tnsOpt) tnsOpt.hidden = !tnsOnly;
+      if (minorOpt) minorOpt.hidden = tnsOnly;
+      lineFilterEl.value = currentLineFilter;
+
+      // Sync Minor Controls visibility (Minors only apply to S6-S8 Professional careers)
+      if (minorControlsWrap) {
+        minorControlsWrap.classList.toggle('hidden', tnsOnly);
+      }
+
+      // Sync Masthead Header & TNS Hold Button visuals
+      if (mastheadKickerEl && mastheadTitleEl) {
+        if (tnsOnly) {
+          mastheadKickerEl.textContent = 'CAPE 2028 · Carreras Técnico de Nivel Superior (5 Semestres)';
+          mastheadTitleEl.textContent = 'Carreras TNS · 5 Semestres (120 SCT)';
+        } else {
+          mastheadKickerEl.textContent = 'CAPE 2028 · Ingeniería con Base Tecnológica';
+          mastheadTitleEl.textContent = 'Propuesta malla profesional de 8 Semestres + Minors';
+        }
+      }
+
+      const proposalActiveCls = 'select-none inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-[2px] border border-[#00A9F4] bg-[#00A9F4] text-[#051C2C] shadow-xs transition cursor-pointer';
+      const proposalIdleCls = 'select-none inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-[2px] border border-[#274B69] bg-[#0D2C44] text-[#C5D2DE] hover:bg-[#133B5C] hover:border-[#00A9F4] hover:text-white transition cursor-pointer';
+      if (btnViewProf && btnViewTns && dotViewProf && dotViewTns) {
+        btnViewProf.setAttribute('aria-pressed', String(!tnsOnly));
+        btnViewTns.setAttribute('aria-pressed', String(tnsOnly));
+        btnViewProf.className = !tnsOnly ? proposalActiveCls : proposalIdleCls;
+        btnViewTns.className = tnsOnly ? proposalActiveCls : proposalIdleCls;
+        dotViewProf.className = !tnsOnly ? 'inline-block w-2 h-2 rounded-full bg-[#051C2C]' : 'inline-block w-2 h-2 rounded-full bg-[#4A6B88]';
+        dotViewTns.className = tnsOnly ? 'inline-block w-2 h-2 rounded-full bg-[#051C2C]' : 'inline-block w-2 h-2 rounded-full bg-[#4A6B88]';
+      }
+
+      modeSingleBtn.textContent = 'Mallas';
+      modeFichasBtn.textContent = 'Detalle de Asignaturas';
+      modeMinorsBtn.textContent = 'Minors';
+      modeIbtBtn.textContent = 'Ingenierías IBT';
+
+      const navActive = 'relative px-3.5 py-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-white border-b-[3px] border-[#00A9F4] bg-[#0A253A]/60 transition cursor-pointer';
+      const navIdle = 'relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer';
+      modeSingleBtn.className = viewMode === 'single' ? navActive : navIdle;
+      modeFichasBtn.className = viewMode === 'fichas' ? navActive : navIdle;
+      modeMinorsBtn.className = viewMode === 'minors' ? navActive : navIdle;
+      modeIbtBtn.className = viewMode === 'ibt' ? navActive : navIdle;
 
       minorSelectEl.value = currentMinor;
       renderSpecialtyTabs();
       renderMallas();
     }
 
-    modeSingleBtn.addEventListener('click', () => { viewMode = 'single'; renderAll(); });
-    modeAllBtn.addEventListener('click', () => { viewMode = 'all'; renderAll(); });
-    modeFichasBtn.addEventListener('click', () => { viewMode = 'fichas'; renderAll(); });
-    modeMinorsBtn.addEventListener('click', () => { viewMode = 'minors'; renderAll(); });
+    function showIbtTooltip(targetEl) {
+      const code = targetEl.getAttribute('data-ibt-code');
+      const ref = getIbtRef(code);
+      if (!ref || !ibtTooltipEl) return;
+      ibtTooltipEl.innerHTML = `
+        <div class="font-bold text-[#00A9F4]">${ref.code} · <span class="text-white">${ref.name}</span></div>
+        <div class="text-[10px] text-[#B8C7D4] mt-0.5">${ref.isPillar ? 'Pilar IBT (Acredita CI)' : ref.kind} — Click para ver en detalle →</div>
+      `;
+      ibtTooltipEl.classList.remove('hidden');
+      const rect = targetEl.getBoundingClientRect();
+      const ttRect = ibtTooltipEl.getBoundingClientRect();
+      let top = rect.top - ttRect.height - 7;
+      if (top < 8) top = rect.bottom + 7;
+      let left = rect.left + (rect.width / 2) - (ttRect.width / 2);
+      left = Math.max(8, Math.min(window.innerWidth - ttRect.width - 8, left));
+      ibtTooltipEl.style.top = `${Math.round(top)}px`;
+      ibtTooltipEl.style.left = `${Math.round(left)}px`;
+    }
+
+    function hideIbtTooltip() {
+      if (ibtTooltipEl) ibtTooltipEl.classList.add('hidden');
+    }
+
+    function navigateToIbtCode(code) {
+      const ref = getIbtRef(code);
+      if (!ref) return;
+      hideIbtTooltip();
+      closeModal();
+      if (viewMode !== 'ibt') {
+        previousViewBeforeIbt = viewMode;
+      }
+      viewMode = 'ibt';
+      highlightedIbtAnchor = ref.anchorId;
+      renderAll();
+      requestAnimationFrame(() => {
+        const target = document.getElementById(ref.anchorId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      const pill = e.target.closest('[data-ibt-code]');
+      if (pill) showIbtTooltip(pill);
+    });
+    document.addEventListener('mouseout', (e) => {
+      const pill = e.target.closest('[data-ibt-code]');
+      if (pill && !pill.contains(e.relatedTarget)) hideIbtTooltip();
+    });
+    document.addEventListener('focusin', (e) => {
+      const pill = e.target.closest('[data-ibt-code]');
+      if (pill) showIbtTooltip(pill);
+    });
+    document.addEventListener('focusout', (e) => {
+      const pill = e.target.closest('[data-ibt-code]');
+      if (pill) hideIbtTooltip();
+    });
+    window.addEventListener('scroll', hideIbtTooltip, { passive: true });
+
+    document.addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-ibt-code]');
+      if (pill) {
+        e.preventDefault();
+        e.stopPropagation();
+        navigateToIbtCode(pill.getAttribute('data-ibt-code'));
+      }
+    }, true);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const pill = e.target.closest && e.target.closest('[data-ibt-code]');
+        if (pill) {
+          e.preventDefault();
+          e.stopPropagation();
+          navigateToIbtCode(pill.getAttribute('data-ibt-code'));
+        }
+      }
+    }, true);
+
+    function setTnsMode(nextState) {
+      if (tnsMode === nextState) return;
+      tnsMode = nextState;
+      if (tnsMode) {
+        if (viewMode === 'minors' || viewMode === 'ibt') {
+          savedViewOnTnsHold = viewMode;
+          viewMode = 'single';
+        }
+      } else if (savedViewOnTnsHold) {
+        viewMode = savedViewOnTnsHold;
+        savedViewOnTnsHold = null;
+      }
+      renderAll();
+    }
+
+    btnViewProf.addEventListener('click', () => setTnsMode(false));
+    btnViewTns.addEventListener('click', () => setTnsMode(true));
+
+    modeSingleBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'single'; renderAll(); });
+    modeFichasBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'fichas'; renderAll(); });
+    modeMinorsBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'minors'; renderAll(); });
+    modeIbtBtn.addEventListener('click', () => {
+      if (viewMode !== 'ibt') previousViewBeforeIbt = viewMode;
+      highlightedIbtAnchor = null;
+      viewMode = 'ibt';
+      renderAll();
+    });
 
     minorSelectEl.addEventListener('change', (e) => {
       currentMinor = e.target.value;
       renderMallas();
     });
 
-    minor3Btn.addEventListener('click', () => { minorSize = 3; renderMallas(); });
-    minor4Btn.addEventListener('click', () => { minorSize = 4; renderMallas(); });
-
     lineFilterEl.addEventListener('change', (e) => {
       currentLineFilter = e.target.value;
-      renderMallas();
-    });
-
-    toggleOnlyIbtBtn.addEventListener('click', () => {
-      onlyIbtHighlight = !onlyIbtHighlight;
-      onlyIbtLabel.textContent = onlyIbtHighlight ? 'Solo Requisitos IBT: ON' : 'Solo Requisitos IBT: OFF';
-      toggleOnlyIbtBtn.className = onlyIbtHighlight
-        ? 'inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-amber-400 bg-amber-400 text-slate-950 transition'
-        : 'inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-amber-400/50 bg-amber-400/15 text-amber-200 hover:bg-amber-400/25 transition';
-      renderMallas();
-    });
-
-    toggleOnlyHotsBtn.addEventListener('click', () => {
-      onlyHotsHighlight = !onlyHotsHighlight;
-      onlyHotsLabel.textContent = onlyHotsHighlight ? 'Solo Bloom L4–L6: ON' : 'Solo Bloom L4–L6: OFF';
-      toggleOnlyHotsBtn.className = onlyHotsHighlight
-        ? 'inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-fuchsia-400 bg-fuchsia-400 text-slate-950 transition'
-        : 'inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-fuchsia-400/50 bg-fuchsia-400/15 text-fuchsia-200 hover:bg-fuchsia-400/25 transition';
-      renderMallas();
-    });
-
-    toggleIbtBtn.addEventListener('click', () => {
-      showIbtBadges = !showIbtBadges;
-      toggleIbtBtn.innerHTML = showIbtBadges ? '<span>Pilares/AG: ON</span>' : '<span>Pilares/AG: OFF</span>';
       renderMallas();
     });
 
