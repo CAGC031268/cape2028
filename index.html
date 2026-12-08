@@ -246,6 +246,9 @@
         <button id="mode-ibt" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
           Ingenierías IBT
         </button>
+        <button id="mode-vespertino" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+          Carrera Vespertina 70/30
+        </button>
         <button id="mode-referencias" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
           Referencias utilizadas
         </button>
@@ -1063,6 +1066,7 @@
     const modeFichasBtn = document.getElementById('mode-fichas');
     const modeMinorsBtn = document.getElementById('mode-minors');
     const modeIbtBtn = document.getElementById('mode-ibt');
+    const modeVespertinoBtn = document.getElementById('mode-vespertino');
     const modeEstrategiaBtn = document.getElementById('mode-estrategia');
     const modeReferenciasBtn = document.getElementById('mode-referencias');
     const ibtTooltipEl = document.getElementById('ibt-tooltip');
@@ -2484,12 +2488,548 @@
       return wrap;
     }
 
+    // =========================================================================
+    // DESPLIEGUE VESPERTINO SEMIPRESENCIAL 70/30 (40% DIRECTA / 60% AUTÓNOMA)
+    // Ingeniería en Desarrollo de Software IBT — 180 SCT · 35 asignaturas
+    // =========================================================================
+    let vespModFilter = 'all';
+
+    const VESPERTINO_70_30_KPIS = [
+      {
+        label: '70% Presencial / 30% Online',
+        sub: '126 SCT P · 54 SCT O',
+        cls: 'bg-[#051C2C] text-white border-[#051C2C]',
+        tip: 'Distribución exacta sobre 180 SCT: 126 SCT presenciales (talleres de código, arquitectura, Capstone y prácticas) y 54 SCT online (inglés técnico, fundamentos teóricos, ética, gobernanza y seguridad IA), cumpliendo la autorización ministerial del 30% online.'
+      },
+      {
+        label: '40% Directa / 60% Autónoma',
+        sub: '1 SCT = 12h D + 18h A',
+        cls: 'bg-[#2251FF] text-white border-[#2251FF]',
+        tip: 'Cada 1 SCT equivale a 30 h totales en 18 semanas: 12 h de docencia directa (1 módulo semanal de 40 min) y 18 h de trabajo autónomo guiado en laboratorios cloud y plataformas asistidas por IA.'
+      },
+      {
+        label: '3 Noches en Sede (Vespertino)',
+        sub: '10,0–10,7 h/sem (15–16 mód)',
+        cls: 'bg-[#007EC6] text-white border-[#007EC6]',
+        tip: 'La presencialidad en sede (15–16 módulos = 10,0–10,7 h/sem) puede desplegarse en 3 noches (3,3–3,6 h/día, recomendada), 4 noches (2,7 h/día) o 5 noches (2,0–2,1 h/día), sumando 4,0–4,7 h/sem de docencia directa online en días libres o sábado AM.'
+      },
+      {
+        label: 'Acredita CI — Art. 3.b (IBT)',
+        sub: 'Mismo Título y Perfil',
+        cls: 'bg-[#F3ECE0] text-[#6E4F0E] border-[#D8C292]',
+        tip: 'El Manual Marco IBT permite dictar jornada vespertina en modalidad semipresencial siempre que la carrera exista en jornada diurna presencial, se presenten ambas juntas a acreditación y mantengan idéntico perfil de egreso, Capstone, práctica y titulación en 4 años.'
+      },
+      {
+        label: 'Salida TNS (S5 — 114 SCT)',
+        sub: '3.420 h · Associate SFw',
+        cls: 'bg-[#E6F4F4] text-[#084249] border-[#B6D8DA]',
+        tip: 'Al aprobar el 5.º semestre se alcanzan 114 SCT (3.420 h cronológicas), superando ampliamente las 1.600 h mínimas legales para el título intermedio de Técnico de Nivel Superior en Desarrollo de Software (nivel Associate SFw).'
+      },
+      {
+        label: 'Capstone FDE (S7)',
+        sub: 'Requisito 4.f Acuerdo Sídney',
+        cls: 'bg-[#F5F3FA] text-[#2A1D4E] border-[#D3CBE8]',
+        tip: 'Requisito obligatorio 4.f del Acuerdo de Sídney: proyecto integrador de ingeniería de software (Forward-Deployed Engineering) distinto de la Práctica Profesional, orientado a resolver problemas reales con sistemas multiagente y cumplimiento ético-normativo.'
+      }
+    ];
+
+    const VESPERTINO_70_30_COURSES = [
+      // S1 (22 SCT | 16 P / 6 O | 660 h)
+      { sem: 1, code: 'SW-101', name: 'Fundamentos de Programación y Lógica', sct: 6, mods: 6, mod: 'Presencial', bloom: 'L3', tag: 'SFw: Associate', tip: 'Laboratorio presencial intensivo de algoritmia, control de flujo y programación estructurada en Python/TypeScript. Va presencial para asegurar acompañamiento directo en la lógica base y depuración temprana.' },
+      { sem: 1, code: 'SW-102', name: 'Matemática Aplicada para Computación', sct: 5, mods: 5, mod: 'Presencial', bloom: 'L3', tag: 'IBT: Ciencias Mat.', tip: 'Matemática discreta, lógica proposicional, grafos y álgebra lineal aplicada a gráficos, estructuras y modelos de IA. Requisito fundacional del Knowledge Profile IBT.' },
+      { sem: 1, code: 'SW-103', name: 'Arquitectura de Computadores y Sistemas Operativos', sct: 5, mods: 5, mod: 'Presencial', bloom: 'L3', tag: 'SFw: Associate', tip: 'Funcionamiento de CPU, memoria, concurrencia, Linux CLI y virtualización básica orientada a desarrolladores (sin relleno de infraestructura telco).' },
+      { sem: 1, code: 'SW-104', name: 'Herramientas de IA y Productividad Digital (AI Users)', sct: 4, mods: 4, mod: 'Online', bloom: 'L3', tag: 'GenAI: TSC #1–#2', tip: 'Asignatura 100% online alineada al bloque AI Users de SkillsFuture (2025): ingeniería de prompts estructurada, uso crítico de asistentes de código, validación de salidas y automatización de flujo de trabajo.' },
+      { sem: 1, code: 'ING-101', name: 'Inglés Técnico I', sct: 2, mods: 2, mod: 'Online', bloom: 'L3', tag: 'CCS: Global Mindset', tip: 'Primera de seis asignaturas paralelas online (12 SCT totales, A2+ → B2 Técnico). Enfocada en lectura de documentación técnica, repositorios e interfaces de desarrollo.' },
+
+      // S2 (23 SCT | 16 P / 7 O | 690 h)
+      { sem: 2, code: 'SW-201', name: 'Estructuras de Datos y Algoritmos', sct: 6, mods: 6, mod: 'Presencial', bloom: 'L4', tag: 'SFw: Associate', tip: 'Árboles, grafos, tablas hash, complejidad temporal/espacial (Big-O) y optimización algorítmica aplicada a software de alto rendimiento.' },
+      { sem: 2, code: 'SW-202', name: 'Modelamiento y Bases de Datos', sct: 6, mods: 6, mod: 'Presencial', bloom: 'L4', tag: 'SFw: Associate', tip: 'Diseño relacional (SQL), bases NoSQL y fundamentos de bases vectoriales para aplicaciones modernas con IA.' },
+      { sem: 2, code: 'SW-203', name: 'Ciencias Físicas Aplicadas y Modelado', sct: 4, mods: 4, mod: 'Presencial', bloom: 'L3–L4', tag: 'IBT: Ciencias Físicas', tip: 'Pilar obligatorio del Acuerdo de Sídney: física computacional, señales, sensores, consumo energético de hardware y simulación de sistemas físicos.' },
+      { sem: 2, code: 'FG-201', name: 'Ética, Sostenibilidad y ODS en Ingeniería', sct: 5, mods: 5, mod: 'Online', bloom: 'L4', tag: 'IBT: 17 ODS & Ética', tip: 'Asignatura online que cubre los criterios de ética profesional, inclusión y los 17 Objetivos de Desarrollo Sostenible (ODS) exigidos por Acredita CI.' },
+      { sem: 2, code: 'ING-201', name: 'Inglés Técnico II', sct: 2, mods: 2, mod: 'Online', bloom: 'L3', tag: 'CCS: Global Mindset', tip: 'Comprensión auditiva y redacción técnica básica de issues, commits y reportes de incidencias en entornos de desarrollo.' },
+
+      // S3 (23 SCT | 16 P / 7 O | 690 h) — Hito S3
+      { sem: 3, code: 'SW-301', name: 'Desarrollo Web Full-Stack', sct: 6, mods: 6, mod: 'Presencial', bloom: 'L4', tag: 'SFw: Associate', tip: 'Construcción presencial de aplicaciones web modernas (frontend reactivo, APIs REST/GraphQL y persistencia), preparando al estudiante para su primera credencial laboral en S3.' },
+      { sem: 3, code: 'SW-302', name: 'Ingeniería de Requisitos y Diseño Ágil', sct: 5, mods: 5, mod: 'Presencial', bloom: 'L4', tag: 'CCS: Collaboration', tip: 'Levantamiento de requerimientos, historias de usuario, prototipado rápido y metodologías ágiles centradas en valor de negocio.' },
+      { sem: 3, code: 'SW-303', name: 'Redes y Protocolos para Aplicaciones', sct: 5, mods: 5, mod: 'Presencial', bloom: 'L4', tag: 'SFw: Associate', tip: 'HTTP/3, TLS, DNS, WebSockets y APIs de red desde la perspectiva del desarrollador de software (sin cableado ni configuración de hardware telco).' },
+      { sem: 3, code: 'SW-304', name: 'Probabilidad y Estadística Aplicada', sct: 5, mods: 5, mod: 'Online', bloom: 'L4', tag: 'IBT: Knowledge Profile', tip: 'Asignatura online enfocada en inferencia estadística, pruebas A/B, métricas de confiabilidad de software y base matemática para evaluación de modelos de IA.' },
+      { sem: 3, code: 'ING-301', name: 'Inglés Técnico III', sct: 2, mods: 2, mod: 'Online', bloom: 'L4', tag: 'CCS: Global Mindset', tip: 'Consolidación de nivel intermedio (B1) para participación en ceremonias ágiles y documentación de APIs.' },
+
+      // S4 (23 SCT | 16 P / 7 O | 690 h)
+      { sem: 4, code: 'SW-401', name: 'Arquitectura de Software y Patrones', sct: 6, mods: 6, mod: 'Presencial', bloom: 'L5', tag: 'SFw: Assoc. → Eng.', tip: 'Diseño modular, arquitectura limpia, Domain-Driven Design (DDD), patrones de diseño y toma de decisiones arquitectónicas.' },
+      { sem: 4, code: 'SW-402', name: 'Desarrollo Móvil y Multiplataforma', sct: 5, mods: 5, mod: 'Presencial', bloom: 'L4–L5', tag: 'SFw: Associate', tip: 'Desarrollo de aplicaciones nativas/multiplataforma con foco en experiencia de usuario, almacenamiento offline y consumo seguro de servicios.' },
+      { sem: 4, code: 'SW-403', name: 'Calidad de Software y Testing Automatizado', sct: 5, mods: 5, mod: 'Presencial', bloom: 'L5', tag: 'SFw: Associate', tip: 'Pruebas unitarias, de integración, end-to-end, TDD/BDD y generación/auditoría de suites de pruebas asistidas por IA.' },
+      { sem: 4, code: 'SW-404', name: 'Seguridad en el Ciclo de Desarrollo (DevSecOps)', sct: 5, mods: 5, mod: 'Online', bloom: 'L5', tag: 'Security by Design', tip: 'Asignatura online sobre OWASP Top 10, análisis estático/dinámico (SAST/DAST), gestión de secretos y seguridad en pipelines CI/CD.' },
+      { sem: 4, code: 'ING-401', name: 'Inglés Técnico IV', sct: 2, mods: 2, mod: 'Online', bloom: 'L4', tag: 'CCS: Global Mindset', tip: 'Comunicación técnica oral y escrita para revisiones de código (code reviews) y presentaciones de avance.' },
+
+      // S5 (23 SCT | 16 P / 7 O | 690 h) — Salida TNS (114 SCT)
+      { sem: 5, code: 'SW-501', name: 'Sistemas Distribuidos y Microservicios', sct: 6, mods: 6, mod: 'Presencial', bloom: 'L5', tag: 'SFw: Assoc. → Eng.', tip: 'Mensajería asíncrona, consistencia eventual, resiliencia y diseño de servicios distribuidos de alta disponibilidad.' },
+      { sem: 5, code: 'SW-502', name: 'Portafolio y Práctica Laboral TNS', sct: 10, mods: 10, mod: 'Presencial', bloom: 'L4–L5', tag: 'Hito TNS · 114 SCT', isMilestone: true, tip: 'Validación integradora para el título TNS en Desarrollo de Software. En jornada vespertina es articulable vía Reconocimiento de Aprendizajes Previos (RAP) o proyecto en el empleo actual del estudiante.' },
+      { sem: 5, code: 'SW-503', name: 'Gestión de Proyectos y FinOps Cloud', sct: 5, mods: 5, mod: 'Online', bloom: 'L5', tag: 'CCS: Transdisciplinary', tip: 'Asignatura online enfocada en estimación, gestión de portafolio técnico y control financiero de infraestructura cloud y consumo de APIs de IA (FinOps).' },
+      { sem: 5, code: 'ING-501', name: 'Inglés Técnico V', sct: 2, mods: 2, mod: 'Online', bloom: 'L5', tag: 'CCS: Global Mindset', tip: 'Lectura y defensa de especificaciones arquitectónicas y estándares internacionales de ingeniería de software.' },
+
+      // S6 (22 SCT | 15 P / 7 O | 660 h)
+      { sem: 6, code: 'SW-601', name: 'Ingeniería Cloud-Native y Contenedores', sct: 6, mods: 6, mod: 'Presencial', bloom: 'L5–L6', tag: 'SFw: Engineer', tip: 'Docker, Kubernetes, Infraestructura como Código (IaC) y despliegue continuo en entornos multicloud/híbridos.' },
+      { sem: 6, code: 'SW-602', name: 'Integración de IA Generativa y RAG (AI Practitioners)', sct: 5, mods: 5, mod: 'Presencial', bloom: 'L5–L6', tag: 'GenAI: TSC #3–#7', tip: 'Desarrollo de aplicaciones con LLMs en producción: arquitecturas RAG, servidores de inferencia (TGI/vLLM), cuantización y evaluación automatizada de respuestas.' },
+      { sem: 6, code: 'SW-603', name: 'Green Software Engineering (Ciclo de Vida Net-Zero)', sct: 4, mods: 4, mod: 'Presencial', bloom: 'L5', tag: 'IBT: Net-Zero', tip: 'Cumplimiento directo del criterio carbono neto cero y costo de ciclo de vida del Acuerdo de Sídney: medición de huella energética del software, eficiencia de cómputo e inferencia verde.' },
+      { sem: 6, code: 'SW-604', name: 'Gobernanza de Datos y Leyes 21.719 / 21.663', sct: 5, mods: 5, mod: 'Online', bloom: 'L5', tag: 'Regulación Chilena', tip: 'Asignatura online sobre cumplimiento obligatorio en Chile: Ley 21.719 de Protección de Datos Personales, Ley Marco de Ciberseguridad 21.663 y privacidad por diseño en software.' },
+      { sem: 6, code: 'ING-601', name: 'Inglés Técnico VI', sct: 2, mods: 2, mod: 'Online', bloom: 'L5', tag: 'CCS: B2 Técnico', tip: 'Cierre de la línea de inglés (12 SCT totales) alcanzando nivel B2 Técnico para desempeño en equipos globales y preparación de defensa en S7–S8.' },
+
+      // S7 (22 SCT | 15 P / 7 O | 660 h)
+      { sem: 7, code: 'SW-701', name: 'Capstone de Ingeniería de Software (FDE)', sct: 9, mods: 9, mod: 'Presencial', bloom: 'L6', tag: 'IBT: Requisito 4.f', isMilestone: true, tip: 'Requisito obligatorio 4.f de Acredita CI (distinto de la práctica). Proyecto real con enfoque Forward-Deployed Engineering donde equipos diseñan y despliegan una solución compleja end-to-end.' },
+      { sem: 7, code: 'SW-702', name: 'Orquestación Multiagente y Verificación Formal', sct: 6, mods: 6, mod: 'Presencial', bloom: 'L6', tag: 'Agentic AI · SAT/SMT', tip: 'Frontera 2030+: diseño, coordinación y auditoría de sistemas multiagente autónomos, combinando patrones agénticos con verificación formal (SAT/SMT) para garantizar confiabilidad.' },
+      { sem: 7, code: 'SW-703', name: 'Seguridad, Red Teaming y Ética de IA (GenAI TSC #8–#9)', sct: 7, mods: 7, mod: 'Online', bloom: 'L6', tag: 'GenAI: TSC #8–#9', tip: 'Asignatura online basada en el bloque de Ética y Gobernanza de SkillsFuture (2025): red teaming de aplicaciones IA, defensa contra prompt injection/jailbreaks, control de alucinaciones y matrices de riesgo.' },
+
+      // S8 (22 SCT | 16 P / 6 O | 660 h) — Título IBT
+      { sem: 8, code: 'SW-801', name: 'Práctica Profesional de Ingeniería', sct: 10, mods: 10, mod: 'Presencial', bloom: 'L6', tag: 'IBT: Requisito 4.e', isMilestone: true, tip: 'Requisito obligatorio 4.e de Acredita CI en entorno productivo real (o proyecto de ingeniería validado en la empresa empleadora para estudiantes vespertinos con ejercicio en TI).' },
+      { sem: 8, code: 'SW-802', name: 'Actividad de Titulación (Proyecto Aplicado)', sct: 6, mods: 6, mod: 'Presencial', bloom: 'L6', tag: 'IBT: Requisito 4.h', isMilestone: true, tip: 'Requisito obligatorio 4.h: defensa profesional dentro del límite de los 4 años (8 semestres), demostrando logro integral de los 11 Atributos del Graduado del Acuerdo de Sídney.' },
+      { sem: 8, code: 'SW-803', name: 'Observabilidad AI-Native y Confiabilidad (SRE)', sct: 6, mods: 6, mod: 'Online', bloom: 'L6', tag: 'SFw: Engineer · SRE', tip: 'Asignatura online de cierre 2030+: telemetría distribuida, SLOs/SLIs para sistemas con IA en producción, detección de deriva (drift) y respuesta automatizada a incidentes.' }
+    ];
+
+    function openVespertinoModal(c) {
+      const hDir = c.sct * 12;
+      const hAut = c.sct * 18;
+      const hTot = c.sct * 30;
+      const hWeekDir = (c.mods * 40 / 60).toFixed(1);
+      const isPres = c.mod === 'Presencial';
+
+      modalMetaEl.textContent = `Vespertino Semipresencial 70/30 · Semestre ${c.sem} · ${c.code} · ${c.mod.toUpperCase()}`;
+      modalTitleEl.textContent = c.name;
+      modalCompEl.textContent = c.tip;
+      modalContEl.innerHTML = `
+        <li class="leading-snug"><strong class="text-[#051C2C]">Régimen 40% Directa / 60% Autónoma:</strong> ${hDir} h de docencia directa (${c.mods} mód./sem = ${hWeekDir} h/sem) + ${hAut} h de trabajo autónomo guiado = ${hTot} h totales en 18 semanas.</li>
+        <li class="leading-snug"><strong class="text-[#051C2C]">Modalidad de despliegue:</strong> ${isPres ? 'Presencial en sede (parte de los 126 SCT · 70,0% presenciales en 3 noches/sem).' : '100% Online (parte de los 54 SCT · 30,0% autorizados ministerialmente).'}</li>
+        <li class="leading-snug"><strong class="text-[#051C2C]">Alineación IBT / SkillsFuture:</strong> ${c.tag} · Nivel Bloom ${c.bloom}.</li>
+      `;
+      modalLineEl.textContent = isPres ? '70% Presencial en Sede (3 noches/sem)' : '30% Online Flexible (Autorización Ministerial)';
+      modalBloomEl.textContent = `Bloom ${c.bloom}`;
+      modalModsEl.textContent = `${c.mods} mód./sem dir. (${hWeekDir} h/s)`;
+      modalSctEl.textContent = `${c.sct} SCT (${hTot} h · ${hDir}D/${hAut}A)`;
+
+      modalIbtStatusEl.className = isPres
+        ? 'rounded-[2px] p-3 text-xs font-semibold bg-[#F2F5FF] text-[#051C2C] border border-[#C9D6FF] border-l-[3px] border-l-[#2251FF]'
+        : 'rounded-[2px] p-3 text-xs font-semibold bg-[#EFF8FE] text-[#051C2C] border border-[#BAE2FB] border-l-[3px] border-l-[#007EC6]';
+      modalIbtStatusEl.textContent = `Modalidad ${c.mod} · Respaldada por Art. 3.b del Manual Marco IBT (Acredita CI) con equivalencia plena al título diurno.`;
+
+      modalTagsEl.innerHTML = `
+        <span class="px-2.5 py-1 rounded-[2px] text-xs font-bold ${isPres ? 'bg-[#051C2C] text-white' : 'bg-[#007EC6] text-white'}">${c.code} · ${c.mod}</span>
+        <span class="px-2.5 py-1 rounded-[2px] text-xs font-semibold bg-[#EEF2FF] text-[#1A3CB8] border border-[#C5D2FF]">${c.tag}</span>
+        <span class="px-2.5 py-1 rounded-[2px] text-xs font-semibold bg-[#F4F6F8] text-[#334E68] border border-[#D5DDE5]">40% D (${hDir}h) / 60% A (${hAut}h)</span>
+      `;
+      if (modalSfwSectionEl) modalSfwSectionEl.classList.add('hidden');
+
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+    }
+
+    function buildVespertinoView() {
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-5';
+
+      // Compute verified totals directly from data
+      const totSct = VESPERTINO_70_30_COURSES.reduce((a, c) => a + c.sct, 0);
+      const presSct = VESPERTINO_70_30_COURSES.filter(c => c.mod === 'Presencial').reduce((a, c) => a + c.sct, 0);
+      const onlSct = VESPERTINO_70_30_COURSES.filter(c => c.mod === 'Online').reduce((a, c) => a + c.sct, 0);
+      const presPct = ((presSct / totSct) * 100).toFixed(1).replace('.', ',');
+      const onlPct = ((onlSct / totSct) * 100).toFixed(1).replace('.', ',');
+
+      // 1. Estrategia de Diseño y Reconocimiento IBT (Art. 3.b Acredita CI)
+      const stratSec = document.createElement('section');
+      stratSec.className = 'bg-white rounded-[2px] p-5 sm:p-6 shadow-xs border border-[#D4DCE4] border-t-[3px] border-t-[#051C2C] space-y-4';
+      stratSec.innerHTML = `
+        <div class="pb-3.5 border-b border-[#D4DCE4] space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.1em] bg-[#051C2C] text-white">Nueva Estrategia de Despliegue · Jornada Vespertina</span>
+            <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold bg-[#E6F4F4] text-[#084249] border border-[#B6D8DA]">Ingeniería en Desarrollo de Software IBT · ${totSct} SCT</span>
+            <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold bg-[#FAF7F0] text-[#6E4F0E] border border-[#DFC997]">Art. 3.b Acredita CI · Equivalencia plena al título diurno</span>
+          </div>
+          <h2 class="mck-serif text-xl sm:text-2xl font-bold text-[#051C2C]">Modalidad Semipresencial 70/30 · Régimen 40% Directa / 60% Autónoma<span class="text-[#00A9F4]">.</span></h2>
+          <p class="text-xs sm:text-sm text-[#243B4E] leading-relaxed max-w-5xl">
+            Propuesta de despliegue específica para estudiantes trabajadores de <strong>jornada vespertina</strong>: focaliza el 100% de los <strong>${totSct} SCT (${VESPERTINO_70_30_COURSES.length} asignaturas)</strong> en <strong>Ingeniería en Desarrollo de Software</strong> desde S1, combinando <strong>${presPct}% presencial en sede (${presSct} SCT · 3 noches/sem)</strong> y <strong>${onlPct}% online (${onlSct} SCT)</strong> bajo un régimen de <strong>40% docencia directa / 60% trabajo autónomo guiado</strong>, manteniendo intacto el título profesional, el perfil de egreso y la acreditación internacional IBT.
+          </p>
+        </div>
+
+        <!-- 6 Global Interactive KPI Badges with Exact Tooltips -->
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-bold uppercase tracking-[0.09em] text-[#52687A]">Indicadores clave del modelo (pasa el cursor o toca cada indicador para leer el respaldo técnico):</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            ${VESPERTINO_70_30_KPIS.map(k => `
+              <button type="button" tabindex="0" data-vesp-title="${k.label}" data-vesp-tip="${k.tip.replace(/"/g, '&quot;')}" title="${k.tip.replace(/"/g, '&quot;')}" class="text-left rounded-[2px] px-3 py-2 border transition hover:shadow-xs cursor-help flex items-center justify-between gap-2 ${k.cls}">
+                <span class="text-xs font-bold leading-tight">${k.label}</span>
+                <span class="text-[10px] opacity-90 font-semibold whitespace-nowrap">${k.sub}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 2-Column Executive Justification -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 pt-1">
+          <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D4DCE4] border-l-[3px] border-l-[#2251FF] p-4 space-y-2">
+            <div class="text-[10px] font-bold uppercase tracking-[0.09em] text-[#2251FF]">1. Por qué cambia la estrategia de diseño y despliegue</div>
+            <ol class="list-decimal pl-4 space-y-1.5 text-xs text-[#243B4E] leading-relaxed">
+              <li><strong class="text-[#051C2C]">Autorización Ministerial del 30% Online:</strong> traslada exactamente <strong>54 SCT (30,0%)</strong> de asignaturas teóricas, normativas, idiomas y gobernanza a formato online, concentrando <strong>126 SCT (70,0%)</strong> de talleres de código, arquitectura, Capstone y prácticas en sede.</li>
+              <li><strong class="text-[#051C2C]">Régimen 40% Directa / 60% Autónoma:</strong> potencia el trabajo autónomo en laboratorios cloud, <em>sandboxes</em> e IA tutora, reduciendo la presencialidad física a <strong>10,0–10,7 h/sem (15–16 mód. de 40 min)</strong> = <strong>3 noches por semana</strong>.</li>
+              <li><strong class="text-[#051C2C]">Focalización 100% Desarrollo de Software desde S1:</strong> a diferencia del modelo diurno multi-especialidad (Plan Común 72 SCT + Minor), concentra todos los 180 SCT en ingeniería de software, compatibilizando estudio y jornada laboral de <strong>40 h/sem (Ley 21.561)</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D4DCE4] border-l-[3px] border-l-[#027B7F] p-4 space-y-2">
+            <div class="text-[10px] font-bold uppercase tracking-[0.09em] text-[#084249]">2. Por qué mantiene intacto el Título, Perfil y Reconocimiento IBT</div>
+            <ul class="list-disc pl-4 space-y-1.5 text-xs text-[#243B4E] leading-relaxed">
+              <li><strong class="text-[#051C2C]">Respaldo literal en Art. 3.b de Acredita CI (Manual Marco IBT 2025–2026):</strong> exige oferta diurna presencial para admisibilidad, pero <strong>autoriza expresamente</strong> impartir jornada vespertina en modalidad <strong>semipresencial</strong> al presentar ambas jornadas juntas demostrando equivalencia de resultados.</li>
+              <li><strong class="text-[#051C2C]">Mismo Título y Salida Intermedia:</strong> <strong>Ingeniero/a en Desarrollo de Software</strong> (8 sem. · 180 SCT) con salida intermedia <strong>TNS en Desarrollo de Software en S5 (114 SCT = 3.420 h</strong> &gt; 1.600 h legales, articulable vía RAP/empleo TI).</li>
+              <li><strong class="text-[#051C2C]">Cumplimiento íntegro Acuerdo de Sídney + 2030+:</strong> cubre los <strong>9 Pilares</strong> (incl. Ciencias Físicas S2 y Green Software Net-Zero S6), <strong>11 Atributos (Bloom L3→L6)</strong>, hitos <strong>4.c, 4.e, 4.f (Capstone FDE S7) y 4.h</strong>, más SkillsFuture GenAI 2025 y Leyes <strong>21.719 / 21.663</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      `;
+      wrap.appendChild(stratSec);
+
+      // 2. Interactive 8-Semester Semipresencial Grid
+      const gridSec = document.createElement('section');
+      gridSec.className = 'landscape-sheet bg-white rounded-[2px] p-3.5 sm:p-5 shadow-xs border border-[#D4DCE4] border-t-[3px] border-t-[#2251FF] space-y-3';
+
+      const gridHead = document.createElement('div');
+      gridHead.className = 'flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#D4DCE4]';
+      gridHead.innerHTML = `
+        <div>
+          <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.1em] bg-[#2251FF] text-white">Malla Semipresencial 70/30 · 8 Semestres</span>
+          <h3 class="mck-serif text-base sm:text-lg font-bold text-[#051C2C] mt-0.5">Ingeniería en Desarrollo de Software — ${VESPERTINO_70_30_COURSES.length} Asignaturas (${totSct} SCT · 5.400 h)</h3>
+        </div>
+        <div class="no-print inline-flex flex-wrap rounded-[2px] bg-[#EEF2F6] p-0.5 border border-[#D5DDE5] gap-0.5" role="group" aria-label="Filtrar modalidad vespertina">
+          <button type="button" data-vesp-filter="all" class="px-2.5 py-1 rounded-[2px] text-[11px] font-bold transition cursor-pointer ${vespModFilter === 'all' ? 'bg-[#051C2C] text-white' : 'text-[#334E68] hover:text-[#051C2C]'}">Todas (${VESPERTINO_70_30_COURSES.length} · ${totSct} SCT)</button>
+          <button type="button" data-vesp-filter="Presencial" class="px-2.5 py-1 rounded-[2px] text-[11px] font-bold transition cursor-pointer ${vespModFilter === 'Presencial' ? 'bg-[#051C2C] text-white' : 'text-[#334E68] hover:text-[#051C2C]'}">Presencial 70% (${presSct} SCT)</button>
+          <button type="button" data-vesp-filter="Online" class="px-2.5 py-1 rounded-[2px] text-[11px] font-bold transition cursor-pointer ${vespModFilter === 'Online' ? 'bg-[#007EC6] text-white' : 'text-[#334E68] hover:text-[#051C2C]'}">Online 30% (${onlSct} SCT)</button>
+        </div>
+      `;
+      gridSec.appendChild(gridHead);
+
+      const scrollWrap = document.createElement('div');
+      scrollWrap.className = 'overflow-x-auto';
+      const inner = document.createElement('div');
+      inner.className = 'min-w-[1060px] space-y-2';
+
+      // Cycle banners aligned with S1-S3, S4-S5, S6-S8
+      const cycleBar = document.createElement('div');
+      cycleBar.className = 'grid grid-cols-8 gap-2';
+      cycleBar.innerHTML = `
+        <div class="col-span-3 bg-[#051C2C] text-white rounded-[2px] px-2.5 py-1.5 flex items-center justify-between gap-1.5 border-l-[3px] border-l-[#00A9F4]">
+          <span class="text-[10px] font-bold uppercase tracking-[0.06em] truncate">S1–S3 · Base Software + Hito CERTIFIKA Foundational</span>
+          <span class="text-[10px] font-semibold bg-white/15 px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">68 SCT</span>
+        </div>
+        <div class="col-span-2 bg-[#2251FF] text-white rounded-[2px] px-2.5 py-1.5 flex items-center justify-between gap-1.5 border-l-[3px] border-l-[#9BDDFB]">
+          <span class="text-[10px] font-bold uppercase tracking-[0.06em] truncate">S4–S5 · Arquitectura + Salida TNS</span>
+          <span class="text-[10px] font-semibold bg-white/20 px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">114 SCT acum.</span>
+        </div>
+        <div class="col-span-3 bg-[#007EC6] text-white rounded-[2px] px-2.5 py-1.5 flex items-center justify-between gap-1.5 border-l-[3px] border-l-[#051C2C]">
+          <span class="text-[10px] font-bold uppercase tracking-[0.06em] truncate">S6–S8 · Cloud-Native, IA Agéntica, Capstone y Título IBT</span>
+          <span class="text-[10px] font-semibold bg-[#051C2C]/25 px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">180 SCT</span>
+        </div>
+      `;
+      inner.appendChild(cycleBar);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-8 gap-2 items-stretch';
+
+      const semMilestones = { 3: 'Hito S3', 5: 'TNS · 114', 7: 'Capstone', 8: 'Título IBT' };
+
+      for (let sem = 1; sem <= 8; sem++) {
+        const list = VESPERTINO_70_30_COURSES.filter(c => c.sem === sem);
+        const sTot = list.reduce((a, c) => a + c.sct, 0);
+        const sPres = list.filter(c => c.mod === 'Presencial').reduce((a, c) => a + c.sct, 0);
+        const sOnl = list.filter(c => c.mod === 'Online').reduce((a, c) => a + c.sct, 0);
+        const sPresMods = list.filter(c => c.mod === 'Presencial').reduce((a, c) => a + c.mods, 0);
+        const hPresSem = (sPresMods * 40 / 60).toFixed(1).replace('.', ',');
+        const pRatio = Math.round((sPres / sTot) * 100);
+
+        const col = document.createElement('div');
+        col.className = `rounded-[2px] p-1.5 space-y-2 border flex flex-col ${
+          sem <= 3 ? 'bg-[#F3F5F8] border-[#CBD5E1]' : sem <= 5 ? 'bg-[#EFF3FF] border-[#C7D4FF]' : 'bg-[#EEF7FC] border-[#BFE0F5]'
+        } ${sem === 5 ? 'border-t-2 border-t-[#027B7F]' : sem === 7 || sem === 8 ? 'border-t-2 border-t-[#051C2C]' : ''}`;
+
+        const hdr = document.createElement('div');
+        hdr.className = 'px-1 pb-1.5 border-b border-[#D5DDE5] space-y-1 shrink-0';
+        hdr.innerHTML = `
+          <div class="flex items-center justify-between gap-1 leading-none">
+            <span class="text-[11px] font-extrabold uppercase text-[#051C2C] whitespace-nowrap">S${sem}${semMilestones[sem] ? ` · <span class="text-[#2251FF]">${semMilestones[sem]}</span>` : ''}</span>
+            <span class="text-[9.5px] font-bold text-[#051C2C] whitespace-nowrap">${sTot} SCT</span>
+          </div>
+          <div class="flex items-center justify-between gap-1 text-[9px] text-[#48627A] leading-none">
+            <span><strong>${sPres}P</strong> / ${sOnl}O</span>
+            <span class="font-semibold text-[#051C2C]">${hPresSem}h/s sede</span>
+          </div>
+          <div class="w-full h-1.5 bg-[#BAE2FB] rounded-none overflow-hidden flex" title="${sPres} SCT Presencial (${pRatio}%) · ${sOnl} SCT Online (${100 - pRatio}%)">
+            <div class="h-full bg-[#051C2C]" style="width:${pRatio}%"></div>
+          </div>
+        `;
+        col.appendChild(hdr);
+
+        const cardsWrap = document.createElement('div');
+        cardsWrap.className = 'flex-1 flex flex-col gap-2';
+
+        list.forEach(c => {
+          const isPres = c.mod === 'Presencial';
+          const isVisible = vespModFilter === 'all' || vespModFilter === c.mod;
+          const hDir = c.sct * 12;
+          const hAut = c.sct * 18;
+          const bKey = c.bloom.includes('L6') ? 'L6' : c.bloom.includes('L5') ? 'L5' : c.bloom.includes('L4') ? 'L4' : 'L3';
+          const bStyle = BLOOM_STYLES[bKey];
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.setAttribute('data-vesp-title', `${c.code} · ${c.name} (${c.mod})`);
+          card.setAttribute('data-vesp-tip', c.tip);
+          card.title = c.tip;
+          card.className = `course-card w-full min-h-[112px] text-left bg-white p-2 border border-[#D5DDE5] border-l-4 ${
+            isPres ? 'border-l-[#051C2C]' : 'border-l-[#00A9F4] bg-[#FAFDFF]'
+          } ${c.isMilestone ? 'ring-1 ring-[#D8C292]' : ''} flex flex-col justify-between gap-1.5 ${isVisible ? '' : 'course-dimmed'}`;
+
+          card.innerHTML = `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-1.5 py-0.2 rounded-[2px] text-[8px] font-bold uppercase tracking-wider ${
+                  isPres ? 'bg-[#051C2C] text-white' : 'bg-[#007EC6] text-white'
+                }">${isPres ? 'Presencial' : 'Online'}</span>
+                <span class="text-[8.5px] font-semibold text-[#243B4E] bg-[#EEF2F6] px-1 rounded-[2px] whitespace-nowrap">${c.sct} SCT · ${c.mods}m</span>
+              </div>
+              <div class="text-[10.5px] font-normal text-black leading-[1.28]">${c.name}</div>
+            </div>
+            <div class="space-y-1 pt-1 border-t border-[#E6ECF2]">
+              <div class="flex items-center justify-between gap-1 text-[8.5px] text-[#52687A]">
+                <span class="font-bold text-[#051C2C]">${c.code}</span>
+                <span>${hDir}h D / ${hAut}h A</span>
+              </div>
+              <div class="flex items-center gap-1 overflow-hidden whitespace-nowrap">
+                <span class="px-1 py-0.2 rounded-[2px] text-[8px] font-bold border shrink-0 ${bStyle.cls}">${c.bloom}</span>
+                <span class="px-1 py-0.2 rounded-[2px] text-[8px] font-semibold bg-[#F4F6F8] text-[#334E68] border border-[#D5DDE5] truncate">${c.tag}</span>
+              </div>
+            </div>
+          `;
+          card.addEventListener('click', () => openVespertinoModal(c));
+          cardsWrap.appendChild(card);
+        });
+
+        col.appendChild(cardsWrap);
+        grid.appendChild(col);
+      }
+
+      inner.appendChild(grid);
+      scrollWrap.appendChild(inner);
+      gridSec.appendChild(scrollWrap);
+
+      const foot = document.createElement('div');
+      foot.className = 'pt-2 border-t border-[#DCE3EA] flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#52687A]';
+      foot.innerHTML = `
+        <span><strong class="text-[#051C2C]">Fórmula 40% Directa / 60% Autónoma:</strong> 1 SCT = 1 mód./sem (40 min) × 18 sem = <strong>12 h directas + 18 h autónomas = 30 h totales</strong> · Pasa el cursor o haz clic en cualquier asignatura para ver su justificación.</span>
+        <span class="font-semibold text-[#051C2C]">Duoc UC Res. N.º 07/2026: mín. 3 parciales (60%) + 1 examen transversal (40%)</span>
+      `;
+      gridSec.appendChild(foot);
+      wrap.appendChild(gridSec);
+
+      // 3. Resumen Matemático por Semestre (live computed)
+      const tableSec = document.createElement('section');
+      tableSec.className = 'bg-white rounded-[2px] p-4 sm:p-5 shadow-xs border border-[#D4DCE4] border-t-2 border-t-[#051C2C] space-y-3';
+      let rowsHtml = '';
+      for (let sem = 1; sem <= 8; sem++) {
+        const list = VESPERTINO_70_30_COURSES.filter(c => c.sem === sem);
+        const sTot = list.reduce((a, c) => a + c.sct, 0);
+        const sPres = list.filter(c => c.mod === 'Presencial').reduce((a, c) => a + c.sct, 0);
+        const sOnl = list.filter(c => c.mod === 'Online').reduce((a, c) => a + c.sct, 0);
+        const sPresMods = list.filter(c => c.mod === 'Presencial').reduce((a, c) => a + c.mods, 0);
+        const hTot = sTot * 30;
+        const hDir = sTot * 12;
+        const hAut = sTot * 18;
+        const hPresSem = (sPresMods * 40 / 60).toFixed(1).replace('.', ',');
+        rowsHtml += `
+          <tr class="border-b border-[#E6ECF2] hover:bg-[#F7F9FB]">
+            <td class="py-2 pr-3 font-bold text-[#051C2C]">S${sem}${semMilestones[sem] ? ` <span class="text-[10px] font-semibold text-[#2251FF]">(${semMilestones[sem]})</span>` : ''}</td>
+            <td class="py-2 px-2 text-center font-bold text-[#051C2C]">${sTot}</td>
+            <td class="py-2 px-2 text-center font-semibold text-[#051C2C]">${sPres}</td>
+            <td class="py-2 px-2 text-center font-semibold text-[#007EC6]">${sOnl}</td>
+            <td class="py-2 px-2 text-center">${hTot.toLocaleString('es-CL')} h</td>
+            <td class="py-2 px-2 text-center">${hDir.toLocaleString('es-CL')} h</td>
+            <td class="py-2 px-2 text-center">${hAut.toLocaleString('es-CL')} h</td>
+            <td class="py-2 pl-2 text-right font-semibold text-[#051C2C]">${hPresSem} h/sem (${sPresMods} mód.)</td>
+          </tr>
+        `;
+      }
+      tableSec.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DCE3EA]">
+          <div>
+            <h3 class="mck-serif text-base font-bold text-[#051C2C]">Verificación Matemática por Semestre · Régimen 70/30 y 40/60</h3>
+            <p class="text-xs text-[#48627A]">18 semanas por semestre · Módulos de 40 min · Presencialidad acotada a 3 noches semanales en sede.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-[2px] bg-[#E6F4F4] text-[#084249] border border-[#B6D8DA] text-xs font-bold">${presPct}% Presencial (${presSct} SCT) · ${onlPct}% Online (${onlSct} SCT)</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left text-[#243B4E] border-collapse">
+            <thead>
+              <tr class="border-b-2 border-[#051C2C] text-[10.5px] uppercase tracking-wider text-[#52687A]">
+                <th class="py-2 pr-3">Semestre</th>
+                <th class="py-2 px-2 text-center">Total SCT</th>
+                <th class="py-2 px-2 text-center">Presencial (SCT)</th>
+                <th class="py-2 px-2 text-center">Online (SCT)</th>
+                <th class="py-2 px-2 text-center">Horas Totales</th>
+                <th class="py-2 px-2 text-center">Directa (40%)</th>
+                <th class="py-2 px-2 text-center">Autónoma (60%)</th>
+                <th class="py-2 pl-2 text-right">Presencial en Sede</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+              <tr class="bg-[#F2F5FF] font-bold text-[#051C2C] border-t-2 border-[#2251FF]">
+                <td class="py-2.5 pr-3">Total (8 Semestres)</td>
+                <td class="py-2.5 px-2 text-center">${totSct}</td>
+                <td class="py-2.5 px-2 text-center">${presSct} (${presPct}%)</td>
+                <td class="py-2.5 px-2 text-center text-[#007EC6]">${onlSct} (${onlPct}%)</td>
+                <td class="py-2.5 px-2 text-center">${(totSct * 30).toLocaleString('es-CL')} h</td>
+                <td class="py-2.5 px-2 text-center">${(totSct * 12).toLocaleString('es-CL')} h</td>
+                <td class="py-2.5 px-2 text-center">${(totSct * 18).toLocaleString('es-CL')} h</td>
+                <td class="py-2.5 pl-2 text-right">10,0–10,7 h/sem (3 noches)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      wrap.appendChild(tableSec);
+
+      // 4. Notas Técnicas de Despliegue Horario (Ejemplos Recomendados de Dictado Vespertino)
+      const scheduleSec = document.createElement('section');
+      scheduleSec.className = 'bg-white rounded-[2px] p-5 sm:p-6 shadow-xs border border-[#D4DCE4] border-t-[3px] border-t-[#007EC6] space-y-4';
+      scheduleSec.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#DCE3EA]">
+          <div class="space-y-1">
+            <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.1em] bg-[#007EC6] text-white">Nota Técnica de Despliegue · Ejemplos Recomendados</span>
+            <h3 class="mck-serif text-lg sm:text-xl font-bold text-[#051C2C]">Opciones Recomendadas de Despliegue Horario (Jornada Vespertina)</h3>
+            <p class="text-xs text-[#48627A] max-w-4xl">
+              La presencialidad en sede (<strong>15–16 módulos = 10,0–10,7 h/sem</strong>) puede desplegarse en <strong>3 noches</strong> (3,3–3,6 h/día), <strong>4 noches</strong> (2,7 h/día) o <strong>5 noches</strong> (2,0–2,1 h/día), sumando <strong>4,0–4,7 h/sem</strong> de docencia directa online en días libres o sábado AM, sin alterar los 180 SCT ni los resultados de aprendizaje.
+            </p>
+          </div>
+        </div>
+
+        <!-- 1. Base Horaria Semanal (3 tarjetas resumen) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] border-l-[3px] border-l-[#051C2C] px-3.5 py-2.5 space-y-0.5">
+            <div class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#52687A]">Componente Presencial en Sede (70% · 126 SCT)</div>
+            <div class="text-sm font-extrabold text-[#051C2C]">10,0 a 10,7 h/sem <span class="text-xs font-semibold text-[#48627A]">(15–16 mód. de 40 min)</span></div>
+            <p class="text-[11px] text-[#334E68] leading-snug">Concentrado en laboratorios, talleres de código, arquitectura, Capstone y prácticas en campus.</p>
+          </div>
+          <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] border-l-[3px] border-l-[#007EC6] px-3.5 py-2.5 space-y-0.5">
+            <div class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#52687A]">Componente Directo Online (30% · 54 SCT)</div>
+            <div class="text-sm font-extrabold text-[#007EC6]">4,0 a 4,7 h/sem <span class="text-xs font-semibold text-[#48627A]">(6–7 mód. de 40 min)</span></div>
+            <p class="text-[11px] text-[#334E68] leading-snug">Sesiones remotas sincrónicas/guiadas para Inglés I–VI, ética/ODS, gobernanza y seguridad IA.</p>
+          </div>
+          <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] border-l-[3px] border-l-[#2251FF] px-3.5 py-2.5 space-y-0.5">
+            <div class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#52687A]">Trabajo Autónomo Guiado (60% carga total)</div>
+            <div class="text-sm font-extrabold text-[#2251FF]">22,0 a 23,0 h/sem <span class="text-xs font-semibold text-[#48627A]">flexibles</span></div>
+            <p class="text-[11px] text-[#334E68] leading-snug">Plataformas cloud, sandboxes de código e IA tutora compatibles con jornada laboral de 40 h (Ley 21.561).</p>
+          </div>
+        </div>
+
+        <!-- 2. Tabla de 3 Opciones de Despliegue Presencial por Día -->
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-bold uppercase tracking-[0.09em] text-[#52687A]">Esquemas recomendados de presencialidad por sede (15–16 módulos semanales):</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left text-[#243B4E] border-collapse">
+              <thead>
+                <tr class="border-b-2 border-[#051C2C] text-[10.5px] uppercase tracking-wider text-[#52687A]">
+                  <th class="py-2 pr-3">Esquema semanal en sede</th>
+                  <th class="py-2 px-2">Módulos/día (40 min)</th>
+                  <th class="py-2 px-2">Horas cronológicas/día</th>
+                  <th class="py-2 px-2">Ventana horaria referencial</th>
+                  <th class="py-2 pl-2">Perfil de estudiante favorecido</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="bg-[#F2F5FF] border-y border-[#A9BCFF]">
+                  <td class="py-2.5 pr-3 font-bold text-[#051C2C]">Opción A: 3 días/semana <span class="ml-1 px-1.5 py-0.5 rounded-[2px] text-[9px] font-bold uppercase bg-[#2251FF] text-white">Recomendada</span></td>
+                  <td class="py-2.5 px-2 font-semibold text-[#051C2C]">5 a 6 módulos/día</td>
+                  <td class="py-2.5 px-2 font-bold text-[#1A3CB8]">3 h 20 min a 3 h 33 min/día</td>
+                  <td class="py-2.5 px-2 font-semibold text-[#051C2C]">Lu–Mi–Vi de 19:00 a 22:35 h</td>
+                  <td class="py-2.5 pl-2">Maximiza días libres de traslado para trabajo autónomo y sesiones online.</td>
+                </tr>
+                <tr class="border-b border-[#E6ECF2] hover:bg-[#F7F9FB]">
+                  <td class="py-2.5 pr-3 font-bold text-[#051C2C]">Opción B: 4 días/semana</td>
+                  <td class="py-2.5 px-2">4 módulos/día</td>
+                  <td class="py-2.5 px-2 font-semibold text-[#051C2C]">2 h 40 min/día</td>
+                  <td class="py-2.5 px-2">Lu a Ju de 19:00 a 21:45 h</td>
+                  <td class="py-2.5 pl-2">Equilibra asistencia nocturna con salida más temprana y viernes libre.</td>
+                </tr>
+                <tr class="border-b border-[#E6ECF2] hover:bg-[#F7F9FB]">
+                  <td class="py-2.5 pr-3 font-bold text-[#051C2C]">Opción C: 5 días/semana</td>
+                  <td class="py-2.5 px-2">3 módulos/día (3,2 prom.)</td>
+                  <td class="py-2.5 px-2 font-semibold text-[#051C2C]">2 h 00 min a 2 h 08 min/día</td>
+                  <td class="py-2.5 px-2">Lu a Vi de 19:00 a 21:10 h</td>
+                  <td class="py-2.5 pl-2">Menor fatiga cognitiva por noche; ideal para sedes céntricas de fácil acceso.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Ubicación del Componente Online (4,0 a 4,7 h/semana) -->
+        <div class="space-y-1.5 pt-1">
+          <div class="text-[10px] font-bold uppercase tracking-[0.09em] text-[#52687A]">Ubicación recomendada del componente online (6 a 7 módulos = 4,0 a 4,7 h/semana):</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-[2px] bg-[#EFF8FE] border border-[#BAE2FB] border-l-[3px] border-l-[#007EC6] px-3.5 py-2.5 space-y-1">
+              <div class="text-xs font-bold text-[#051C2C]">1. Bloque remoto concentrado</div>
+              <p class="text-xs text-[#243B4E] leading-relaxed">Ubicar las asignaturas online en los días sin asistencia presencial (por ejemplo, <strong>martes y jueves</strong> en la Opción A, o <strong>sábado AM de 09:00 a 13:00 h</strong>) para evitar fatiga y traslados innecesarios.</p>
+            </div>
+            <div class="rounded-[2px] bg-[#EFF8FE] border border-[#BAE2FB] border-l-[3px] border-l-[#2251FF] px-3.5 py-2.5 space-y-1">
+              <div class="text-xs font-bold text-[#051C2C]">2. Formato <em>blended</em> / cápsulas guiadas</div>
+              <p class="text-xs text-[#243B4E] leading-relaxed">Combinar sesiones sincrónicas breves (<strong>2 a 3 módulos/semana</strong>) con tutorías grabadas y actividades asíncronas evaluadas en LMS, manteniendo intacto el <strong>40% de interacción docente directa</strong>.</p>
+            </div>
+          </div>
+        </div>
+      `;
+      wrap.appendChild(scheduleSec);
+
+      // Wire modality filter buttons + KPI tap support
+      setTimeout(() => {
+        wrap.querySelectorAll('[data-vesp-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            vespModFilter = btn.getAttribute('data-vesp-filter');
+            renderMallas();
+          });
+        });
+        wrap.querySelectorAll('button[data-vesp-tip]').forEach(btn => {
+          if (!btn.classList.contains('course-card')) {
+            btn.addEventListener('click', () => showVespTooltip(btn));
+          }
+        });
+      }, 0);
+
+      return wrap;
+    }
+
+    function showVespTooltip(targetEl) {
+      const tip = targetEl.getAttribute('data-vesp-tip');
+      const title = targetEl.getAttribute('data-vesp-title') || '';
+      if (!tip || !ibtTooltipEl) return;
+      ibtTooltipEl.innerHTML = `
+        ${title ? `<div class="font-bold text-[#00A9F4] mb-0.5">${title}</div>` : ''}
+        <div class="text-[11px] text-[#E2E8F0] leading-snug">${tip}</div>
+      `;
+      ibtTooltipEl.classList.remove('hidden');
+      const rect = targetEl.getBoundingClientRect();
+      const ttRect = ibtTooltipEl.getBoundingClientRect();
+      let top = rect.top - ttRect.height - 8;
+      if (top < 8) top = rect.bottom + 8;
+      let left = rect.left + (rect.width / 2) - (ttRect.width / 2);
+      left = Math.max(8, Math.min(window.innerWidth - ttRect.width - 8, left));
+      ibtTooltipEl.style.top = `${Math.round(top)}px`;
+      ibtTooltipEl.style.left = `${Math.round(left)}px`;
+    }
+
     function renderMallas() {
       mallasContainer.innerHTML = '';
       const keys = Object.keys(SPECIALTIES);
 
       if (viewMode === 'estrategia') {
         mallasContainer.appendChild(buildEstrategiaView());
+      } else if (viewMode === 'vespertino') {
+        specialtyTabsWrap.classList.add('hidden');
+        mallasContainer.appendChild(buildVespertinoView());
       } else if (viewMode === 'referencias') {
         specialtyTabsWrap.classList.add('hidden');
         mallasContainer.appendChild(buildReferenciasView());
@@ -2534,7 +3074,8 @@
       const rowFilters = document.getElementById('row-filters');
       const isEstrategia = viewMode === 'estrategia';
       const isReferencias = viewMode === 'referencias';
-      const hideControls = isEstrategia || isReferencias;
+      const isVespertino = viewMode === 'vespertino';
+      const hideControls = isEstrategia || isReferencias || isVespertino;
       if (rowProposal) rowProposal.classList.toggle('hidden', hideControls);
       if (rowFilters) rowFilters.classList.toggle('hidden', hideControls);
 
@@ -2542,6 +3083,9 @@
         if (isEstrategia) {
           mastheadKickerEl.textContent = 'CAPE 2028 · Ingeniería con Base Tecnológica';
           mastheadTitleEl.textContent = 'Estrategia formativa';
+        } else if (isVespertino) {
+          mastheadKickerEl.textContent = 'CAPE 2028 · Despliegue Jornada Vespertina · Art. 3.b Acredita CI';
+          mastheadTitleEl.textContent = 'Ingeniería en Desarrollo de Software IBT · Semipresencial 70/30';
         } else if (isReferencias) {
           mastheadKickerEl.textContent = 'CAPE 2028 · Evidencia y Marcos de Referencia';
           mastheadTitleEl.textContent = 'Referencias utilizadas';
@@ -2569,6 +3113,7 @@
       modeFichasBtn.textContent = 'Detalle de Asignaturas';
       modeMinorsBtn.textContent = 'Minors';
       modeIbtBtn.textContent = 'Ingenierías IBT';
+      if (modeVespertinoBtn) modeVespertinoBtn.textContent = 'Carrera Vespertina 70/30';
       modeEstrategiaBtn.textContent = 'Estrategia formativa';
       if (modeReferenciasBtn) modeReferenciasBtn.textContent = 'Referencias utilizadas';
 
@@ -2578,6 +3123,7 @@
       modeFichasBtn.className = viewMode === 'fichas' ? navActive : navIdle;
       modeMinorsBtn.className = viewMode === 'minors' ? navActive : navIdle;
       modeIbtBtn.className = viewMode === 'ibt' ? navActive : navIdle;
+      if (modeVespertinoBtn) modeVespertinoBtn.className = viewMode === 'vespertino' ? navActive : navIdle;
       modeEstrategiaBtn.className = viewMode === 'estrategia' ? navActive : navIdle;
       if (modeReferenciasBtn) modeReferenciasBtn.className = viewMode === 'referencias' ? navActive : navIdle;
 
@@ -2630,19 +3176,27 @@
 
     document.addEventListener('mouseover', (e) => {
       const pill = e.target.closest('[data-ibt-code]');
-      if (pill) showIbtTooltip(pill);
+      if (pill) { showIbtTooltip(pill); return; }
+      const vesp = e.target.closest('[data-vesp-tip]');
+      if (vesp) showVespTooltip(vesp);
     });
     document.addEventListener('mouseout', (e) => {
       const pill = e.target.closest('[data-ibt-code]');
-      if (pill && !pill.contains(e.relatedTarget)) hideIbtTooltip();
+      if (pill && !pill.contains(e.relatedTarget)) { hideIbtTooltip(); return; }
+      const vesp = e.target.closest('[data-vesp-tip]');
+      if (vesp && !vesp.contains(e.relatedTarget)) hideIbtTooltip();
     });
     document.addEventListener('focusin', (e) => {
       const pill = e.target.closest('[data-ibt-code]');
-      if (pill) showIbtTooltip(pill);
+      if (pill) { showIbtTooltip(pill); return; }
+      const vesp = e.target.closest('[data-vesp-tip]');
+      if (vesp) showVespTooltip(vesp);
     });
     document.addEventListener('focusout', (e) => {
       const pill = e.target.closest('[data-ibt-code]');
-      if (pill) hideIbtTooltip();
+      if (pill) { hideIbtTooltip(); return; }
+      const vesp = e.target.closest('[data-vesp-tip]');
+      if (vesp) hideIbtTooltip();
     });
     window.addEventListener('scroll', hideIbtTooltip, { passive: true });
 
@@ -2670,7 +3224,7 @@
       if (tnsMode === nextState) return;
       tnsMode = nextState;
       if (tnsMode) {
-        if (viewMode === 'minors' || viewMode === 'ibt' || viewMode === 'estrategia' || viewMode === 'referencias') {
+        if (viewMode === 'minors' || viewMode === 'ibt' || viewMode === 'estrategia' || viewMode === 'referencias' || viewMode === 'vespertino') {
           savedViewOnTnsHold = viewMode;
           viewMode = 'single';
         }
@@ -2688,6 +3242,7 @@
     modeFichasBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'fichas'; renderAll(); });
     modeMinorsBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'minors'; renderAll(); });
     modeEstrategiaBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'estrategia'; renderAll(); });
+    if (modeVespertinoBtn) modeVespertinoBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'vespertino'; renderAll(); });
     if (modeReferenciasBtn) modeReferenciasBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'referencias'; renderAll(); });
     modeIbtBtn.addEventListener('click', () => {
       if (viewMode !== 'ibt') previousViewBeforeIbt = viewMode;
