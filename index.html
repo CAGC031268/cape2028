@@ -231,23 +231,23 @@
 
       <!-- Bottom Website Navigation Bar (aligned right at bottom of banner) -->
       <nav aria-label="Navegación principal" class="bg-[#03131F] px-4 sm:px-6 border-t border-[#163852] flex flex-wrap items-center justify-end gap-1 sm:gap-2">
-        <button id="mode-estrategia" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+        <button id="mode-estrategia" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-white border-b-[3px] border-[#00A9F4] bg-[#0A253A]/60 transition cursor-pointer">
           Estrategia formativa
-        </button>
-        <button id="mode-single" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-white border-b-[3px] border-[#00A9F4] bg-[#0A253A]/60 transition cursor-pointer">
-          Mallas
-        </button>
-        <button id="mode-fichas" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
-          Detalle de Asignaturas
-        </button>
-        <button id="mode-minors" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
-          Minors
         </button>
         <button id="mode-ibt" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
           Ingenierías IBT
         </button>
+        <button id="mode-single" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+          Mallas propuestas
+        </button>
         <button id="mode-vespertino" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
           Carrera Vespertina 70/30
+        </button>
+        <button id="mode-minors" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+          Minors
+        </button>
+        <button id="mode-fichas" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+          Detalle de Asignaturas
         </button>
         <button id="mode-referencias" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
           Referencias utilizadas
@@ -926,8 +926,8 @@
       return wrap;
     }
 
-    let viewMode = 'single';
-    let previousViewBeforeIbt = 'single';
+    let viewMode = 'estrategia';
+    let previousViewBeforeIbt = 'estrategia';
     let savedViewOnTnsHold = null;
     let highlightedIbtAnchor = null;
     let tnsMode = false;
@@ -3109,7 +3109,7 @@
         dotViewTns.className = tnsOnly ? 'inline-block w-2 h-2 rounded-full bg-[#051C2C]' : 'inline-block w-2 h-2 rounded-full bg-[#4A6B88]';
       }
 
-      modeSingleBtn.textContent = 'Mallas';
+      modeSingleBtn.textContent = 'Mallas propuestas';
       modeFichasBtn.textContent = 'Detalle de Asignaturas';
       modeMinorsBtn.textContent = 'Minors';
       modeIbtBtn.textContent = 'Ingenierías IBT';
