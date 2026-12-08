@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estrategia Curricular IBT 2028–2032 — Ingeniería en Informática</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Utilitarian · Technical Curriculum Brief · Answer-first split hero · Space Grotesk / IBM Plex Sans / IBM Plex Mono · Crisp White + Cobalt + Teal · 0px radius · 180 SCT emphasis · Static SVG charts + architecture flow */
+    :root {
+      --paper: #FFFFFF;
+      --surface-band: #F4F6F8;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #1D4ED8;
+      --accent-text: #1E3A8A;
+      --accent-soft: #DBEAFE;
+      --accent-2: #0F766E;
+      --accent-2-text: #115E59;
+      --accent-2-soft: #CCFBF1;
+      --pad-x: clamp(24px, 10.4vw, 112px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 68px var(--pad-x) 92px;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    .col-full { grid-column: 1 / -1; }
+    .measure { max-width: 68ch; }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      color: var(--ink);
+      margin: 0;
+      letter-spacing: -0.025em;
+      text-wrap: pretty;
+    }
+
+    h1 {
+      font-size: clamp(36px, 4.2vw, 52px);
+      line-height: 1.08;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(24px, 2.5vw, 32px);
+      line-height: 1.18;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink2);
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    strong { color: var(--ink); font-weight: 600; }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    /* Hero split: answer-first left, single emphasis numeral right */
+    .hero {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      align-items: end;
+      padding-bottom: 36px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .hero-main { grid-column: 1 / 9; }
+
+    .deck {
+      margin-top: 18px;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ink2);
+      max-width: 62ch;
+    }
+
+    .hero-stat {
+      grid-column: 9 / 13;
+      text-align: right;
+      padding-left: 16px;
+      border-left: 1px solid var(--hair);
+    }
+
+    .hero-numeral {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(48px, 5vw, 68px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--accent-text);
+    }
+
+    .hero-stat-note {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--mute);
+    }
+
+    /* Sections */
+    .sec-s {
+      grid-column: 1 / -1;
+      margin-top: 64px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      align-items: start;
+    }
+
+    .split-left { grid-column: 1 / 5; }
+    .split-right { grid-column: 5 / 13; }
+
+    /* Open 3-column metrics strip separated only by hairlines */
+    .strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hair);
+      margin-top: 24px;
+    }
+
+    .strip-item-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .strip-item-label {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--mute);
+      line-height: 1.45;
+    }
+
+    /* Open lists */
+    ul.clean-list, ol.clean-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--ink2);
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    /* Figures & SVGs */
+    figure {
+      margin: 28px 0 0;
+      padding: 0;
+    }
+
+    .fig-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 12px;
+      text-wrap: pretty;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--mute);
+      line-height: 1.45;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    svg .bar-group:hover rect { opacity: 0.85; transition: opacity 0.15s ease; }
+
+    /* Open tables (max 3) */
+    .table-wrap {
+      overflow: visible;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mute);
+      border-bottom: 2px solid var(--ink);
+      padding: 10px 12px 10px 0;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      border-bottom: 1px solid var(--hair);
+      padding: 12px 12px 12px 0;
+      color: var(--ink2);
+      vertical-align: top;
+    }
+
+    tbody td:first-child { color: var(--ink); font-weight: 600; }
+
+    /* Full-bleed band (max 1) */
+    .full-band {
+      grid-column: 1 / -1;
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 48px var(--pad-x);
+      background: var(--surface-band);
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .band-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 36px;
+      margin-top: 20px;
+    }
+
+    .band-item {
+      padding-top: 14px;
+      border-top: 1px solid var(--hair);
+    }
+
+    /* Pull quote */
+    blockquote.pull {
+      margin: 0;
+      padding: 20px 0 20px 24px;
+      border-left: 3px solid var(--accent);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(22px, 2.2vw, 28px);
+      line-height: 1.32;
+      font-weight: 500;
+      color: var(--ink);
+      max-width: 52ch;
+    }
+
+    /* Sources */
+    ol.sources {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--ink2);
+      columns: 2;
+      column-gap: 32px;
+    }
+
+    ol.sources li {
+      margin-bottom: 8px;
+      break-inside: avoid;
+    }
+
+    @media screen and (max-width: 860px) {
+      .hero-main, .hero-stat, .split-left, .split-right { grid-column: 1 / -1; }
+      .hero-stat {
+        text-align: left;
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--hair);
+        padding-top: 20px;
+        margin-top: 24px;
+      }
+      .split-right { margin-top: 16px; }
+      .strip-3, .band-grid { grid-template-columns: 1fr; }
+      ol.sources { columns: 1; }
+    }
+
+    @media screen and (max-width: 720px) {
+      .table-wrap { overflow-x: auto; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .strip-3, .band-grid { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-main">
+      <h1>Cuatro años, tres credenciales y cinco especialidades para acreditar como Ingeniería de Base Tecnológica</h1>
+      <p class="deck">
+        Rediseño curricular de Ingeniería en Informática (2028–2032) bajo el Acuerdo de Sídney / Acredita CI: Plan Común de 3 semestres (60% IBT), salida intermedia TNS en 5.º semestre, tope de 4 asignaturas troncales, línea paralela de Inglés Técnico S1–S6 y Minor <em>Async-First</em> en S6–S8.
+      </p>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-numeral">180 SCT</div>
+      <div class="hero-stat-note">
+        8 semestres · máx. <span class="num">38,7 h/sem</span> con Minor<br>
+        TNS al S5 (<span class="num">120 SCT</span>) · Plan Común (<span class="num">72 SCT</span>)
+      </div>
+    </div>
+  </header>
+
+  <section class="sec-s">
+    <div class="split">
+      <div class="split-left">
+        <h2>El tronco común de tres semestres resuelve el 60% del estándar IBT</h2>
+      </div>
+      <div class="split-right measure">
+        <p>
+          Frente al borrador inicial de 4 semestres sin ciencias físicas ni cuantificación en créditos, la arquitectura comprime el <strong>Plan Común en 3 semestres (72 SCT)</strong> manteniendo exactamente <strong>4 asignaturas troncales por semestre</strong> más <strong>Inglés Técnico I–III</strong> como 5.ª línea paralela (<span class="num">2 SCT · 48 h/semestre</span>).
+        </p>
+        <p>
+          El bloque incorpora <strong>Física Aplicada a TI</strong> (electricidad, señales y sistemas), cálculo, álgebra lineal, probabilidad, algoritmos, arquitectura/SO, bases de datos y un bloque consolidado de redes, cloud, contenedores y ciberseguridad base junto a desarrollo <em>Full Stack</em> y calidad automatizada. Al aprobar S3, como la ley chilena exige al menos 4 semestres para un TNS, el estudiante recibe una <strong>Credencial Institucional</strong> y preparación <strong>CERTIFIKA <em>Foundational</em></strong> (AWS CLF-C02, Azure AZ-900, Google Cloud Digital Leader y CertiProf).
+        </p>
+      </div>
+    </div>
+
+    <figure class="col-full">
+      <div class="fig-title">La escalera de credenciales articula el 60% IBT en tres semestres y habilita TNS al quinto</div>
+      <svg viewBox="0 0 680 284" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow-1" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+            <path d="M 3 1.2 L 7.5 5 L 3 8.8" fill="none" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <rect x="16" y="20" width="184" height="84" fill="#F4F6F8" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="108" y="52" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="700" fill="#0F172A">Plan Común S1–S3</text>
+        <text x="108" y="76" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12.5" fill="#475569">72 SCT · Credencial + CERTIFIKA</text>
+
+        <line x1="208" y1="62" x2="240" y2="62" stroke="#0F172A" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrow-1)"/>
+
+        <rect x="248" y="20" width="184" height="84" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+        <text x="340" y="52" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="700" fill="#1E3A8A">Salida TNS (S5)</text>
+        <text x="340" y="76" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12.5" fill="#1E3A8A">120 SCT · Práctica TNS</text>
+
+        <line x1="440" y1="62" x2="472" y2="62" stroke="#0F172A" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrow-1)"/>
+
+        <rect x="480" y="20" width="184" height="84" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+        <text x="572" y="52" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="700" fill="#115E59">Título IBT (S8)</text>
+        <text x="572" y="76" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12.5" fill="#115E59">180 SCT · Capstone + Associate</text>
+
+        <rect x="16" y="168" width="296" height="80" fill="#F4F6F8" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="164" y="199" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="600" fill="#0F172A">Inglés Técnico I–VI (S1–S6)</text>
+        <text x="164" y="223" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12.5" fill="#475569">5.ª línea paralela · 12 SCT · B2 + S7–S8 bilingüe</text>
+
+        <line x1="164" y1="160" x2="164" y2="112" stroke="#0F172A" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrow-1)"/>
+
+        <rect x="368" y="168" width="296" height="80" fill="#F4F6F8" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="516" y="199" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="600" fill="#0F172A">Minor Async-First (S6–S8)</text>
+        <text x="516" y="223" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12.5" fill="#475569">+14 SCT · 360 h · Desacoplado de Práctica S5</text>
+
+        <line x1="516" y1="160" x2="516" y2="112" stroke="#0F172A" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrow-1)"/>
+      </svg>
+      <figcaption>Arquitectura curricular v2 (8 semestres, 18 semanas/semestre, módulos de 40 min 50% docencia directa / 50% autónomo). Fuente: diseño curricular IBT 2028–2032.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec-s">
+    <div class="split">
+      <div class="split-left">
+        <h2>Carga acotada a 4 ramos y Minor desacoplado de la práctica TNS</h2>
+      </div>
+      <div class="split-right measure">
+        <p>
+          Cada asignatura se modela en módulos de 40 minutos (<strong>compleja: 14 mód. = 6 SCT / 168 h</strong>; <strong>menos compleja: 8 mód. = 4 SCT / 96 h</strong>). Al limitar la carga troncal a 4 ramos por semestre y eliminar la excepción de 5 ramos en S3, las evaluaciones semestrales bajan a <strong>12 parciales y 4 exámenes</strong> (Reglamento Duoc UC Res. N.º 07/2026), habilitando progresión cognitiva honesta de <strong>Bloom L3 a L6</strong>.
+        </p>
+        <p>
+          El <strong>Minor opcional (+14 SCT · 360 h)</strong> se traslada a <strong>S6–S8</strong> en formato <em>Async-First</em> (cápsulas grabadas, laboratorio LMS y clínica sincrónica opcional), evitando colisionar con la Práctica Laboral TNS de S5 y manteniendo el pico máximo semanal en <span class="num">38,7 h/sem</span>, por debajo de la jornada laboral chilena de 40 horas (Ley 21.561, 2028).
+        </p>
+      </div>
+    </div>
+
+    <figure class="col-full">
+      <div class="fig-title">El diseño a 4 ramos + Inglés + Minor mantiene la carga bajo el tope laboral de 40 h/sem</div>
+      <svg viewBox="0 0 680 390" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Y grid & axis -->
+        <line x1="64" y1="320" x2="648" y2="320" stroke="#0F172A" stroke-width="1.25"/>
+        <line x1="64" y1="255" x2="648" y2="255" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="64" y1="190" x2="648" y2="190" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="64" y1="125" x2="648" y2="125" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="64" y1="60" x2="648" y2="60" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+        <text x="54" y="324" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">0 h</text>
+        <text x="54" y="259" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">10 h</text>
+        <text x="54" y="194" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">20 h</text>
+        <text x="54" y="129" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">30 h</text>
+        <text x="54" y="64" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="500" fill="#115E59">40 h</text>
+        <text x="646" y="48" text-anchor="end" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="600" fill="#115E59">Techo laboral chileno 2028 (40 h/sem)</text>
+
+        <!-- Legend -->
+        <rect x="64" y="18" width="12" height="12" fill="#1D4ED8"/>
+        <text x="82" y="29" font-family="'IBM Plex Sans', sans-serif" font-size="13" fill="#0F172A">Troncales (4 ramos)</text>
+        <rect x="234" y="18" width="12" height="12" fill="#64748B"/>
+        <text x="252" y="29" font-family="'IBM Plex Sans', sans-serif" font-size="13" fill="#0F172A">Inglés Técnico (S1–S6)</text>
+        <rect x="424" y="18" width="12" height="12" fill="#0F766E"/>
+        <text x="442" y="29" font-family="'IBM Plex Sans', sans-serif" font-size="13" fill="#0F172A">Minor Async-First (S6–S8)</text>
+
+        <!-- Scale: 1 h = 6.5 px (40 h = 260 px, y=320 - h*6.5) -->
+        <!-- S1: 33.3 + 2.7 = 36.0 h -->
+        <g class="bar-group"><title>S1: 33,3 h troncales + 2,7 h Inglés = 36,0 h/sem (24 SCT)</title>
+          <rect x="82" y="103.5" width="42" height="216.5" fill="#1D4ED8"/>
+          <rect x="82" y="86.0" width="42" height="17.5" fill="#64748B"/>
+          <text x="103" y="78" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#0F172A">36,0</text>
+          <text x="103" y="344" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">S1</text>
+        </g>
+        <!-- S2: 33.3 + 2.7 = 36.0 h -->
+        <g class="bar-group"><title>S2: 33,3 h troncales + 2,7 h Inglés = 36,0 h/sem (24 SCT)</title>
+          <rect x="154" y="103.5" width="42" height="216.5" fill="#1D4ED8"/>
+          <rect x="154" y="86.0" width="42" height="17.5" fill="#64748B"/>
+          <text x="175" y="78" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#0F172A">36,0</text>
+          <text x="175" y="344" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">S2</text>
+        </g>
+        <!-- S3: 33.3 + 2.7 = 36.0 h -->
+        <g class="bar-group"><title>S3 (cierre Plan Común): 33,3 h troncales + 2,7 h Inglés = 36,0 h/sem (24 SCT)</title>
+          <rect x="226" y="103.5" width="42" height="216.5" fill="#1D4ED8"/>
+          <rect x="226" y="86.0" width="42" height="17.5" fill="#64748B"/>
+          <text x="247" y="78" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#0F172A">36,0</text>
+          <text x="247" y="344" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">S3</text>
+        </g>
+        <!-- S4: 33.3 + 2.7 = 36.0 h -->
+        <g class="bar-group"><title>S4: 33,3 h troncales + 2,7 h Inglés = 36,0 h/sem (24 SCT)</title>
+          <rect x="298" y="103.5" width="42" height="216.5" fill="#1D4ED8"/>
+          <rect x="298" y="86.0" width="42" height="17.5" fill="#64748B"/>
+          <text x="319" y="78" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#0F172A">36,0</text>
+          <text x="319" y="344" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">S4</text>
+        </g>
+        <!-- S5: 33.3 + 2.7 = 36.0 h -->
+        <g class="bar-group"><title>S5 (Salida TNS): 33,3 h troncales + 2,7 h Inglés = 36,0 h/sem (24 SCT)</title>
+          <rect x="370" y="103.5" width="42" height="216.5" fill="#1D4ED8"/>
+          <rect x="370" y="86.0" width="42" height="17.5" fill="#64748B"/>
+          <text x="391" y="78" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#0F172A">36,0</text>
+          <text x="391" y="344" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">S5</text>
+        </g>
+        <!-- S6: 29.3 + 2.7 + 5.3 = 37.3 h -->
+        <g class="bar-group"><title>S6: 29,3 h troncales + 2,7 h Inglés + 5,3 h Minor = 37,3 h/sem (26 SCT con Minor)</title>
+          <rect x="442" y="129.5" width="42" height="190.5" fill="#1D4ED8"/>
+          <rect x="442" y="112.0" width="42" height="17.5" fill="#64748B"/>
+          <rect x="442" y="77.5" width="42" height="34.5" fill="#0F766E"/>
+          <text x="463" y="70" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#0F172A">37,3</text>
+          <text x="463" y="344" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">S6</text>
+        </g>
+        <!-- S7: 33.3 + 5.3 = 38.7 h -->
+        <g class="bar-group"><title>S7 (Capstone): 33,3 h troncales + 5,3 h Minor = 38,7 h/sem (26 SCT con Minor)</title>
+          <rect x="514" y="103.5" width="42" height="216.5" fill="#1D4ED8"/>
+          <rect x="514" y="69.0" width="42" height="34.5" fill="#0F766E"/>
+          <text x="535" y="62" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#0F172A">38,7</text>
+          <text x="535" y="344" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">S7</text>
+        </g>
+        <!-- S8: 24.0 + 9.3 = 33.3 h -->
+        <g class="bar-group"><title>S8 (Práctica + Titulación): 24,0 h troncales + 9,3 h Minor = 33,3 h/sem (22 SCT con Minor)</title>
+          <rect x="586" y="164.0" width="42" height="156.0" fill="#1D4ED8"/>
+          <rect x="586" y="103.5" width="42" height="60.5" fill="#0F766E"/>
+          <text x="607" y="96" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#0F172A">33,3</text>
+          <text x="607" y="344" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#475569">S8</text>
+        </g>
+
+        <text x="356" y="374" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" fill="#475569">Semestre académico (horas cronológicas semanales, incluidas horas autónomas)</text>
+      </svg>
+      <figcaption>Carga semanal máxima combinada en horas cronológicas (18 semanas/semestre) frente a la jornada de 40 h de la Ley 21.561 (vigente abril 2028). Base sin Minor: 180 SCT.</figcaption>
+    </figure>
+
+    <div class="strip-3">
+      <div>
+        <div class="strip-item-val">4 ramos/sem</div>
+        <div class="strip-item-label">Tope troncal en S1–S7 (3 en S8), reduciendo evaluaciones y deserción temprana en S3.</div>
+      </div>
+      <div>
+        <div class="strip-item-val">12 SCT Inglés</div>
+        <div class="strip-item-label">Inglés Técnico I–VI (S1–S6) hasta nivel B2 Técnico, más inmersión bilingüe en S7–S8.</div>
+      </div>
+      <div>
+        <div class="strip-item-val">14 SCT Minor</div>
+        <div class="strip-item-label">3 asignaturas en S6–S8 (360 h), modalidad <em>Async-First</em> compatible con trabajo.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Cinco especialidades 2032 articuladas con certificaciones Associate y Minors</h2>
+    <p class="measure">
+      A partir del 4.º semestre, el estudiante elige una de cinco especialidades orientadas a la demanda proyectada hacia 2032. Todas culminan con un <strong>Proyecto Integrador <em>Capstone</em></strong> (S7, distinto a la práctica), Práctica Profesional de Ingeniería, Actividad de Titulación en S8 y seminarios de certificación <strong>CERTIFIKA nivel <em>Associate</em></strong>.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Especialidad (S4–S8)</th>
+            <th>Salida TNS (S5 · 120 SCT)</th>
+            <th>Foco técnico distintivo 2032</th>
+            <th>CERTIFIKA Associate (S8)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Inteligencia Artificial</td>
+            <td>Técnico en Inteligencia Artificial</td>
+            <td>LLMs, sistemas agénticos, <em>Eval-Driven Dev</em>, <em>Agent Sandboxing</em>, MLOps, IA soberana e <em>Inference FinOps</em>.</td>
+            <td>AWS ML / AI Associate · Azure AI-102</td>
+          </tr>
+          <tr>
+            <td>Ciencia de Datos</td>
+            <td>Técnico en Ciencia de Datos</td>
+            <td>Inferencia causal, diseño de experimentos, series de tiempo, investigación de operaciones, <em>AnalyticsOps</em> y ESG.</td>
+            <td>AWS Data Engineer · Azure Data / Fabric</td>
+          </tr>
+          <tr>
+            <td>Desarrollo de Software</td>
+            <td>Analista Programador</td>
+            <td>Microservicios, <em>Cloud-Native</em>, <em>DevSecOps</em>, SRE, software verde, arqueología de legados e IA asistida.</td>
+            <td>AWS Developer Associate · CKAD</td>
+          </tr>
+          <tr>
+            <td>Ciberseguridad</td>
+            <td>Técnico en Ciberseguridad</td>
+            <td><em>Pentesting</em>, SOC/SIEM, forense, <em>AppSec</em>, <em>Zero Trust</em>, seguridad OT/IoT y cumplimiento Ley Marco.</td>
+            <td>CompTIA Security+ / CySA+ · Azure AZ-500</td>
+          </tr>
+          <tr>
+            <td>Redes e Infraestructura Cloud</td>
+            <td>Téc. en Redes Inteligentes e Infra. Cloud</td>
+            <td>SDN/NetDevOps, 5G privado/LEO, <em>AIOps</em>, gemelos digitales, <em>GPU Fabrics</em>, criptografía post-cuántica y <em>Green Networking</em>.</td>
+            <td>Cisco CCNA / DevNet · AWS Networking · CKA</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s full-band">
+    <h2>Blindaje prospectivo 2032: capacidades exigidas por la industria global</h2>
+    <p class="measure">
+      Contrastada frente a los informes 2025–2026 de WEF, OCDE, OIT, BID, Gartner, McKinsey, IDC, EY y Accenture, la malla incorpora explícitamente cuatro capacidades críticas en S4–S8 más un ecosistema de <strong>8 Minors</strong> (4 cruzados entre especialidades y 4 temáticos ad hoc, incluido <strong>Robótica y Sistemas Ciberfísicos / <em>Physical AI</em></strong>).
+    </p>
+    <div class="band-grid">
+      <div class="band-item">
+        <h3>Evaluación y gobierno de agentes</h3>
+        <p><em>Eval-Driven Development</em>, <em>Harness Engineering</em> y <em>Agent Sandboxing</em> para validar sistemas autónomos antes de pasar a producción.</p>
+      </div>
+      <div class="band-item">
+        <h3>Economía unitaria e IA soberana</h3>
+        <p><em>Model Routing</em>, <em>Inference FinOps</em> y despliegue de IA local/soberana en cumplimiento de la Ley 21.719 de Protección de Datos.</p>
+      </div>
+      <div class="band-item">
+        <h3>Forward-Deployed Engineering (FDE)</h3>
+        <p>Capstone S7 orientado a resolver problemas reales en terreno con contraparte productiva, documentación bilingüe (ADRs/RFCs) y validación empírica.</p>
+      </div>
+      <div class="band-item">
+        <h3>Minor en Physical AI y Robótica</h3>
+        <p>3 ramos <em>Async-First</em> en ROS 2, gemelos digitales, Edge AI y seguridad OT (sinergia directa con IA, Redes e Infraestructura Cloud y Ciberseguridad).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <blockquote class="pull">
+      La combinación de Plan Común de tres semestres, TNS al quinto, Inglés paralelo y Minor desacoplado permite acreditar como Ingeniería de Base Tecnológica sin elevar la deserción temprana ni superar las 40 horas semanales.
+    </blockquote>
+  </section>
+
+  <section class="sec-s">
+    <h2>Fuentes</h2>
+    <ol class="sources">
+      <li><a href="https://www.acreditaci.cl/wp-content/uploads/2025/09/2025-2026-Manual-Marco-de-IBT-v.1.pdf" target="_blank" rel="noopener noreferrer">Acredita CI — Manual Marco IBT (Acuerdo de Sídney, ciclo 2025–2026)</a></li>
+      <li><a href="https://www.duoc.cl/wp-content/uploads/2026/05/NUEVO-REGLAMENTO-ACADEMICO_20260525.pdf" target="_blank" rel="noopener noreferrer">Duoc UC — Nuevo Reglamento Académico, Res. N.º 07/2026 (25 mayo 2026)</a></li>
+      <li><a href="https://www.dt.gob.cl/legislacion/1624/articles-129008_recurso_pdf.pdf" target="_blank" rel="noopener noreferrer">Dirección del Trabajo — Ley 21.561 (reducción gradual a 40 horas semanales)</a></li>
+      <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025" target="_blank" rel="noopener noreferrer">World Economic Forum — The Future of Jobs Report 2025</a></li>
+      <li><a href="https://www.weforum.org/publications/artificial-intelligence-and-the-future-of-entry-level-work-a-framework-for-safeguarding-and-reinventing-early-career-pathways" target="_blank" rel="noopener noreferrer">World Economic Forum — AI and the Future of Entry-Level Work (2026)</a></li>
+      <li><a href="https://www.oecd.org/en/publications/developing-vocational-education-and-training-with-artificial-intelligence_e9f76b4e-en.html" target="_blank" rel="noopener noreferrer">OCDE — Developing Vocational Education and Training with AI (2026)</a></li>
+      <li><a href="https://www.ilo.org/es/resource/articulo/empleo-juvenil-ante-la-ia-nuevos-desafios-para-una-transicion-al-trabajo" target="_blank" rel="noopener noreferrer">OIT — Empleo juvenil ante la IA en América Latina (2026)</a></li>
+      <li><a href="https://www.iadb.org/es/blog/educacion/como-la-inteligencia-artificial-esta-transformando-la-educacion-en-america-latina-y-el-caribe" target="_blank" rel="noopener noreferrer">BID — Transformación educativa con IA en América Latina y el Caribe</a></li>
+      <li><a href="https://www.gartner.com/en/newsroom/press-releases/2026-11-18-gartner-identifies-the-top-strategic-technology-trends-in-software-engineering-for-2026-and-beyond" target="_blank" rel="noopener noreferrer">Gartner — Top Strategic Technology Trends in Software Engineering (Nov 2026)</a></li>
+      <li><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech" target="_blank" rel="noopener noreferrer">McKinsey &amp; Company — Technology Trends Outlook (2026)</a></li>
+    </ol>
+  </section>
+
+</body>
+</html>
