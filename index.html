@@ -177,7 +177,7 @@
         </div>
 
         <!-- Second Row: Professional vs Technical (TNS) career proposal buttons -->
-        <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[#163852]" role="group" aria-label="Seleccionar propuesta de carreras">
+        <div id="row-proposal" class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[#163852]" role="group" aria-label="Seleccionar propuesta de carreras">
           <button id="btn-view-prof" type="button" aria-pressed="true" class="select-none inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-[2px] border border-[#00A9F4] bg-[#00A9F4] text-[#051C2C] shadow-xs transition cursor-pointer">
             <span id="dot-view-prof" class="inline-block w-2 h-2 rounded-full bg-[#051C2C]"></span>
             <span>Ver propuesta de carreras profesionales</span>
@@ -189,7 +189,7 @@
         </div>
 
         <!-- Third Row: Specialty + Minor Cruzado selector + Line filter -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[#163852]">
+        <div id="row-filters" class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[#163852]">
           <div class="flex flex-wrap items-center gap-3">
             <div id="specialty-tabs-wrap" class="flex flex-wrap items-center gap-1.5">
               <span id="specialty-label" class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#8FA6B8]">Especialidad:</span>
@@ -231,6 +231,9 @@
 
       <!-- Bottom Website Navigation Bar (aligned right at bottom of banner) -->
       <nav aria-label="Navegación principal" class="bg-[#03131F] px-4 sm:px-6 border-t border-[#163852] flex flex-wrap items-center justify-end gap-1 sm:gap-2">
+        <button id="mode-estrategia" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+          Estrategia formativa
+        </button>
         <button id="mode-single" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-white border-b-[3px] border-[#00A9F4] bg-[#0A253A]/60 transition cursor-pointer">
           Mallas
         </button>
@@ -627,7 +630,7 @@
         profTitle: 'Ingeniería en Redes e Infraestructura Cloud',
         short: 'Redes e Infraestructura Cloud',
         tabLabel: 'Redes e Infraestructura Cloud',
-        tnsTitle: 'Técnico en Redes e Infraestructura Cloud',
+        tnsTitle: 'Técnico en Redes Inteligentes e Infraestructura Cloud',
         stripeColor: '#F59E0B',
         defaultMinor: 'ciberseguridad',
         accent: 'from-[#0A385C] to-[#1E6294]',
@@ -659,6 +662,164 @@
         }
       }
     };
+
+    const PERFIL_NUCLEO_COMUN = {
+      intro: "El **Ingeniero/a en Informática** formado bajo la arquitectura de **Ingeniería de Base Tecnológica (IBT — Acuerdo de Sídney / Acredita CI)** de **4 años (8 semestres · 180 SCT totales)** es un profesional capacitado para diseñar, implementar, evaluar y operar soluciones tecnológicas aplicadas a **problemas de ingeniería definidos a grandes rasgos**, integrando rigor matemático-científico, criterio económico, sostenibilidad y ética profesional.",
+      items: [
+        "**Tronco Común S1–S3 (72 SCT · 60% de los requisitos IBT):** ciencias básicas aplicadas (**Física Aplicada a TI**, Cálculo, Matemática Discreta, Álgebra Lineal, Probabilidad e Inferencia), programación y algoritmos, arquitectura y sistemas operativos, bases de datos, redes/cloud/contenedores/ciberseguridad base, desarrollo *Full Stack* con calidad automatizada y fundamentos de datos e IA. Culmina en S3 con la **Credencial Institucional en Fundamentos de Informática, Cloud y Datos** y certificaciones **CERTIFIKA Foundational** (AWS, Azure, Google Cloud y CertiProf).",
+        "**Habilitación Técnica Intermedia al 5.º Semestre (120 SCT):** todas las rutas garantizan en S5 un título de **Técnico de Nivel Superior (TNS)** validado mediante portafolio técnico y práctica laboral temprana.",
+        "**Núcleo IBT Transversal S4–S8 (40% restante de los requisitos IBT):** ética profesional, regulación chilena e internacional (Ley 21.719 y Ley Marco de Ciberseguridad), diseño sostenible y carbono neto cero (17 ODS), gestión de proyectos y finanzas TI, metodología de indagación y experimentación, **Capstone** en S7 con enfoque *Forward-Deployed Engineering (FDE)*, Práctica Profesional de Ingeniería (S8) y Actividad de Titulación integrada dentro del cuarto año.",
+        "**Comunicación Bilingüe y Progresión Cognitiva (Bloom L3 → L6):** **Inglés Técnico I–VI (S1–S6 · 12 SCT)** como 5.ª línea paralela hasta nivel **B2 Técnico**, seguido de inmersión bilingüe aplicada en S7–S8, con la opción de sumar un **Minor Async-First (S6–S8 · +14 SCT / 360 h)** sin superar las 38,7 horas semanales."
+      ]
+    };
+
+    const PERFILES = {
+      ia: {
+        titulo: "Ingeniero/a en Informática con mención en Inteligencia Artificial",
+        tns: "Técnico en Inteligencia Artificial",
+        perfil: "Profesional especializado en diseñar, entrenar, evaluar y desplegar sistemas de **Inteligencia Artificial aplicada, Generativa y Agéntica** sobre infraestructura *Cloud* y *Edge*, asegurando explicabilidad, control de sesgos, soberanía de datos y viabilidad económica en producción.",
+        competencias: [
+          ["Modelamiento avanzado", "Formula y optimiza modelos de *Machine Learning*, *Deep Learning*, procesamiento de lenguaje natural (NLP), visión por computador y aprendizaje por refuerzo sobre clústeres GPU/Cloud."],
+          ["Sistemas Agénticos e IA Generativa segura", "Diseña e implementa arquitecturas con LLMs y agentes autónomos aplicando *Eval-Driven Development*, *Harness Engineering* y aislamiento seguro (*Agent Sandboxing*)."],
+          ["Operación sostenible y gobierno", "Gestiona el ciclo productivo mediante **MLOps, *Green AI* e *Inference FinOps*** (enrutamiento de modelos, IA local/soberana bajo Ley 21.719 y control de economía unitaria)."]
+        ],
+        cert: "AWS Certified Machine Learning / AI Associate o Microsoft Azure AI Engineer Associate (AI-102)"
+      },
+      ciencia_datos: {
+        titulo: "Ingeniero/a en Informática con mención en Ciencia de Datos",
+        tns: "Técnico en Ciencia de Datos",
+        perfil: "Profesional capaz de transformar grandes volúmenes de datos estructurados y no estructurados en modelos estadísticos, causales y de optimización que respalden decisiones estratégicas, operacionales y de sostenibilidad ESG en la nube.",
+        competencias: [
+          ["Analítica estadística y causal", "Modela fenómenos complejos mediante inferencia estadística avanzada, diseño de experimentos, **inferencia causal**, series de tiempo y minería de datos no estructurados."],
+          ["Optimización y gestión de riesgo", "Construye soluciones de investigación de operaciones, simulación de sistemas y análisis de riesgo bajo estándares de **gobernanza, calidad y privacidad de datos**."],
+          ["Operación analítica e impacto ESG", "Implementa flujos de analítica avanzada en la nube (*AnalyticsOps*), narrativa visual ejecutiva y medición de impacto **ESG / sostenibilidad**."]
+        ],
+        cert: "AWS Certified Data Engineer Associate o Microsoft Azure Data Scientist / Fabric Analytics Associate"
+      },
+      desarrollo: {
+        titulo: "Ingeniero/a en Informática con mención en Desarrollo de Software",
+        tns: "Analista Programador",
+        perfil: "Profesional orientado a concebir, arquitectar y mantener **sistemas de software distribuidos, *Cloud-Native* y de alta disponibilidad**, liderando equipos de ingeniería asistida por IA con foco en calidad, seguridad por diseño, observabilidad y eficiencia energética.",
+        competencias: [
+          ["Arquitectura distribuida", "Diseña soluciones modulares, microservicios, APIs e interfaces móviles interoperables bajo ingeniería de requisitos y diseño centrado en el usuario."],
+          ["Confiabilidad y calidad continua", "Implementa prácticas de **verificación y validación (QA), *DevSecOps*, observabilidad y *Site Reliability Engineering (SRE)*** con métricas de software verde."],
+          ["Ingeniería asistida por IA", "Aplica desarrollo asistido por IA, *Eval-Driven Development* y arqueología/refactorización de sistemas legados preservando altos estándares de mantenibilidad."]
+        ],
+        cert: "AWS Certified Developer Associate o Certified Kubernetes Application Developer (CKAD)"
+      },
+      ciberseguridad: {
+        titulo: "Ingeniero/a en Informática con mención en Ciberseguridad",
+        tns: "Técnico en Ciberseguridad",
+        perfil: "Profesional preparado para proteger activos digitales, aplicaciones, arquitecturas *Cloud* e **infraestructuras críticas IT/OT**, articulando seguridad ofensiva, defensa continua, respuesta a incidentes, forense digital y cumplimiento normativo nacional e internacional.",
+        competencias: [
+          ["Arquitectura defensiva y Zero Trust", "Diseña controles basados en **criptografía aplicada**, *hardening* de redes y sistemas operativos, seguridad en aplicaciones (*AppSec*) y entornos *Cloud Zero Trust*."],
+          ["Operaciones ofensivas, SOC y forense", "Ejecuta pruebas de **hacking ético (*Pentesting*)**, monitoreo y detección (**SOC/SIEM**), respuesta a incidentes, informática forense digital y ejercicios *Red/Blue/Purple Team* potenciados con IA."],
+          ["Gobernanza y protección OT/ICS", "Lidera la gestión de riesgos, auditoría y cumplimiento (**GRC**) frente a la Ley Marco de Ciberseguridad y protección de dispositivos IoT/OT."]
+        ],
+        cert: "CompTIA Security+ / CySA+ o Microsoft Azure Security Engineer Associate (AZ-500)"
+      },
+      redes_2032: {
+        titulo: "Ingeniero/a en Informática con mención en Redes e Infraestructura Cloud",
+        tns: "Técnico en Redes Inteligentes e Infraestructura Cloud",
+        perfil: "Profesional especializado en diseñar, automatizar y operar **redes programables, plataformas *Cloud* híbridas y sistemas de conectividad crítica** (5G privado, *Edge* y enlaces satelitales), integrando operación autónoma (*AIOps*), *GPU Fabrics* para IA y ciberresiliencia post-cuántica.",
+        competencias: [
+          ["Redes programables y NetDevOps", "Diseña e implementa sistemas de transmisión óptica/5G/LEO, enrutamiento avanzado, **Redes Definidas por Software (SDN)** y automatización mediante **Infraestructura como Código (IaC)**."],
+          ["Operación autónoma y convergencia IT/OT", "Despliega arquitecturas *Cloud* híbridas, redes privadas 5G, telemetría en tiempo real y **redes autónomas con *AIOps* y gemelos digitales**."],
+          ["Infraestructura IA y resiliencia post-cuántica", "Proyecta **Data Centers de alta densidad (*AI Networking / GPU Fabrics*)**, esquemas *SASE / Zero Trust*, transición a **criptografía post-cuántica (PQC)** y *Green Networking* bajo regulación telco."]
+        ],
+        cert: "Cisco CCNA / DevNet Associate, AWS Advanced Networking / Solutions Architect Associate o CKA"
+      }
+    };
+
+    function mdInline(text) {
+      // Markdown mínimo: **negrita** y *cursiva* (admite cursiva anidada dentro de negrita)
+      return text
+        .replace(/\*\*(.+?)\*\*/g, (m, inner) => `<strong>${inner}</strong>`)
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    }
+
+    function buildPerfilPanel(specKey) {
+      const p = PERFILES[specKey];
+      const spec = SPECIALTIES[specKey];
+      if (!p) return document.createElement('div');
+      const tnsOnly = isTnsActive();
+      const stripe = spec.stripeColor || '#2251FF';
+
+      const panel = document.createElement('section');
+      panel.className = 'no-print bg-white rounded-[2px] shadow-xs border border-[#D4DCE4] border-t-[3px] p-4 sm:p-5 space-y-3.5';
+      panel.style.borderTopColor = stripe;
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 max-w-4xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-block w-1.5 h-4 rounded-[1px]" style="background:${stripe}"></span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#52687A]">Perfil de egreso · ${spec.tabLabel}</span>
+            </div>
+            <h2 class="mck-serif text-base sm:text-lg font-bold text-[#051C2C] leading-snug">${p.titulo}</h2>
+            <p class="text-xs sm:text-[13px] text-[#243B4E] leading-relaxed">${mdInline(p.perfil)}</p>
+          </div>
+          <div class="flex flex-col gap-1 text-[10.5px] shrink-0">
+            <span class="px-2 py-1 rounded-[2px] bg-[#F4F6F8] border border-[#D4DCE4] text-[#051C2C] font-semibold"><span class="text-[#52687A] font-bold uppercase tracking-wider text-[9px]">Título profesional · S8</span><br>${p.titulo.replace('Ingeniero/a en Informática con mención en ', 'Ing. en Informática, mención ')}</span>
+            <span class="px-2 py-1 rounded-[2px] border font-semibold ${tnsOnly ? 'bg-[#E6F4F4] border-[#B6D8DA] text-[#084249]' : 'bg-[#F4F6F8] border-[#D4DCE4] text-[#051C2C]'}"><span class="text-[#52687A] font-bold uppercase tracking-wider text-[9px]">Salida intermedia TNS · S5</span><br>${p.tns}</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#52687A] mb-1.5">Competencias principales</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 items-stretch">
+            ${p.competencias.map(([t, d], i) => `
+              <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] border-l-[3px] px-3 py-2 space-y-0.5" style="border-left-color:${stripe}">
+                <div class="text-[11px] font-bold text-[#051C2C] leading-snug"><span class="text-[#52687A]">${i + 1}.</span> ${t}</div>
+                <p class="text-[11px] text-[#334E68] leading-snug">${mdInline(d)}</p>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#243B4E] bg-[#F4F7FF] border border-[#D4E0FF] rounded-[2px] px-3 py-1.5">
+          <span class="font-bold text-[#1A3CB8] uppercase tracking-wider text-[9.5px]">Certificación Associate vinculada (S8)</span>
+          <span>${p.cert}</span>
+        </div>
+
+        <details class="group border-t border-[#E3E9EF] pt-2">
+          <summary class="cursor-pointer select-none text-[11px] font-bold text-[#2251FF] hover:text-[#1B42D6]">Núcleo común del perfil de egreso (transversal a las 5 especialidades)</summary>
+          <div class="mt-2 space-y-2">
+            <p class="text-[11.5px] text-[#243B4E] leading-relaxed">${mdInline(PERFIL_NUCLEO_COMUN.intro)}</p>
+            <ul class="list-disc pl-5 space-y-1 text-[11.5px] text-[#334E68] leading-snug">
+              ${PERFIL_NUCLEO_COMUN.items.map(it => `<li>${mdInline(it)}</li>`).join('')}
+            </ul>
+          </div>
+        </details>
+      `;
+      return panel;
+    }
+
+    function buildEstrategiaView() {
+      const wrap = document.createElement('section');
+      wrap.className = 'bg-white rounded-[2px] shadow-xs border border-[#D4DCE4] border-t-[3px] border-t-[#051C2C] overflow-hidden';
+      const frame = document.createElement('iframe');
+      frame.id = 'estrategia-frame';
+      frame.src = 'estrategia_formativa.html';
+      frame.title = 'Estrategia formativa';
+      frame.className = 'w-full block';
+      frame.style.border = '0';
+      frame.style.height = '85vh';
+      const fit = () => {
+        try {
+          const d = frame.contentDocument;
+          if (d && d.documentElement) frame.style.height = `${d.documentElement.scrollHeight + 8}px`;
+        } catch (e) { /* acceso bloqueado (file://): se mantiene altura fija con scroll interno */ }
+      };
+      frame.addEventListener('load', () => {
+        fit();
+        try {
+          const d = frame.contentDocument;
+          if (d && window.ResizeObserver) new ResizeObserver(fit).observe(d.documentElement);
+          if (d && d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
+        } catch (e) { /* noop */ }
+      });
+      wrap.appendChild(frame);
+      return wrap;
+    }
 
     let viewMode = 'single';
     let previousViewBeforeIbt = 'single';
@@ -800,6 +961,7 @@
     const modeFichasBtn = document.getElementById('mode-fichas');
     const modeMinorsBtn = document.getElementById('mode-minors');
     const modeIbtBtn = document.getElementById('mode-ibt');
+    const modeEstrategiaBtn = document.getElementById('mode-estrategia');
     const ibtTooltipEl = document.getElementById('ibt-tooltip');
     const specialtyTabsWrap = document.getElementById('specialty-tabs-wrap');
     const specialtyLabelEl = document.getElementById('specialty-label');
@@ -1966,18 +2128,23 @@
       mallasContainer.innerHTML = '';
       const keys = Object.keys(SPECIALTIES);
 
-      if (viewMode === 'fichas') {
+      if (viewMode === 'estrategia') {
+        mallasContainer.appendChild(buildEstrategiaView());
+      } else if (viewMode === 'fichas') {
         specialtyTabsWrap.classList.remove('hidden');
+        mallasContainer.appendChild(buildPerfilPanel(currentSpecialty));
         mallasContainer.appendChild(buildFichasCatalog(currentSpecialty));
       } else if (viewMode === 'minors') {
         specialtyTabsWrap.classList.add('hidden');
         mallasContainer.appendChild(buildMinorsScheduleView());
       } else if (viewMode === 'ibt') {
         specialtyTabsWrap.classList.remove('hidden');
+        mallasContainer.appendChild(buildPerfilPanel(currentSpecialty));
         mallasContainer.appendChild(buildIbtReferenceView(currentSpecialty));
       } else {
         specialtyTabsWrap.classList.remove('hidden');
         const idx = keys.indexOf(currentSpecialty) + 1;
+        mallasContainer.appendChild(buildPerfilPanel(currentSpecialty));
         mallasContainer.appendChild(buildMallaSection(currentSpecialty, idx));
       }
     }
@@ -2000,8 +2167,17 @@
       }
 
       // Sync Masthead Header & TNS Hold Button visuals
+      const rowProposal = document.getElementById('row-proposal');
+      const rowFilters = document.getElementById('row-filters');
+      const isEstrategia = viewMode === 'estrategia';
+      if (rowProposal) rowProposal.classList.toggle('hidden', isEstrategia);
+      if (rowFilters) rowFilters.classList.toggle('hidden', isEstrategia);
+
       if (mastheadKickerEl && mastheadTitleEl) {
-        if (tnsOnly) {
+        if (isEstrategia) {
+          mastheadKickerEl.textContent = 'CAPE 2028 · Ingeniería con Base Tecnológica';
+          mastheadTitleEl.textContent = 'Estrategia formativa';
+        } else if (tnsOnly) {
           mastheadKickerEl.textContent = 'CAPE 2028 · Carreras Técnico de Nivel Superior (5 Semestres)';
           mastheadTitleEl.textContent = 'Carreras TNS · 5 Semestres (120 SCT)';
         } else {
@@ -2025,6 +2201,7 @@
       modeFichasBtn.textContent = 'Detalle de Asignaturas';
       modeMinorsBtn.textContent = 'Minors';
       modeIbtBtn.textContent = 'Ingenierías IBT';
+      modeEstrategiaBtn.textContent = 'Estrategia formativa';
 
       const navActive = 'relative px-3.5 py-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-white border-b-[3px] border-[#00A9F4] bg-[#0A253A]/60 transition cursor-pointer';
       const navIdle = 'relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer';
@@ -2032,6 +2209,7 @@
       modeFichasBtn.className = viewMode === 'fichas' ? navActive : navIdle;
       modeMinorsBtn.className = viewMode === 'minors' ? navActive : navIdle;
       modeIbtBtn.className = viewMode === 'ibt' ? navActive : navIdle;
+      modeEstrategiaBtn.className = viewMode === 'estrategia' ? navActive : navIdle;
 
       minorSelectEl.value = currentMinor;
       renderSpecialtyTabs();
@@ -2122,7 +2300,7 @@
       if (tnsMode === nextState) return;
       tnsMode = nextState;
       if (tnsMode) {
-        if (viewMode === 'minors' || viewMode === 'ibt') {
+        if (viewMode === 'minors' || viewMode === 'ibt' || viewMode === 'estrategia') {
           savedViewOnTnsHold = viewMode;
           viewMode = 'single';
         }
@@ -2139,6 +2317,7 @@
     modeSingleBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'single'; renderAll(); });
     modeFichasBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'fichas'; renderAll(); });
     modeMinorsBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'minors'; renderAll(); });
+    modeEstrategiaBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'estrategia'; renderAll(); });
     modeIbtBtn.addEventListener('click', () => {
       if (viewMode !== 'ibt') previousViewBeforeIbt = viewMode;
       highlightedIbtAnchor = null;
@@ -2156,7 +2335,13 @@
       renderMallas();
     });
 
-    btnPrint.addEventListener('click', () => { window.print(); });
+    btnPrint.addEventListener('click', () => {
+      const frame = document.getElementById('estrategia-frame');
+      if (viewMode === 'estrategia' && frame && frame.contentWindow) {
+        try { frame.contentWindow.focus(); frame.contentWindow.print(); return; } catch (e) { /* fallback */ }
+      }
+      window.print();
+    });
     modalCloseBtn.addEventListener('click', closeModal);
     modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) closeModal(); });
