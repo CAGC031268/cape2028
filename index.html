@@ -246,6 +246,9 @@
         <button id="mode-ibt" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
           Ingenierías IBT
         </button>
+        <button id="mode-referencias" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+          Referencias utilizadas
+        </button>
       </nav>
     </header>
 
@@ -295,6 +298,10 @@
         <div class="space-y-1.5">
           <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#52687A]">Mapeo Acredita CI / Hito Curricular</div>
           <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="modal-sfw-section" class="space-y-1.5 pt-2 border-t border-[#E6ECF2]">
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#52687A]">Taxonomía SkillsFuture Singapore (SFw for ICT · Anexo GenAI 2025 &amp; CCS)</div>
+          <div id="modal-sfw-tags" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
     </div>
@@ -683,7 +690,12 @@
           ["Sistemas Agénticos e IA Generativa segura", "Diseña e implementa arquitecturas con LLMs y agentes autónomos aplicando *Eval-Driven Development*, *Harness Engineering* y aislamiento seguro (*Agent Sandboxing*)."],
           ["Operación sostenible y gobierno", "Gestiona el ciclo productivo mediante **MLOps, *Green AI* e *Inference FinOps*** (enrutamiento de modelos, IA local/soberana bajo Ley 21.719 y control de economía unitaria)."]
         ],
-        cert: "AWS Certified Machine Learning / AI Associate o Microsoft Azure AI Engineer Associate (AI-102)"
+        cert: "AWS Certified Machine Learning / AI Associate o Microsoft Azure AI Engineer Associate (AI-102)",
+        nivelSfwProf: "Engineer / Analyst (SFw Niveles 4–5 · Bloom L5–L6)",
+        nivelSfwTns: "Associate (SFw Niveles 2–3 · Bloom L3–L4)",
+        bloquesGenAI: ["AI Users (TSC #1–#2 · S1–S3)", "AI Practitioners (TSC #3–#7 · Núcleo)", "Ética, Seguridad y Gobernanza IA (TSC #8–#9)"],
+        rolesEmergentesSfw: ["AI / Machine Learning Engineer", "GenAI & Agentic Systems Engineer", "MLOps & AI Governance Engineer"],
+        ccsTags: ["Transdisciplinary Thinking", "Sense Making", "Learning Agility", "Digital Fluency", "Global Mindset", "Creative Thinking", "Collaboration", "Problem Solving"]
       },
       ciencia_datos: {
         titulo: "Ingeniero/a en Informática con mención en Ciencia de Datos",
@@ -694,7 +706,12 @@
           ["Optimización y gestión de riesgo", "Construye soluciones de investigación de operaciones, simulación de sistemas y análisis de riesgo bajo estándares de **gobernanza, calidad y privacidad de datos**."],
           ["Operación analítica e impacto ESG", "Implementa flujos de analítica avanzada en la nube (*AnalyticsOps*), narrativa visual ejecutiva y medición de impacto **ESG / sostenibilidad**."]
         ],
-        cert: "AWS Certified Data Engineer Associate o Microsoft Azure Data Scientist / Fabric Analytics Associate"
+        cert: "AWS Certified Data Engineer Associate o Microsoft Azure Data Scientist / Fabric Analytics Associate",
+        nivelSfwProf: "Engineer / Analyst (SFw Niveles 4–5 · Bloom L5–L6)",
+        nivelSfwTns: "Associate (SFw Niveles 2–3 · Bloom L3–L4)",
+        bloquesGenAI: ["AI Users (TSC #1–#2 · S1–S3)", "AI Practitioners (TSC #3–#7 · Núcleo)", "Ética, Seguridad y Gobernanza IA (TSC #8–#9)"],
+        rolesEmergentesSfw: ["Business Analyst / AI Translator", "Data Scientist / Causal Analytics Specialist", "AnalyticsOps & ESG Data Engineer"],
+        ccsTags: ["Transdisciplinary Thinking", "Sense Making", "Learning Agility", "Digital Fluency", "Global Mindset", "Creative Thinking", "Collaboration", "Problem Solving"]
       },
       desarrollo: {
         titulo: "Ingeniero/a en Informática con mención en Desarrollo de Software",
@@ -705,7 +722,12 @@
           ["Confiabilidad y calidad continua", "Implementa prácticas de **verificación y validación (QA), *DevSecOps*, observabilidad y *Site Reliability Engineering (SRE)*** con métricas de software verde."],
           ["Ingeniería asistida por IA", "Aplica desarrollo asistido por IA, *Eval-Driven Development* y arqueología/refactorización de sistemas legados preservando altos estándares de mantenibilidad."]
         ],
-        cert: "AWS Certified Developer Associate o Certified Kubernetes Application Developer (CKAD)"
+        cert: "AWS Certified Developer Associate o Certified Kubernetes Application Developer (CKAD)",
+        nivelSfwProf: "Engineer / Analyst (SFw Niveles 4–5 · Bloom L5–L6)",
+        nivelSfwTns: "Associate (SFw Niveles 2–3 · Bloom L3–L4)",
+        bloquesGenAI: ["AI Users (TSC #1–#2 · S1–S3)", "AI Practitioners (TSC #3–#7 · Núcleo)", "Ética, Seguridad y Gobernanza IA (TSC #8–#9)"],
+        rolesEmergentesSfw: ["Software Engineer (Cloud-Native & AI-Assisted)", "Site Reliability & DevSecOps Engineer", "Systems & Platform Architect"],
+        ccsTags: ["Transdisciplinary Thinking", "Sense Making", "Learning Agility", "Digital Fluency", "Global Mindset", "Creative Thinking", "Collaboration", "Problem Solving"]
       },
       ciberseguridad: {
         titulo: "Ingeniero/a en Informática con mención en Ciberseguridad",
@@ -716,7 +738,12 @@
           ["Operaciones ofensivas, SOC y forense", "Ejecuta pruebas de **hacking ético (*Pentesting*)**, monitoreo y detección (**SOC/SIEM**), respuesta a incidentes, informática forense digital y ejercicios *Red/Blue/Purple Team* potenciados con IA."],
           ["Gobernanza y protección OT/ICS", "Lidera la gestión de riesgos, auditoría y cumplimiento (**GRC**) frente a la Ley Marco de Ciberseguridad y protección de dispositivos IoT/OT."]
         ],
-        cert: "CompTIA Security+ / CySA+ o Microsoft Azure Security Engineer Associate (AZ-500)"
+        cert: "CompTIA Security+ / CySA+ o Microsoft Azure Security Engineer Associate (AZ-500)",
+        nivelSfwProf: "Engineer / Analyst (SFw Niveles 4–5 · Bloom L5–L6)",
+        nivelSfwTns: "Associate (SFw Niveles 2–3 · Bloom L3–L4)",
+        bloquesGenAI: ["AI Users (TSC #1–#2 · S1–S3)", "Ética, Seguridad y Gobernanza IA (TSC #8–#9 · Eje)", "Red Teaming & Defensas Post-Cuánticas (PQC)"],
+        rolesEmergentesSfw: ["Cybersecurity & AI Red-Team Engineer", "SOC / Threat Intelligence & Forensics Analyst", "GRC & OT/ICS Security Specialist"],
+        ccsTags: ["Transdisciplinary Thinking", "Sense Making", "Learning Agility", "Digital Fluency", "Global Mindset", "Creative Thinking", "Collaboration", "Problem Solving"]
       },
       redes_2032: {
         titulo: "Ingeniero/a en Informática con mención en Redes e Infraestructura Cloud",
@@ -727,9 +754,62 @@
           ["Operación autónoma y convergencia IT/OT", "Despliega arquitecturas *Cloud* híbridas, redes privadas 5G, telemetría en tiempo real y **redes autónomas con *AIOps* y gemelos digitales**."],
           ["Infraestructura IA y resiliencia post-cuántica", "Proyecta **Data Centers de alta densidad (*AI Networking / GPU Fabrics*)**, esquemas *SASE / Zero Trust*, transición a **criptografía post-cuántica (PQC)** y *Green Networking* bajo regulación telco."]
         ],
-        cert: "Cisco CCNA / DevNet Associate, AWS Advanced Networking / Solutions Architect Associate o CKA"
+        cert: "Cisco CCNA / DevNet Associate, AWS Advanced Networking / Solutions Architect Associate o CKA",
+        nivelSfwProf: "Engineer / Analyst (SFw Niveles 4–5 · Bloom L5–L6)",
+        nivelSfwTns: "Associate (SFw Niveles 2–3 · Bloom L3–L4)",
+        bloquesGenAI: ["AI Users (TSC #1–#2 · S1–S3)", "AI Practitioners (AIOps & GPU Fabrics)", "Ética, Seguridad y Gobernanza IA (TSC #8–#9)"],
+        rolesEmergentesSfw: ["Automation & Orchestration Engineer / Network Slicing", "Data Centre Facilities & AI Networking", "Sustainability Management (Net-Zero)"],
+        ccsTags: ["Transdisciplinary Thinking", "Sense Making", "Learning Agility", "Digital Fluency", "Global Mindset", "Creative Thinking", "Collaboration", "Problem Solving"]
       }
     };
+
+    function getSfwMeta(course, specKey) {
+      const name = (course && course.name) ? course.name : '';
+      const low = name.toLowerCase();
+      const sem = course && course.sem ? course.sem : 1;
+
+      const isGovernanceOrSec =
+        /ética|etica|regulación|regulacion|\bods\b|sostenib|sesgos|explicab|gobernanza|privacidad|ciberseguridad|seguridad|pentesting|hacking|\bsoc\b|forense|zero trust|criptograf|\bgrc\b|capstone/.test(low)
+        || (specKey === 'ciberseguridad' && course.line === 'esp' && sem >= 4);
+
+      const isPractitioner =
+        /inteligencia artificial|machine learning|deep learning|agéntic|agentic|\bllm|\brag\b|ciencia de datos|inferencia causal|series de tiempo|optimización|arquitectura de software|microservicios|devsecops|\bsre\b|verificación|pruebas de software|robótica|ciberfísic|physical ai|aiops|pipelines|lakehouse|feature store|hiperautomatización|software/.test(low)
+        || (sem >= 4 && !course.isMinor && course.line === 'esp' && ['ia', 'ciencia_datos', 'desarrollo'].includes(specKey));
+
+      let bloqueGenAI;
+      if (isGovernanceOrSec && (sem >= 4 || /ética|etica|regulación|regulacion|ciberseguridad|seguridad|gobernanza|sesgos/.test(low))) {
+        bloqueGenAI = {
+          short: 'Ética, Seguridad y Gobernanza IA (TSC #8–#9)',
+          cls: 'bg-[#FAF2F4] text-[#7A2038] border-[#E4C5CE]'
+        };
+      } else if (sem <= 3) {
+        bloqueGenAI = {
+          short: 'AI Users (TSC #1–#2)',
+          cls: 'bg-[#EFF8FE] text-[#0B5563] border-[#B6DCEB]'
+        };
+      } else if (isPractitioner) {
+        bloqueGenAI = {
+          short: 'AI Practitioners (TSC #3–#7)',
+          cls: 'bg-[#EEF2FF] text-[#1A3CB8] border-[#C5D2FF]'
+        };
+      } else {
+        bloqueGenAI = {
+          short: 'AI Users (TSC #1–#2)',
+          cls: 'bg-[#EFF8FE] text-[#0B5563] border-[#B6DCEB]'
+        };
+      }
+
+      let ccsTags = [];
+      if (/capstone/.test(low)) {
+        ccsTags = ['Transdisciplinary Thinking', 'Sense Making', 'Problem Solving', 'Collaboration', 'Global Mindset'];
+      } else if (course.isMinor || course.line === 'minor') {
+        ccsTags = ['Transdisciplinary Thinking', 'Learning Agility', 'Digital Fluency', 'Creative Thinking', 'Global Mindset'];
+      } else if (course.isTnsExit || /práctica|practica|titulación|titulacion/.test(low)) {
+        ccsTags = ['Sense Making', 'Learning Agility', 'Digital Fluency', 'Collaboration', 'Problem Solving'];
+      }
+
+      return { bloqueGenAI, ccsTags };
+    }
 
     function mdInline(text) {
       // Markdown mínimo: **negrita** y *cursiva* (admite cursiva anidada dentro de negrita)
@@ -778,6 +858,28 @@
         <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#243B4E] bg-[#F4F7FF] border border-[#D4E0FF] rounded-[2px] px-3 py-1.5">
           <span class="font-bold text-[#1A3CB8] uppercase tracking-wider text-[9.5px]">Certificación Associate vinculada (S8)</span>
           <span>${p.cert}</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 text-[11px] bg-[#F7F9FB] border border-[#D5DDE5] rounded-[2px] px-3 py-2">
+          <div class="space-y-0.5">
+            <div class="font-bold text-[#051C2C] uppercase tracking-wider text-[9px]">Progresión SFw for ICT (SkillsFuture)</div>
+            <div class="text-[#243B4E] leading-snug">
+              <span class="font-semibold text-[#084249]">TNS S5 ↔</span> ${p.nivelSfwTns || 'Associate (SFw Niveles 2–3 · Bloom L3–L4)'}<br>
+              <span class="font-semibold text-[#1A3CB8]">IBT S8 ↔</span> ${p.nivelSfwProf || 'Engineer / Analyst (SFw Niveles 4–5 · Bloom L5–L6)'}
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-[#051C2C] uppercase tracking-wider text-[9px]">Anexo GenAI (Marzo 2025)</div>
+            <div class="flex flex-wrap gap-1">
+              ${(p.bloquesGenAI || []).map(b => `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-semibold bg-white border border-[#C5D2FF] text-[#1A3CB8]">${b}</span>`).join('')}
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-[#051C2C] uppercase tracking-wider text-[9px]">Roles Emergentes SFw mapeados</div>
+            <div class="flex flex-wrap gap-1">
+              ${(p.rolesEmergentesSfw || []).map(r => `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-semibold bg-white border border-[#CBD5E1] text-[#051C2C]">${r}</span>`).join('')}
+            </div>
+          </div>
         </div>
 
         <details class="group border-t border-[#E3E9EF] pt-2">
@@ -962,6 +1064,7 @@
     const modeMinorsBtn = document.getElementById('mode-minors');
     const modeIbtBtn = document.getElementById('mode-ibt');
     const modeEstrategiaBtn = document.getElementById('mode-estrategia');
+    const modeReferenciasBtn = document.getElementById('mode-referencias');
     const ibtTooltipEl = document.getElementById('ibt-tooltip');
     const specialtyTabsWrap = document.getElementById('specialty-tabs-wrap');
     const specialtyLabelEl = document.getElementById('specialty-label');
@@ -989,6 +1092,8 @@
     const modalModsEl = document.getElementById('modal-mods');
     const modalSctEl = document.getElementById('modal-sct');
     const modalTagsEl = document.getElementById('modal-tags');
+    const modalSfwSectionEl = document.getElementById('modal-sfw-section');
+    const modalSfwTagsEl = document.getElementById('modal-sfw-tags');
     const modalCloseBtn = document.getElementById('modal-close');
 
     function resolveMinorFor(specKey) {
@@ -1152,6 +1257,22 @@
         modalTagsEl.appendChild(span);
       });
 
+      if (modalSfwTagsEl && modalSfwSectionEl) {
+        const sfw = getSfwMeta(course, currentSpecialty);
+        modalSfwTagsEl.innerHTML = '';
+        const genSpan = document.createElement('span');
+        genSpan.className = `px-2.5 py-1 rounded-[2px] text-[11px] font-bold border ${sfw.bloqueGenAI.cls}`;
+        genSpan.textContent = `GenAI SFw 2025 · ${sfw.bloqueGenAI.short}`;
+        modalSfwTagsEl.appendChild(genSpan);
+        sfw.ccsTags.forEach(ccs => {
+          const cSpan = document.createElement('span');
+          cSpan.className = 'px-2 py-1 rounded-[2px] text-[10.5px] font-semibold bg-[#F4F6F8] text-[#051C2C] border border-[#CBD5E1]';
+          cSpan.textContent = `CCS · ${ccs}`;
+          modalSfwTagsEl.appendChild(cSpan);
+        });
+        modalSfwSectionEl.classList.remove('hidden');
+      }
+
       modalEl.classList.remove('hidden');
       modalEl.classList.add('flex');
     }
@@ -1286,6 +1407,31 @@
 
       const inner = document.createElement('div');
       inner.className = tnsOnly ? 'min-w-[680px] space-y-2' : 'min-w-[1040px] space-y-2';
+
+      // Concise 3-stage explanatory strip aligned above the Cycle Banners
+      const cycleNotes = document.createElement('div');
+      cycleNotes.className = tnsOnly ? 'grid grid-cols-5 gap-2 items-stretch' : 'grid grid-cols-8 gap-2 items-stretch';
+      cycleNotes.innerHTML = tnsOnly
+        ? `
+        <div class="col-span-3 rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] border-l-[3px] border-l-[#051C2C] px-2.5 py-1.5 text-[10.5px] leading-snug text-[#243B4E]">
+          <strong class="text-[#051C2C]">Plan Común (S1–S3):</strong> Base compartida por las 5 carreras (72 SCT) en fundamentos TI, ciencias aplicadas, Inglés I–III y certificación temprana CERTIFIKA Base.
+        </div>
+        <div class="col-span-2 rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] border-l-[3px] border-l-[#2251FF] px-2.5 py-1.5 text-[10.5px] leading-snug text-[#243B4E]">
+          <strong class="text-[#051C2C]">Salida Intermedia TNS (S4–S5):</strong> Especialización técnica con Portafolio y Práctica Laboral en S5 (120 SCT), articulable 100% con la Ingeniería IBT.
+        </div>
+      `
+        : `
+        <div class="col-span-3 rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] border-l-[3px] border-l-[#051C2C] px-2.5 py-1.5 text-[10.5px] leading-snug text-[#243B4E]">
+          <strong class="text-[#051C2C]">Plan Común (S1–S3):</strong> Base científico-tecnológica compartida (60% IBT · 72 SCT). Permite elegir o cambiar de especialidad al 4.º semestre y entrega Credencial + CERTIFIKA Base.
+        </div>
+        <div class="col-span-2 rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] border-l-[3px] border-l-[#2251FF] px-2.5 py-1.5 text-[10.5px] leading-snug text-[#243B4E]">
+          <strong class="text-[#051C2C]">Salida Intermedia (S4–S5):</strong> Núcleo disciplinar de la especialidad elegida, articulado directamente con el título Técnico de Nivel Superior (TNS · 120 SCT).
+        </div>
+        <div class="col-span-3 rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] border-l-[3px] border-l-[#007EC6] px-2.5 py-1.5 text-[10.5px] leading-snug text-[#243B4E]">
+          <strong class="text-[#051C2C]">Carrera Modular y Flexible (S6–S8):</strong> Especialidad IBT (Capstone, Práctica y Titulación en 4 años) personalizable con <strong>1 de 8 Minors <em>Async-First</em></strong> bajo 40 h/sem.
+        </div>
+      `;
+      inner.appendChild(cycleNotes);
 
       // Articulated Cycle Banners (McKinsey Blue Tones)
       const banners = document.createElement('div');
@@ -1739,6 +1885,14 @@
               : 'bg-[#EEF2F6] text-[#334E68] border-[#D5DDE5]'
           }`)).join('');
 
+          const sfwMeta = getSfwMeta(course, specKey);
+          const sfwFooterHtml = `
+            <div class="pt-2 mt-auto border-t border-[#E6ECF2] flex flex-wrap items-center gap-1">
+              <span class="px-1.5 py-0.5 rounded-[2px] text-[9px] font-bold border ${sfwMeta.bloqueGenAI.cls}">SFw GenAI · ${sfwMeta.bloqueGenAI.short}</span>
+              ${sfwMeta.ccsTags.map(ccs => `<span class="px-1.5 py-0.5 rounded-[2px] text-[9px] font-semibold bg-[#F4F6F8] text-[#243B4E] border border-[#D5DDE5]">CCS: ${ccs}</span>`).join('')}
+            </div>
+          `;
+
           card.innerHTML = `
             <div class="min-h-[62px] flex flex-col justify-between gap-1.5 pb-2 border-b border-[#DCE3EA] shrink-0">
               <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -1760,6 +1914,7 @@
               <div class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#52687A] mb-1">5 Contenidos claves</div>
               <ol class="list-decimal pl-4 space-y-1 text-[11.5px] text-[#243B4E]">${contHtml}</ol>
             </div>
+            ${sfwFooterHtml}
           `;
           grid.appendChild(card);
         });
@@ -1862,6 +2017,10 @@
           </div>
           <span class="px-2.5 py-1 rounded-[2px] bg-[#F2F5FF] text-[#1A3CB8] border border-[#C5D2FF] text-xs font-bold">Bloque 3 mód = 120 min (2 h)</span>
         </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] bg-[#F7F9FB] border border-[#D5DDE5] rounded-[2px] px-3 py-2">
+          <span class="font-bold uppercase tracking-wider text-[9.5px] text-[#051C2C] mr-1">Critical Core Skills (CCS · SkillsFuture) transversales en Minors:</span>
+          ${['Transdisciplinary Thinking', 'Sense Making', 'Learning Agility', 'Digital Fluency', 'Global Mindset', 'Creative Thinking', 'Collaboration', 'Problem Solving'].map(t => `<span class="px-1.5 py-0.5 rounded-[2px] bg-white border border-[#CBD5E1] text-[#243B4E] font-semibold text-[9.5px]">${t}</span>`).join('')}
+        </div>
       `;
 
       const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
@@ -1937,8 +2096,11 @@
               ${list.map(c => `<li><strong class="text-[#051C2C]">S${c.sem} (${c.mods}m · ${c.sct} SCT):</strong> <span class="font-normal text-black">${c.name}</span> <span class="text-[#52687A]">[${c.days.join('/')} ${c.slot}]</span></li>`).join('')}
             </ol>
           </div>
-          <div class="text-[10px] text-[#051C2C] bg-[#F7F9FB] rounded-[2px] px-2.5 py-1.5 border border-[#D5DDE5] shrink-0">
-            <strong>CERTIFIKA:</strong> ${m.cert}
+          <div class="space-y-1.5 shrink-0">
+            ${m.key === 'robotica' ? `<div class="text-[10px] text-[#2A1D4E] bg-[#F5F3FA] rounded-[2px] px-2.5 py-1.5 border border-[#D3CBE8]"><strong>SFw for ICT · Rol Emergente:</strong> <em>Embedded Systems Engineering</em> proyectado hacia <strong>Physical AI y sistemas ciberfísicos autónomos</strong> (2030+).</div>` : ''}
+            <div class="text-[10px] text-[#051C2C] bg-[#F7F9FB] rounded-[2px] px-2.5 py-1.5 border border-[#D5DDE5]">
+              <strong>CERTIFIKA:</strong> ${m.cert}
+            </div>
           </div>
         `;
         cardsGrid.appendChild(card);
@@ -1981,7 +2143,7 @@
             </p>
           </div>
           <button id="btn-back-from-ibt" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[2px] text-xs font-bold bg-[#2251FF] text-white hover:bg-[#1B42D6] transition">
-            <span>← Volver a ${previousViewBeforeIbt === 'fichas' ? 'Detalle de Asignaturas' : previousViewBeforeIbt === 'minors' ? 'Minors' : 'Mallas'}</span>
+            <span>← Volver a ${previousViewBeforeIbt === 'fichas' ? 'Detalle de Asignaturas' : previousViewBeforeIbt === 'minors' ? 'Minors' : previousViewBeforeIbt === 'estrategia' ? 'Estrategia formativa' : previousViewBeforeIbt === 'referencias' ? 'Referencias utilizadas' : 'Mallas'}</span>
           </button>
         </div>
 
@@ -1998,6 +2160,89 @@
         </div>
       `;
       wrap.appendChild(introSec);
+
+      // 1B. Contexto Estratégico IBT — Tabla Comparativa de los 4 Acuerdos IEA + Requisitos Críticos Acredita CI
+      const ieaSec = document.createElement('section');
+      ieaSec.className = 'bg-white rounded-[2px] p-5 sm:p-6 shadow-xs border border-[#D4DCE4] border-t-2 border-t-[#2251FF] space-y-4';
+      ieaSec.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[#DCE3EA]">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#2251FF]">Contexto Estratégico · International Engineering Alliance (IEA)</div>
+            <h3 class="mck-serif text-base sm:text-lg font-bold text-[#051C2C] mt-0.5">Comparativa de los 4 Acuerdos Internacionales y elección del Acuerdo de Sídney</h3>
+          </div>
+          <span class="px-2.5 py-1 rounded-[2px] text-[10.5px] font-bold bg-[#EEF2FF] text-[#1A3CB8] border border-[#C5D2FF]">Estándar rector: Sydney Accord (IBT)</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#051C2C] text-white text-[10.5px] uppercase tracking-wider">
+                <th class="px-3 py-2.5 font-bold">Acuerdo IEA</th>
+                <th class="px-3 py-2.5 font-bold">Duración Típica</th>
+                <th class="px-3 py-2.5 font-bold">Perfil de Egreso</th>
+                <th class="px-3 py-2.5 font-bold">Enfoque Principal</th>
+                <th class="px-3 py-2.5 font-bold">Relación con CAPE 2028</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#DCE3EA] text-[#243B4E]">
+              <tr class="bg-white">
+                <td class="px-3 py-2.5 font-semibold text-[#051C2C]"><em>Washington Accord</em></td>
+                <td class="px-3 py-2.5 whitespace-nowrap">5 a 6 años</td>
+                <td class="px-3 py-2.5">Ingeniero Civil / <em>Professional Engineer</em></td>
+                <td class="px-3 py-2.5">Problemas complejos abiertos, alta carga de ciencias básicas puras e I+D</td>
+                <td class="px-3 py-2.5 text-[#52687A]">No elegido: excede el tope de 4 años y la vocación técnico-profesional aplicada.</td>
+              </tr>
+              <tr class="bg-[#F4F7FF] border-l-[3px] border-l-[#2251FF]">
+                <td class="px-3 py-2.5 font-bold text-[#051C2C]">
+                  Sydney Accord
+                  <span class="ml-1.5 inline-block px-1.5 py-0.5 rounded-[2px] text-[9px] font-extrabold uppercase tracking-wider bg-[#2251FF] text-white">ELEGIDO</span>
+                </td>
+                <td class="px-3 py-2.5 font-bold text-[#051C2C] whitespace-nowrap">3 a 4 años</td>
+                <td class="px-3 py-2.5 font-bold text-[#051C2C]">Ingeniero de Base Tecnológica (IBT)</td>
+                <td class="px-3 py-2.5">Problemas ampliamente definidos (<em>broadly-defined</em>), aplicación tecnológica, diseño, operación y sostenibilidad</td>
+                <td class="px-3 py-2.5 font-semibold text-[#1A3CB8]">Estándar rector (S1–S8 · 176 SCT base / 190 SCT c/Minor) vía Acredita CI.</td>
+              </tr>
+              <tr class="bg-[#F0F7F8]">
+                <td class="px-3 py-2.5 font-bold text-[#084249]">Dublin Accord</td>
+                <td class="px-3 py-2.5 font-semibold text-[#084249] whitespace-nowrap">2 a 3 años</td>
+                <td class="px-3 py-2.5">Técnico de Nivel Superior / <em>Engineering Technician</em></td>
+                <td class="px-3 py-2.5">Problemas bien definidos, ejecución, mantenimiento y operación guiada</td>
+                <td class="px-3 py-2.5 font-semibold text-[#084249]">Alineado a la ruta TNS en S5 (120 SCT · Portafolio y Práctica Laboral TNS).</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="px-3 py-2.5 font-semibold text-[#051C2C]"><em>Seoul Accord</em></td>
+                <td class="px-3 py-2.5 whitespace-nowrap">3 a 4 años</td>
+                <td class="px-3 py-2.5">Profesional de Computación y TI</td>
+                <td class="px-3 py-2.5">Disciplinas específicas de <em>Computing / CS / IT</em></td>
+                <td class="px-3 py-2.5 text-[#52687A]">Complementario en lo disciplinar, pero no habilita acreditación ingenieril IBT transversal.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rounded-[2px] bg-[#FAF7F0] border border-[#E2D2AF] border-l-[3px] border-l-[#946B16] p-3.5 text-xs text-[#243B4E] leading-relaxed">
+          <strong class="text-[#5C410A] uppercase tracking-wider text-[10px] block mb-1">Requisitos críticos de acreditación Acredita CI (Manual Marco IBT 2025–2026)</strong>
+          Cálculo trazable de créditos SCT y horas cronológicas (<strong>4.c</strong>), <strong>Práctica Profesional</strong> supervisada (<strong>4.e</strong>), proyecto integrador <strong>Capstone</strong> obligatorio <em>distinto de la práctica</em> (<strong>4.f</strong>), <strong>Actividad de Titulación</strong> integrada dentro de los 4 años (<strong>4.h</strong>), evidencia de al menos <strong>2 cohortes de egresados</strong> y <strong>oferta diurna presencial</strong>.
+        </div>
+
+        <div class="rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] border-l-[3px] border-l-[#051C2C] p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-[0.09em] text-[#051C2C]">Proyección de Frontera 2030–2032 · Adopción y superación de SkillsFuture Singapore (SFw for ICT + Anexo GenAI 2025)</span>
+            <span class="px-2 py-0.5 rounded-[2px] text-[9.5px] font-bold bg-[#051C2C] text-white">TNS 2030 · IBT 2031–2032</span>
+          </div>
+          <p class="text-xs text-[#243B4E] leading-relaxed">
+            La cohorte CAPE 2028 alcanza la salida intermedia TNS en <strong>2030</strong> y egresa como IBT en <strong>2031–2032</strong>. El currículo adopta como capa de metadatos la taxonomía <strong>SkillsFuture Singapore (SFw for ICT + Anexo GenAI marzo 2025)</strong> y la <strong>supera en 5 ejes críticos 2030+</strong>:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-2 text-[11px]">
+            <div class="bg-white border border-[#D5DDE5] rounded-[2px] p-2.5"><strong class="text-[#051C2C] block mb-0.5">1. Orquestación Multiagente</strong><span class="text-[#334E68]">Supera roles junior aislados: diseño, supervisión y auditoría de agentes autónomos.</span></div>
+            <div class="bg-white border border-[#D5DDE5] rounded-[2px] p-2.5"><strong class="text-[#051C2C] block mb-0.5">2. Physical AI y Robótica</strong><span class="text-[#334E68]">Expansión más allá del <em>Embedded</em> clásico hacia sistemas ciberfísicos autónomos.</span></div>
+            <div class="bg-white border border-[#D5DDE5] rounded-[2px] p-2.5"><strong class="text-[#051C2C] block mb-0.5">3. Criptografía Post-Cuántica</strong><span class="text-[#334E68]">Adopción progresiva de PQC en Ciberseguridad y Redes e Infraestructura Cloud.</span></div>
+            <div class="bg-white border border-[#D5DDE5] rounded-[2px] p-2.5"><strong class="text-[#051C2C] block mb-0.5">4. FinOps IA &amp; Cómputo Soberano</strong><span class="text-[#334E68]">Observabilidad AI-Native, economía de inferencia y despliegues híbridos/Edge.</span></div>
+            <div class="bg-white border border-[#D5DDE5] rounded-[2px] p-2.5"><strong class="text-[#051C2C] block mb-0.5">5. Regulación Chilena Obligatoria</strong><span class="text-[#334E68]">Ley 21.719 (Datos), Ley 21.663 (Ciberseguridad) y Ley 21.561 (40 horas).</span></div>
+          </div>
+        </div>
+      `;
+      wrap.appendChild(ieaSec);
 
       // 2. Detailed 9 Pillars Grid (P1 - P9)
       const pillarsSec = document.createElement('section');
@@ -2124,12 +2369,130 @@
       return wrap;
     }
 
+    function buildReferenciasView() {
+      const CATEGORIES = [
+        {
+          num: '01',
+          title: 'Acreditación Internacional y Marco Legal Chileno',
+          subtitle: 'Estándares de acreditación ingenieril, reglamentación institucional y normativa nacional vigente para el horizonte 2028–2032.',
+          accent: '#051C2C',
+          items: [
+            { org: 'Acredita CI', year: '2025–2026', title: 'Manual Marco de Ingeniería de Base Tecnológica (IBT, v.1)', scope: 'Estándar rector del proyecto: 9 Pilares del Perfil de Conocimientos (P1–P9), 11 Atributos del Graduado (AG1–AG11) e hitos obligatorios 4.c, 4.e, 4.f y 4.h.', url: 'https://www.acreditaci.cl/wp-content/uploads/2025/09/2025-2026-Manual-Marco-de-IBT-v.1.pdf' },
+            { org: 'International Engineering Alliance (IEA)', year: '2021–2025', title: 'Graduate Attributes and Professional Competences (Washington, Sydney, Dublin & Seoul Accords)', scope: 'Marco comparativo internacional que fundamenta la adopción del Acuerdo de Sídney para IBT (4 años) y el alineamiento con el Acuerdo de Dublín en la salida TNS (S5 · 120 SCT).', url: 'https://www.ieagreements.org/' },
+            { org: 'Duoc UC', year: '2026', title: 'Nuevo Reglamento Académico (Resolución N.º 07/2026, 25 de mayo de 2026)', scope: 'Reglas operativas del rediseño: mínimo 3 evaluaciones parciales (60%) + 1 examen transversal (40%), plazo de 8 días hábiles y 4 tipos de evaluación.', url: 'https://www.duoc.cl/wp-content/uploads/2026/05/NUEVO-REGLAMENTO-ACADEMICO_20260525.pdf' },
+            { org: 'Dirección del Trabajo · Congreso Nacional', year: '2023–2028', title: 'Ley 21.561 — Reducción gradual de la jornada laboral a 40 horas semanales', scope: 'Fija el tope de carga semanal compatible con trabajo y estudio: la malla profesional + Minor Async-First se diseña bajo un peak máximo de 38,7 h/sem.', url: 'https://www.dt.gob.cl/legislacion/1624/articles-129008_recurso_pdf.pdf' },
+            { org: 'Biblioteca del Congreso Nacional (BCN)', year: '2024', title: 'Ley 21.719 — Regula la Protección y el Tratamiento de los Datos Personales', scope: 'Base obligatoria de privacidad, trazabilidad, gobernanza de datos e IA local/soberana integrada desde S4 en las cinco especialidades.', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1209272' },
+            { org: 'Biblioteca del Congreso Nacional (BCN)', year: '2024', title: 'Ley 21.663 — Ley Marco de Ciberseguridad', scope: 'Marco regulatorio de infraestructura crítica, reporte de incidentes y GRC incorporado en el núcleo transversal IBT, Ciberseguridad y Redes e Infraestructura Cloud.', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1202434' },
+            { org: 'Biblioteca del Congreso Nacional (BCN)', year: '2009–2024', title: 'DFL N.º 2 / Ley 20.370 (Ley General de Educación) — Requisitos de Título Técnico de Nivel Superior (TNS)', scope: 'Respalda la estructura mínima de ≥ 4 semestres y ≥ 1.600 horas para la Carrera TNS (5 semestres · 120 SCT · Portafolio y Práctica TNS).', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1014974' }
+          ]
+        },
+        {
+          num: '02',
+          title: 'Organismos Multilaterales de Educación y Futuro del Trabajo',
+          subtitle: 'Evidencia prospectiva sobre empleabilidad temprana, transición al trabajo con IA, agencia humana y microcredenciales.',
+          accent: '#2251FF',
+          items: [
+            { org: 'World Economic Forum (WEF)', year: '2025', title: 'The Future of Jobs Report 2025', scope: 'Proyección global de habilidades de mayor crecimiento hacia 2030 (IA y big data, redes y ciberseguridad, pensamiento analítico, resiliencia y agilidad).', url: 'https://www.weforum.org/publications/the-future-of-jobs-report-2025' },
+            { org: 'World Economic Forum (WEF)', year: '2026', title: 'AI and the Future of Entry-Level Work: A Framework for Safeguarding and Reinventing Early-Career Pathways', scope: 'Justifica la superación de roles junior meramente operativos hacia ingeniería de verificación, orquestación multiagente y resolución en terreno (FDE).', url: 'https://www.weforum.org/publications/artificial-intelligence-and-the-future-of-entry-level-work-a-framework-for-safeguarding-and-reinventing-early-career-pathways' },
+            { org: 'OCDE', year: '2019–2030', title: 'OECD Learning Compass 2030 (Future of Education and Skills 2030)', scope: 'Sustenta las competencias transformadoras, agencia estudiantil y articulación entre conocimientos disciplinares, habilidades y valores éticos.', url: 'https://www.oecd.org/en/about/projects/future-of-education-and-skills-2030.html' },
+            { org: 'OCDE', year: '2026', title: 'Developing Vocational Education and Training with Artificial Intelligence', scope: 'Lineamientos para integrar IA en educación técnico-profesional (VET), evaluación auténtica y actualización modular de currículos.', url: 'https://www.oecd.org/en/publications/developing-vocational-education-and-training-with-artificial-intelligence_e9f76b4e-en.html' },
+            { org: 'UNESCO', year: '2021–2024', title: 'AI Competency Framework for Students (2024), Recommendation on the Ethics of AI (2021) y Micro-credentials (2022)', scope: 'Marco de agencia humana, ética algorítmica y credenciales apilables que estructuran el hito S3, la salida TNS S5 y los Minors Async-First.', url: 'https://unesdoc.unesco.org/ark:/48223/pf0000391105' },
+            { org: 'Organización Internacional del Trabajo (OIT)', year: '2026', title: 'Empleo juvenil ante la IA: nuevos desafíos para una transición al trabajo en América Latina', scope: 'Diagnóstico regional de transición juvenil al mercado TI que respalda la empleabilidad temprana al 5.º semestre (TNS) y certificaciones industriales.', url: 'https://www.ilo.org/es/resource/articulo/empleo-juvenil-ante-la-ia-nuevos-desafios-para-una-transicion-al-trabajo' },
+            { org: 'Banco Interamericano de Desarrollo (BID)', year: '2024–2025', title: 'Transformación educativa con IA en América Latina y el Caribe', scope: 'Referencia regional para adopción pedagógica de IA, cierre de brechas de talento digital y pertinencia productiva en Latinoamérica.', url: 'https://www.iadb.org/es/blog/educacion/como-la-inteligencia-artificial-esta-transformando-la-educacion-en-america-latina-y-el-caribe' }
+          ]
+        },
+        {
+          num: '03',
+          title: 'Marcos de Competencias TIC, Pedagogía e Industria',
+          subtitle: 'Taxonomías de roles TIC, currículos de referencia internacional, progresión cognitiva y tendencias tecnológicas 2026–2032.',
+          accent: '#0077B3',
+          items: [
+            { org: 'IMDA / SkillsFuture Singapore', year: '2022–2025', title: 'Skills Framework for Infocomm Technology (SFw for ICT) + Generative AI Skills Annex (Marzo 2025)', scope: 'Capa de metadatos de progresión (Associate Niveles 2–3 en TNS S5 ↔ Engineer/Analyst Niveles 4–5 en IBT S8), 3 bloques GenAI (TSC #1–#9), roles emergentes y Critical Core Skills (CCS).', url: 'https://www.imda.gov.sg/about-imda/emerging-technologies-and-research/skills-framework-for-infocomm-technology' },
+            { org: 'ACM / IEEE-CS / AAAI', year: '2024', title: 'Computer Science Curricula 2023 (CS2023)', scope: 'Referencia disciplinar global para áreas de conocimiento de programación, arquitectura, seguridad, sistemas distribuidos, IA y ética computacional.', url: 'https://csed.acm.org/' },
+            { org: 'Anderson & Krathwohl', year: '2001', title: 'A Taxonomy for Learning, Teaching, and Assessing (Taxonomía de Bloom Revisada)', scope: 'Base metodológica de la progresión cognitiva verificable del currículo: L3 (Aplicar) en S1–S3, L4 (Analizar) en S4–S5 y L5–L6 (Evaluar/Crear) en S6–S8.', url: 'https://cft.vanderbilt.edu/guides-sub-pages/blooms-taxonomy/' },
+            { org: 'Gartner', year: '2026', title: 'Top Strategic Technology Trends in Software Engineering for 2026 and Beyond', scope: 'Respalda ingeniería asistida por IA, Eval-Driven Development, agentes autónomos en ingeniería de software y plataformas cloud-native.', url: 'https://www.gartner.com/en/newsroom/press-releases/2026-11-18-gartner-identifies-the-top-strategic-technology-trends-in-software-engineering-for-2026-and-beyond' },
+            { org: 'McKinsey & Company / MGI', year: '2025–2026', title: 'Technology Trends Outlook & Transferable Skills', scope: 'Evidencia de impacto económico de IA agéntica, computación cloud/edge, FinOps de inferencia y habilidades transferibles de alto valor.', url: 'https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech' }
+          ]
+        },
+        {
+          num: '04',
+          title: 'Ecosistema de Certificaciones Industriales (CERTIFIKA)',
+          subtitle: 'Credenciales externas de mercado alineadas a los hitos Foundational (S3), Especialidad/Associate (S8) y Minors (S6–S8).',
+          accent: '#027B7F',
+          items: [
+            { org: 'Amazon Web Services', year: 'Vigente', title: 'AWS Training & Certification (Cloud Practitioner, AI Practitioner, ML/Data/Developer/Networking Associate)', scope: 'Ruta de certificación cloud, datos, desarrollo e IA alineada a S3 (Foundational) y S8 (Associate).', url: 'https://aws.amazon.com/certification/' },
+            { org: 'Microsoft', year: 'Vigente', title: 'Microsoft Learn / Azure Certifications (AZ-900, AI-900, DP-900, SC-900, AI-102, AZ-500, Fabric)', scope: 'Certificaciones de nube, ingeniería de IA, analítica Fabric y seguridad Azure integradas en especialidades y Minors.', url: 'https://learn.microsoft.com/en-us/credentials/' },
+            { org: 'Google Cloud', year: 'Vigente', title: 'Google Cloud Skills & Certifications (Cloud Digital Leader, Associate Cloud Engineer, Data Practitioner)', scope: 'Alineamiento de fundamentos cloud, ingeniería de datos y operaciones multi-cloud.', url: 'https://cloud.google.com/learn/certification' },
+            { org: 'CertiProf', year: 'Vigente', title: 'CertiProf Professional Certifications (CSFPC, GAIPC, DEPC, SDPC, SMPC, CAIPC)', scope: 'Credenciales ágiles, de ciberseguridad, ciencia de datos e IA generativa vinculadas a hitos tempranos y Minors.', url: 'https://certiprof.com/' },
+            { org: 'CompTIA', year: 'Vigente', title: 'CompTIA Security+ & CySA+', scope: 'Estándar internacional de ciberseguridad defensiva, SOC y análisis de amenazas para la mención en Ciberseguridad.', url: 'https://www.comptia.org/certifications' },
+            { org: 'Cisco', year: 'Vigente', title: 'Cisco CCNA & DevNet Associate', scope: 'Referencia global de redes programables, automatización NetDevOps e infraestructura empresarial para Redes e Infraestructura Cloud.', url: 'https://www.cisco.com/site/us/en/learn/training-certifications/index.html' },
+            { org: 'Cloud Native Computing Foundation (CNCF)', year: 'Vigente', title: 'CKAD (Certified Kubernetes Application Developer) & CKA (Administrator)', scope: 'Validación práctica de contenedores, orquestación Kubernetes y operación cloud-native en Desarrollo de Software y Redes e Infraestructura Cloud.', url: 'https://www.cncf.io/certification/cka/' }
+          ]
+        }
+      ];
+
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-5';
+
+      const intro = document.createElement('section');
+      intro.className = 'bg-white rounded-[2px] p-5 sm:p-6 shadow-xs border border-[#D4DCE4] border-t-[3px] border-t-[#051C2C] space-y-2';
+      intro.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.1em] bg-[#051C2C] text-white">Evidencia Documental · CAPE 2028–2032</span>
+          <span class="px-2.5 py-0.5 rounded-[2px] text-[10.5px] font-bold bg-[#F4F7FF] text-[#1A3CB8] border border-[#D4E0FF]">4 categorías · ${CATEGORIES.reduce((a, c) => a + c.items.length, 0)} fuentes trazables</span>
+        </div>
+        <h2 class="mck-serif text-xl sm:text-2xl font-bold text-[#051C2C]">Referencias utilizadas<span class="text-[#00A9F4]">.</span></h2>
+        <p class="text-xs sm:text-sm text-[#243B4E] leading-relaxed max-w-4xl">
+          Compendio estructurado de los marcos de acreditación internacional, cuerpos legales chilenos, organismos multilaterales, taxonomías de competencias TIC y ecosistemas de certificación industrial que sustentan el diseño curricular CAPE 2028–2032.
+        </p>
+      `;
+      wrap.appendChild(intro);
+
+      CATEGORIES.forEach(cat => {
+        const sec = document.createElement('section');
+        sec.className = 'bg-white rounded-[2px] p-5 shadow-xs border border-[#D4DCE4] border-t-2 space-y-3.5';
+        sec.style.borderTopColor = cat.accent;
+        sec.innerHTML = `
+          <div class="pb-2.5 border-b border-[#DCE3EA]">
+            <div class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#52687A]">Categoría ${cat.num}</div>
+            <h3 class="mck-serif text-base sm:text-lg font-bold text-[#051C2C] mt-0.5">${cat.title}</h3>
+            <p class="text-xs text-[#48627A] mt-0.5">${cat.subtitle}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-stretch auto-rows-fr">
+            ${cat.items.map(it => `
+              <article class="h-full rounded-[2px] bg-[#F7F9FB] border border-[#D5DDE5] border-l-[3px] p-3.5 flex flex-col justify-between gap-2" style="border-left-color:${cat.accent}">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#051C2C]">${it.org}</span>
+                    <span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-bold bg-white border border-[#D5DDE5] text-[#334E68]">${it.year}</span>
+                  </div>
+                  <h4 class="text-xs sm:text-[13px] font-bold text-[#051C2C] leading-snug">${it.title}</h4>
+                  <p class="text-[11.5px] text-[#334E68] leading-snug">${it.scope}</p>
+                </div>
+                <div class="pt-1.5 border-t border-[#E3E9EF]">
+                  <a href="${it.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-[#2251FF] hover:text-[#1B42D6] hover:underline break-all">
+                    <span>Consultar fuente oficial ↗</span>
+                  </a>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+        wrap.appendChild(sec);
+      });
+
+      return wrap;
+    }
+
     function renderMallas() {
       mallasContainer.innerHTML = '';
       const keys = Object.keys(SPECIALTIES);
 
       if (viewMode === 'estrategia') {
         mallasContainer.appendChild(buildEstrategiaView());
+      } else if (viewMode === 'referencias') {
+        specialtyTabsWrap.classList.add('hidden');
+        mallasContainer.appendChild(buildReferenciasView());
       } else if (viewMode === 'fichas') {
         specialtyTabsWrap.classList.remove('hidden');
         mallasContainer.appendChild(buildPerfilPanel(currentSpecialty));
@@ -2170,13 +2533,18 @@
       const rowProposal = document.getElementById('row-proposal');
       const rowFilters = document.getElementById('row-filters');
       const isEstrategia = viewMode === 'estrategia';
-      if (rowProposal) rowProposal.classList.toggle('hidden', isEstrategia);
-      if (rowFilters) rowFilters.classList.toggle('hidden', isEstrategia);
+      const isReferencias = viewMode === 'referencias';
+      const hideControls = isEstrategia || isReferencias;
+      if (rowProposal) rowProposal.classList.toggle('hidden', hideControls);
+      if (rowFilters) rowFilters.classList.toggle('hidden', hideControls);
 
       if (mastheadKickerEl && mastheadTitleEl) {
         if (isEstrategia) {
           mastheadKickerEl.textContent = 'CAPE 2028 · Ingeniería con Base Tecnológica';
           mastheadTitleEl.textContent = 'Estrategia formativa';
+        } else if (isReferencias) {
+          mastheadKickerEl.textContent = 'CAPE 2028 · Evidencia y Marcos de Referencia';
+          mastheadTitleEl.textContent = 'Referencias utilizadas';
         } else if (tnsOnly) {
           mastheadKickerEl.textContent = 'CAPE 2028 · Carreras Técnico de Nivel Superior (5 Semestres)';
           mastheadTitleEl.textContent = 'Carreras TNS · 5 Semestres (120 SCT)';
@@ -2202,6 +2570,7 @@
       modeMinorsBtn.textContent = 'Minors';
       modeIbtBtn.textContent = 'Ingenierías IBT';
       modeEstrategiaBtn.textContent = 'Estrategia formativa';
+      if (modeReferenciasBtn) modeReferenciasBtn.textContent = 'Referencias utilizadas';
 
       const navActive = 'relative px-3.5 py-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-white border-b-[3px] border-[#00A9F4] bg-[#0A253A]/60 transition cursor-pointer';
       const navIdle = 'relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer';
@@ -2210,6 +2579,7 @@
       modeMinorsBtn.className = viewMode === 'minors' ? navActive : navIdle;
       modeIbtBtn.className = viewMode === 'ibt' ? navActive : navIdle;
       modeEstrategiaBtn.className = viewMode === 'estrategia' ? navActive : navIdle;
+      if (modeReferenciasBtn) modeReferenciasBtn.className = viewMode === 'referencias' ? navActive : navIdle;
 
       minorSelectEl.value = currentMinor;
       renderSpecialtyTabs();
@@ -2300,7 +2670,7 @@
       if (tnsMode === nextState) return;
       tnsMode = nextState;
       if (tnsMode) {
-        if (viewMode === 'minors' || viewMode === 'ibt' || viewMode === 'estrategia') {
+        if (viewMode === 'minors' || viewMode === 'ibt' || viewMode === 'estrategia' || viewMode === 'referencias') {
           savedViewOnTnsHold = viewMode;
           viewMode = 'single';
         }
@@ -2318,6 +2688,7 @@
     modeFichasBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'fichas'; renderAll(); });
     modeMinorsBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'minors'; renderAll(); });
     modeEstrategiaBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'estrategia'; renderAll(); });
+    if (modeReferenciasBtn) modeReferenciasBtn.addEventListener('click', () => { highlightedIbtAnchor = null; viewMode = 'referencias'; renderAll(); });
     modeIbtBtn.addEventListener('click', () => {
       if (viewMode !== 'ibt') previousViewBeforeIbt = viewMode;
       highlightedIbtAnchor = null;
