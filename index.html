@@ -158,47 +158,45 @@
 <body class="min-h-screen antialiased">
   <div class="max-w-[1680px] mx-auto px-3 sm:px-5 py-3 space-y-3">
 
-    <!-- McKinsey & Co. Corporate Website Header & Navigation -->
-    <header class="no-print bg-[#051C2C] text-white rounded-[2px] shadow-sm border-t-[3px] border-t-[#2251FF] border-x border-b border-[#163852] overflow-hidden">
+    <!-- McKinsey & Co. Corporate Website Header & Navigation (White Banner) -->
+    <header class="no-print bg-white text-[#051C2C] rounded-[2px] shadow-xs border-t-[3px] border-t-[#2251FF] border-x border-b border-[#D4DCE4] overflow-hidden">
       <!-- Masthead Content -->
       <div class="px-4 sm:px-6 py-3.5 space-y-3">
-        <!-- Top Row: Page Title + Print button on the right -->
-        <div class="flex flex-wrap items-start justify-between gap-3">
+        <!-- Top Row: Page Title + School Logo on the right -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div id="masthead-kicker" class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#00A9F4]">CAPE 2028 · Ingeniería con Base Tecnológica</div>
-            <h1 id="masthead-title" class="mck-serif text-lg sm:text-2xl font-bold tracking-tight text-white leading-snug">
+            <div id="masthead-kicker" class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#2251FF]">CAPE 2028 · Ingeniería con Base Tecnológica</div>
+            <h1 id="masthead-title" class="mck-serif text-lg sm:text-2xl font-bold tracking-tight text-[#051C2C] leading-snug">
               Propuesta malla profesional de 8 Semestres + Minors
             </h1>
           </div>
 
-          <button id="btn-print" type="button" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-[2px] bg-[#2251FF] hover:bg-[#1B42D6] text-white transition cursor-pointer">
-            <span>Imprimir propuesta</span>
-          </button>
+          <img src="logoEscuela.png" alt="Duoc UC · Escuela de Informática y Telecomunicaciones" class="h-10 sm:h-12 w-auto object-contain shrink-0" />
         </div>
 
         <!-- Second Row: Professional vs Technical (TNS) career proposal buttons -->
-        <div id="row-proposal" class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[#163852]" role="group" aria-label="Seleccionar propuesta de carreras">
-          <button id="btn-view-prof" type="button" aria-pressed="true" class="select-none inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-[2px] border border-[#00A9F4] bg-[#00A9F4] text-[#051C2C] shadow-xs transition cursor-pointer">
-            <span id="dot-view-prof" class="inline-block w-2 h-2 rounded-full bg-[#051C2C]"></span>
+        <div id="row-proposal" class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[#DCE3EA]" role="group" aria-label="Seleccionar propuesta de carreras">
+          <button id="btn-view-prof" type="button" aria-pressed="true" class="select-none inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-[2px] border border-[#051C2C] bg-[#051C2C] text-white shadow-xs transition cursor-pointer">
+            <span id="dot-view-prof" class="inline-block w-2 h-2 rounded-full bg-[#00A9F4]"></span>
             <span>Ver propuesta de carreras profesionales</span>
           </button>
-          <button id="btn-view-tns" type="button" aria-pressed="false" class="select-none inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-[2px] border border-[#274B69] bg-[#0D2C44] text-[#C5D2DE] hover:bg-[#133B5C] hover:border-[#00A9F4] hover:text-white transition cursor-pointer">
-            <span id="dot-view-tns" class="inline-block w-2 h-2 rounded-full bg-[#4A6B88]"></span>
+          <button id="btn-view-tns" type="button" aria-pressed="false" class="select-none inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-[2px] border border-[#C5D0DB] bg-[#F7F9FB] text-[#243B4E] hover:bg-[#EEF2F6] hover:border-[#2251FF] hover:text-[#051C2C] transition cursor-pointer">
+            <span id="dot-view-tns" class="inline-block w-2 h-2 rounded-full bg-[#8FA6B8]"></span>
             <span>Ver propuesta de carreras técnicas</span>
           </button>
         </div>
 
         <!-- Third Row: Specialty + Minor Cruzado selector + Line filter -->
-        <div id="row-filters" class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[#163852]">
+        <div id="row-filters" class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[#DCE3EA]">
           <div class="flex flex-wrap items-center gap-3">
             <div id="specialty-tabs-wrap" class="flex flex-wrap items-center gap-1.5">
-              <span id="specialty-label" class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#8FA6B8]">Especialidad:</span>
+              <span id="specialty-label" class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#52687A]">Especialidad:</span>
               <div id="specialty-tabs" class="flex flex-wrap gap-1" role="tablist" aria-label="5 Especialidades"></div>
             </div>
 
             <div id="minor-controls-wrap" class="flex flex-wrap items-center gap-1.5">
-              <label for="minor-select" class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#8FA6B8]">Minor (S6–S8):</label>
-              <select id="minor-select" class="text-xs font-semibold bg-[#0D2C44] border border-[#274B69] rounded-[2px] px-2.5 py-1 text-white focus:outline-none focus:border-[#00A9F4]">
+              <label for="minor-select" class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#52687A]">Minor (S6–S8):</label>
+              <select id="minor-select" class="text-xs font-semibold bg-[#F7F9FB] border border-[#C5D0DB] rounded-[2px] px-2.5 py-1 text-[#051C2C] focus:outline-none focus:border-[#2251FF]">
                 <option value="none">Sin Minor (solo 4 ramos · 176 SCT)</option>
                 <option value="ia">Minor en Inteligencia Artificial</option>
                 <option value="ciencia_datos">Minor en Ciencia de Datos</option>
@@ -211,8 +209,8 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 ml-auto">
-            <label for="line-filter" class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#8FA6B8]">Línea formativa:</label>
-            <select id="line-filter" class="text-xs font-medium bg-[#0D2C44] border border-[#274B69] rounded-[2px] px-2.5 py-1 text-white focus:outline-none focus:border-[#00A9F4]">
+            <label for="line-filter" class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#52687A]">Línea formativa:</label>
+            <select id="line-filter" class="text-xs font-medium bg-[#F7F9FB] border border-[#C5D0DB] rounded-[2px] px-2.5 py-1 text-[#051C2C] focus:outline-none focus:border-[#2251FF]">
               <option value="all">Todas las líneas formativas</option>
               <option value="ciencias">1. Ciencias Básicas y Matemáticas</option>
               <option value="prog">2. Programación y Algoritmia</option>
@@ -229,31 +227,38 @@
         </div>
       </div>
 
-      <!-- Bottom Website Navigation Bar (aligned right at bottom of banner) -->
-      <nav aria-label="Navegación principal" class="bg-[#03131F] px-4 sm:px-6 border-t border-[#163852] flex flex-wrap items-center justify-end gap-1 sm:gap-2">
-        <button id="mode-estrategia" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-white border-b-[3px] border-[#00A9F4] bg-[#0A253A]/60 transition cursor-pointer">
+      <!-- Bottom Website Navigation Bar (aligned right at bottom of white banner) -->
+      <nav aria-label="Navegación principal" class="bg-[#F7F9FB] px-4 sm:px-6 border-t border-[#DCE3EA] flex flex-wrap items-center justify-end gap-1 sm:gap-2">
+        <button id="mode-estrategia" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-[#051C2C] border-b-[3px] border-[#2251FF] bg-white transition cursor-pointer">
           Estrategia formativa
         </button>
-        <button id="mode-ibt" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+        <button id="mode-ibt" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#48627A] border-b-[3px] border-transparent hover:text-[#051C2C] hover:border-[#C5D0DB] hover:bg-white/70 transition cursor-pointer">
           Ingenierías IBT
         </button>
-        <button id="mode-single" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+        <button id="mode-single" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#48627A] border-b-[3px] border-transparent hover:text-[#051C2C] hover:border-[#C5D0DB] hover:bg-white/70 transition cursor-pointer">
           Mallas propuestas
         </button>
-        <button id="mode-vespertino" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+        <button id="mode-vespertino" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#48627A] border-b-[3px] border-transparent hover:text-[#051C2C] hover:border-[#C5D0DB] hover:bg-white/70 transition cursor-pointer">
           Carrera Vespertina 70/30
         </button>
-        <button id="mode-minors" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+        <button id="mode-minors" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#48627A] border-b-[3px] border-transparent hover:text-[#051C2C] hover:border-[#C5D0DB] hover:bg-white/70 transition cursor-pointer">
           Minors
         </button>
-        <button id="mode-fichas" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+        <button id="mode-fichas" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#48627A] border-b-[3px] border-transparent hover:text-[#051C2C] hover:border-[#C5D0DB] hover:bg-white/70 transition cursor-pointer">
           Detalle de Asignaturas
         </button>
-        <button id="mode-referencias" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer">
+        <button id="mode-referencias" type="button" class="relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#48627A] border-b-[3px] border-transparent hover:text-[#051C2C] hover:border-[#C5D0DB] hover:bg-white/70 transition cursor-pointer">
           Referencias utilizadas
         </button>
       </nav>
     </header>
+
+    <!-- Print Action Bar in White Content Area -->
+    <div class="no-print flex items-center justify-end">
+      <button id="btn-print" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-[2px] bg-white border border-[#C5D0DB] text-[#051C2C] hover:border-[#2251FF] hover:text-[#2251FF] shadow-2xs transition cursor-pointer">
+        <span>Imprimir propuesta</span>
+      </button>
+    </div>
 
     <!-- Landscape 8-Semester Mallas Container -->
     <div id="mallas-container" class="space-y-5"></div>
@@ -1299,8 +1304,8 @@
         btn.role = 'tab';
         btn.setAttribute('aria-selected', String(active));
         btn.className = active
-          ? 'px-3 py-1.5 rounded-[2px] text-xs font-bold bg-white text-[#051C2C] border border-white border-l-[5px] shadow-xs transition cursor-pointer'
-          : 'px-3 py-1.5 rounded-[2px] text-xs font-medium bg-[#0D2C44] text-[#D5E1EC] border border-[#1E435F] border-l-[5px] hover:bg-[#133B5C] hover:border-[#3B6990] hover:text-white transition cursor-pointer';
+          ? 'px-3 py-1.5 rounded-[2px] text-xs font-bold bg-[#051C2C] text-white border border-[#051C2C] border-l-[5px] shadow-xs transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-[2px] text-xs font-medium bg-[#F7F9FB] text-[#243B4E] border border-[#C5D0DB] border-l-[5px] hover:bg-[#EEF2F6] hover:border-[#94A8BA] hover:text-[#051C2C] transition cursor-pointer';
         btn.style.borderLeftColor = spec.stripeColor;
         btn.textContent = tnsOnly ? spec.tnsTitle : spec.tabLabel;
         btn.addEventListener('click', () => {
@@ -3098,15 +3103,15 @@
         }
       }
 
-      const proposalActiveCls = 'select-none inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-[2px] border border-[#00A9F4] bg-[#00A9F4] text-[#051C2C] shadow-xs transition cursor-pointer';
-      const proposalIdleCls = 'select-none inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-[2px] border border-[#274B69] bg-[#0D2C44] text-[#C5D2DE] hover:bg-[#133B5C] hover:border-[#00A9F4] hover:text-white transition cursor-pointer';
+      const proposalActiveCls = 'select-none inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-[2px] border border-[#051C2C] bg-[#051C2C] text-white shadow-xs transition cursor-pointer';
+      const proposalIdleCls = 'select-none inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-[2px] border border-[#C5D0DB] bg-[#F7F9FB] text-[#243B4E] hover:bg-[#EEF2F6] hover:border-[#2251FF] hover:text-[#051C2C] transition cursor-pointer';
       if (btnViewProf && btnViewTns && dotViewProf && dotViewTns) {
         btnViewProf.setAttribute('aria-pressed', String(!tnsOnly));
         btnViewTns.setAttribute('aria-pressed', String(tnsOnly));
         btnViewProf.className = !tnsOnly ? proposalActiveCls : proposalIdleCls;
         btnViewTns.className = tnsOnly ? proposalActiveCls : proposalIdleCls;
-        dotViewProf.className = !tnsOnly ? 'inline-block w-2 h-2 rounded-full bg-[#051C2C]' : 'inline-block w-2 h-2 rounded-full bg-[#4A6B88]';
-        dotViewTns.className = tnsOnly ? 'inline-block w-2 h-2 rounded-full bg-[#051C2C]' : 'inline-block w-2 h-2 rounded-full bg-[#4A6B88]';
+        dotViewProf.className = !tnsOnly ? 'inline-block w-2 h-2 rounded-full bg-[#00A9F4]' : 'inline-block w-2 h-2 rounded-full bg-[#8FA6B8]';
+        dotViewTns.className = tnsOnly ? 'inline-block w-2 h-2 rounded-full bg-[#00A9F4]' : 'inline-block w-2 h-2 rounded-full bg-[#8FA6B8]';
       }
 
       modeSingleBtn.textContent = 'Mallas propuestas';
@@ -3117,8 +3122,8 @@
       modeEstrategiaBtn.textContent = 'Estrategia formativa';
       if (modeReferenciasBtn) modeReferenciasBtn.textContent = 'Referencias utilizadas';
 
-      const navActive = 'relative px-3.5 py-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-white border-b-[3px] border-[#00A9F4] bg-[#0A253A]/60 transition cursor-pointer';
-      const navIdle = 'relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#B8C7D4] border-b-[3px] border-transparent hover:text-white hover:border-[#274B69] hover:bg-white/5 transition cursor-pointer';
+      const navActive = 'relative px-3.5 py-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-[#051C2C] border-b-[3px] border-[#2251FF] bg-white transition cursor-pointer';
+      const navIdle = 'relative px-3.5 py-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#48627A] border-b-[3px] border-transparent hover:text-[#051C2C] hover:border-[#C5D0DB] hover:bg-white/70 transition cursor-pointer';
       modeSingleBtn.className = viewMode === 'single' ? navActive : navIdle;
       modeFichasBtn.className = viewMode === 'fichas' ? navActive : navIdle;
       modeMinorsBtn.className = viewMode === 'minors' ? navActive : navIdle;
